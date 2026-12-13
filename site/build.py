@@ -51,15 +51,18 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <body>
 '''
 grade_js=re.sub(r'^export ','',open(os.path.join(HERE,'..','packages','scan','grade.mjs')).read(),flags=re.M)
+hist_js=re.sub(r'^import .*\n','',re.sub(r'^export ','',open(os.path.join(HERE,'..','packages','scan','history.mjs')).read(),flags=re.M),flags=re.M)
 tail='''
 <script>
-'''+grade_js+'''</script>
+'''+grade_js+hist_js+'''</script>
 <script>
 '''+open('core.js').read().replace('{{SELF}}',self_json.replace('<','\\u003c'))+'''</script>
 <script>
 '''+open('hud.js').read()+'''</script>
 <script>
 '''+open('desk.js').read()+'''</script>
+<script>
+'''+open('hist.js').read()+'''</script>
 <script>
 '''+open('ai.js').read()+'''</script>
 <script src="vendor/three.min.js"></script>

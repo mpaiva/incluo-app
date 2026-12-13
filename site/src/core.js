@@ -230,7 +230,7 @@ function normalize(raw){
   else if(raw&&Array.isArray(raw.pages))pages=raw.pages;
   else if(raw&&Array.isArray(raw.violations))pages=[raw];
   else throw new Error('No pages or violations found in that JSON.');
-  pages=pages.filter(p=>p&&Array.isArray(p.violations)).map(p=>({url:String(p.url||'(unknown page)'),title:String(p.title||''),incomplete:Array.isArray(p.incomplete)?p.incomplete.length:(+p.incomplete||0),violations:p.violations,coga:p.coga&&typeof p.coga==='object'?p.coga:null}));
+  pages=pages.filter(p=>p&&Array.isArray(p.violations)).map(p=>({url:String(p.url||'(unknown page)'),title:String(p.title||''),incomplete:Array.isArray(p.incomplete)?p.incomplete.length:(+p.incomplete||0),violations:p.violations,engine:p.engine?String(p.engine):'',coga:p.coga&&typeof p.coga==='object'?p.coga:null}));
   if(!pages.length)throw new Error('The JSON has no axe-core page results.');
   return {start:String(raw.start||pages[0].url),scannedAt:raw.scannedAt||raw.timestamp||'',pages,sample:!!raw.sample};
 }
@@ -453,6 +453,6 @@ $('#htmlscan').addEventListener('click',async()=>{
     upd();$('#co-stat').textContent='';out.hidden=false;$('#connout-h').focus()});
   note.addEventListener('input',upd);$('#co-copy').addEventListener('click',()=>copyText(note.value,$('#co-stat')));
 })();
-window.__a11y={$,esc,store,load,packet,motion:()=>document.documentElement.dataset.motion!=='off',last:null};
+window.__a11y={$,esc,store,load,packet,data:()=>data,motion:()=>document.documentElement.dataset.motion!=='off',last:null};
 load(sample(),'Showing a sample scan of a made-up shop.');
 }

@@ -223,6 +223,28 @@
         <ul class="regs" id="reggrid"></ul>
       </div>
     </div>
+    <div class="hist" id="hist" role="region" aria-labelledby="hist-h" hidden>
+      <div class="histhead">
+        <div>
+          <h3 id="hist-h">Progress over time</h3>
+          <p class="small" id="histlead"></p>
+        </div>
+        <div id="histpick"><label class="f" for="histcmp">Compare with</label><select id="histcmp"></select></div>
+      </div>
+      <div class="histgrid" id="histgrid">
+        <figure class="histchart">
+          <figcaption class="small" id="histcap">Issues found in each scan, with the grade below</figcaption>
+          <div class="histplot" id="histplot"></div>
+          <div class="histtip" id="histtip" hidden aria-hidden="true"></div>
+        </figure>
+        <div class="histdiff" id="histdiff" aria-live="polite"></div>
+      </div>
+      <details class="opt"><summary id="histsum">Every scan of this site</summary><div>
+        <table class="stack"><caption class="sr">Every saved scan of this site, oldest first</caption><thead><tr><th scope="col">Scanned</th><th scope="col">Grade</th><th scope="col" class="n">Pages</th><th scope="col" class="n">Issues</th><th scope="col" class="n">Instances</th><th scope="col" class="n">Pages with critical</th></tr></thead><tbody id="histbody"></tbody></table>
+        <p class="small">History stays on this computer, in this browser or app. It keeps a summary of each scan, not the full results, and grades every scan against WCAG 2.2 A and AA so scans compare fairly, whatever standards are picked above.</p>
+        <p class="row"><button type="button" class="ghost" id="histclear">Forget this site's history</button><span class="small" id="histstat" role="status"></span></p>
+      </div></details>
+    </div>
   </div>
 </section>
 
