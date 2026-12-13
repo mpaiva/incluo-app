@@ -19,7 +19,7 @@ Roll Call exists to make the web work for everyone, and that starts here. We wan
 
 ## If something goes wrong
 
-Contact the maintainer, Marcelo Paiva, privately at **CONTACT_EMAIL**. Every report is read and kept confidential. The maintainer may edit or remove comments, and may block people who break this code, in this repository and its other spaces.
+Contact the maintainer, Marcelo Paiva, privately at [conduct@incluo.org](mailto:conduct@incluo.org). Every report is read and kept confidential. The maintainer may edit or remove comments, and may block people who break this code, in this repository and its other spaces.
 
 ## Credit
 
