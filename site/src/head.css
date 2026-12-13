@@ -367,6 +367,8 @@ a.g:focus-visible{outline-offset:0}a.ro{text-decoration:none;pointer-events:auto
 .clock{position:absolute;left:0;right:0;bottom:8px;text-align:center;pointer-events:none;white-space:nowrap;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:22px;align-items:baseline}
 #ro-l{grid-column:1;justify-self:end}#tclock{grid-column:2}#ro-r{grid-column:3;justify-self:start}
 .clock>b{font:500 26px/1.1 var(--f);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;max-width:min(40vw,440px);overflow:hidden;text-overflow:ellipsis}
+/* scanning: green like the scan arc on the planet */
+.clock.run>b,.clock.run #tstat{color:#6bea6b}
 #tstat{grid-column:1/-1;justify-self:center;margin-top:5px;font:500 13px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .ro{font:600 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:none}
 .ro b{font:500 20px/1 var(--f);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
