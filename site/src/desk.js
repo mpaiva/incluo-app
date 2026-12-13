@@ -71,7 +71,8 @@ function paintRescan(){
 }
 function rescan(){
   const u=again();if(!u||busy)return;
-  $('#url').value=u.href;$('#runform').requestSubmit(); // stay on the report: the status bar shows progress, and the finished report takes focus
+  // Same as the first scan: back to the planet while it scans, then the finished report takes focus.
+  $('#url').value=u.href;$('#run').scrollIntoView();$('#runform').requestSubmit();$('#cancelscan').focus({preventScroll:true});
   paintRescan();
 }
 for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',rescan);

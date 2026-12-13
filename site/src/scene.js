@@ -193,7 +193,7 @@ else{
     new IntersectionObserver(es=>{gvis=es[0].isIntersecting;gkick()}).observe(gc);
     document.addEventListener('a11y:motion',gkick);
     document.addEventListener('a11y:pose',e=>{angA=e.detail[0];angB=e.detail[1];gdraw(0)});
-    document.addEventListener('a11y:scan',e=>{speed=e.detail.state==='start'||e.detail.state==='progress'?5:1});
+    document.addEventListener('a11y:scan',e=>{speed=/^(start|progress|page)$/.test(e.detail.state)?5:1});
     $('#run').addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*.1;ty=(e.clientY/innerHeight-.5)*.06});
     gfit();gdraw(0);gkick();
   }
