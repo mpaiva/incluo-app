@@ -1,0 +1,30 @@
+name: I got stuck or something didn't work
+description: Tell us about a bug, a confusing step or an unclear word.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for taking the time. Short answers are fine.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - The website
+        - The desktop app
+        - The command line scanner
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you try, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup (optional)
+      description: For example, macOS with Safari and VoiceOver, or Windows with Firefox.

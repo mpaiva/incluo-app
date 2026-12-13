@@ -96,6 +96,17 @@ Releases are built by GitHub Actions when a `v*` tag is pushed. See [.github/wor
 - Words and design, including the app icon: [CC BY 4.0](LICENSE-CONTENT.md). Credit "Roll Call by Marcelo Paiva".
 - Third-party parts keep their own licenses: axe-core (MPL 2.0), three.js (MIT), Playwright (Apache 2.0), Barlow and IBM Plex Mono (OFL 1.1).
 
-## Contributing and security
+## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Report security problems privately through **Security > Report a vulnerability**.
+Roll Call is open source and welcomes help from everyone, not only developers:
+
+- **Tried it and got stuck?** [Open an issue](https://github.com/mpaiva/incluo-app/issues/new/choose) and tell us where.
+- **Use assistive technology?** Tell us what works and what doesn't in Roll Call itself.
+- **Know the accessibility law in your country?** Help keep the Laws section right.
+- **Write code?** Start with a [good first issue](https://github.com/mpaiva/incluo-app/labels/good%20first%20issue).
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to get started. Everyone follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md). Report security problems privately through **Security > Report a vulnerability**.
