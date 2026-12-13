@@ -10,7 +10,7 @@ cons='<pre class="code" id="code-console" tabindex="0" role="group" aria-label="
 body=body.replace('{{NODE}}',node).replace('{{CONS}}',cons)
 import os,json
 self_json=open('self.json').read() if os.path.exists('self.json') else json.dumps({'start':'This page','scannedAt':'2026-12-12','pages':[{'url':'This page','title':'','incomplete':0,'violations':[]}]})
-scene=open('scene.js').read().replace('{{LAND}}',open('land.txt').read().strip())
+scene=open('scene.js').read().replace('{{LAND}}',open('land.txt').read().strip()).replace('{{CITIES}}',open('cities.txt').read().strip())
 head='''<!DOCTYPE html>
 <html lang="en">
 <!--
