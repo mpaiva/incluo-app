@@ -19,9 +19,11 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 144,
+    "satr": 96,
     "fan": 0.16,
-    "ballcol": "green"
+    "ballcol": "green",
+    "pos": 0.2,
+    "ball": false
    },
    {
     "midv": [
@@ -30,9 +32,11 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 144,
+    "satr": 96,
     "fan": 0.12,
-    "ballcol": "green"
+    "ballcol": "green",
+    "ball": true,
+    "pos": 0.2
    }
   ]
  },
@@ -56,9 +60,11 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 168,
+    "satr": 112,
     "fan": 0.16,
-    "ballcol": "green"
+    "ballcol": "green",
+    "pos": 0.2,
+    "ball": false
    },
    {
     "midv": [
@@ -67,9 +73,11 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 168,
+    "satr": 112,
     "fan": 0.12,
-    "ballcol": "green"
+    "ballcol": "green",
+    "ball": true,
+    "pos": 0.2
    }
   ]
  },
@@ -93,9 +101,11 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 144,
+    "satr": 140,
     "fan": 0.16,
-    "ballcol": "green"
+    "ballcol": "green",
+    "pos": 0.2,
+    "ball": false
    },
    {
     "midv": [
@@ -104,9 +114,11 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 144,
+    "satr": 140,
     "fan": 0.12,
-    "ballcol": "green"
+    "ballcol": "green",
+    "ball": true,
+    "pos": 0.2
    }
   ],
   "noland": true,

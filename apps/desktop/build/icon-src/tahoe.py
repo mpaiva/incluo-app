@@ -63,8 +63,10 @@ def icon(p):
         o.append(f'<path d="{d}" fill="none" stroke="#11902a" stroke-width="{tw}"/>')
         o.append(f'<path d="{d}" fill="none" stroke="#45e357" stroke-width="{tw*.76}"/>')
         o.append(f'<path d="{d}" fill="none" stroke="#dcffd8" stroke-width="{tw*.24}" transform="translate({-tw*.12},{-tw*.16})"/>')
-        end=min((xy[0],xy[-1]),key=lambda q:q[1]-q[0])
-        balls.append((end,sc.get('satr',36),sc.get('ballcol','white')))
+        # the satellite sits on the scan line, a little in from where the line meets the planet's edge
+        top=0 if (xy[0][1]-xy[0][0])<(xy[-1][1]-xy[-1][0]) else len(xy)-1
+        k=int(len(xy)*sc.get('pos',.12)); end=xy[k] if top==0 else xy[-1-k]
+        if sc.get('ball',True): balls.append((end,sc.get('satr',36),sc.get('ballcol','white')))
     o.append('</g>')
     for (x,y),sr,col in balls:
         o.append(f'<circle cx="{x:.1f}" cy="{y+sr*.35:.1f}" r="{sr*1.05}" fill="#000" opacity=".45" filter="url(#shadow)"/>')
