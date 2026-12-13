@@ -164,6 +164,12 @@ legend{font:600 13px var(--f);text-transform:uppercase;letter-spacing:.18em;colo
 .gscale span{font:500 11px/1.25 var(--m);letter-spacing:.06em;text-transform:uppercase}
 .gscale li[aria-current]{border-top:6px solid var(--gc);color:var(--ink);padding-top:5px}
 .gscale li[aria-current] b{color:var(--gc)}
+.grade.scanning{--gc:var(--acc)}
+.grade.scanning>:not(.gplanet){display:none}
+.gplanet{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.gpcanvas{position:relative;aspect-ratio:1;min-height:180px}
+.gpcanvas #globe{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
+.gpinfo p{margin:0}.gpinfo .gname{word-break:break-word}.gpinfo button{margin-top:16px;min-height:44px;padding:8px 18px}
 @media(max-width:900px){.sumhead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.grade{grid-template-columns:minmax(0,1fr)}.gscale span{font-size:10px;letter-spacing:0}}
 @media(forced-colors:active){.grade{border-top-color:CanvasText}.gring .gc{stroke:CanvasText}.gring b,.gscale li[aria-current] b{color:CanvasText}.gscale li[aria-current]{border-top-color:Highlight}}

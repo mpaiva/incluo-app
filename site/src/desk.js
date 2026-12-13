@@ -44,7 +44,7 @@ async function installBrowser(){
   finally{$('#pfinstall').disabled=false}
 }
 async function desktopScan(u,m){
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;const inPlace=!!planet; // Scan again from the report: stay where the person is
   const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;
   let started=false;
   try{
@@ -56,9 +56,9 @@ async function desktopScan(u,m){
     A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
     say(`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`);
     const d=A.last;if(d){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
-    $('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
+    if(!inPlace)$('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
   }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
-  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});paintRescan()}
+  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});hidePlanet();paintRescan()}
 }
 
 // ---------- scan again (desktop app): same site, same page limit, from the status bar or the report ----------
@@ -69,10 +69,32 @@ function paintRescan(){
   $('#rescanhost').textContent=' '+u.host;
   $('#rescanrep').textContent=busy?`Scanning ${u.host}`:`Scan ${u.host} again`;
 }
+// While it scans, the planet moves from the top of the page into the grade box, so the report stays where it is.
+const globe=$('#globe'),home=globe.parentElement,gbox=$('#grade');let planet=null;
+function showPlanet(u){
+  if(planet)return;planet={hidden:gbox.hidden};
+  $('#gphost').textContent=u.host;$('#gpprog').textContent='Getting ready';
+  gbox.hidden=false;gbox.classList.add('scanning');gbox.setAttribute('aria-labelledby','gphost');$('#gplanet').hidden=false;
+  $('#gpcanvas').append(globe);
+  const r=gbox.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)gbox.scrollIntoView({block:'center'}); // move only if the box is out of sight
+}
+function hidePlanet(){
+  if(!planet)return;home.prepend(globe);
+  gbox.classList.remove('scanning');gbox.setAttribute('aria-labelledby','gname');$('#gplanet').hidden=true;
+  if(!A.last?.grade)gbox.hidden=planet.hidden;planet=null;
+}
+document.addEventListener('a11y:scan',e=>{const d=e.detail;
+  if(!planet)return;
+  if(d.state==='start')$('#gpprog').textContent=`Up to ${d.total} pages`;
+  else if(d.state==='page')$('#gpprog').textContent=`${d.n} of up to ${d.total} pages`;
+  else if(d.state==='done'||d.state==='fail')hidePlanet();
+});
+$('#gpstop').addEventListener('click',()=>{rc.cancel();$('#gpprog').textContent='Stopping after the current page'});
 function rescan(){
   const u=again();if(!u||busy)return;
-  // Same as the first scan: back to the planet while it scans, then the finished report takes focus.
-  $('#url').value=u.href;$('#run').scrollIntoView();$('#runform').requestSubmit();$('#cancelscan').focus({preventScroll:true});
+  showPlanet(u);
+  $('#url').value=u.href;$('#runform').requestSubmit();
+  if(!busy)hidePlanet(); // the form refused to start
   paintRescan();
 }
 for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',rescan);

@@ -37,8 +37,8 @@ function tick(){
   if(scan&&scan.state==='run'){t=fmt(Math.floor((Date.now()-scan.t0)/1000));st='Scanning '+scan.host}
   else if(scan&&scan.state==='done'){t=scan.host;st='Scan finished in '+fmt(scan.el)}
   else if(d){t=d.host;st=d.sample?'Sample data':'Results loaded'}
-  if(st&&d&&d.grade&&!(scan&&scan.state==='run'))st+=' · Grade '+d.grade.letter;
   else{t='Ready';st=''}
+  if(st&&d&&d.grade&&!(scan&&scan.state==='run'))st+=' · Grade '+d.grade.letter;
   if($('#tclock').textContent!==t){$('#tclock').textContent=t;$('#mclock').textContent=t}
   if($('#tstat').textContent!==st)$('#tstat').textContent=st;
 }
@@ -47,7 +47,7 @@ document.addEventListener('a11y:render',e=>{gauges(e.detail);tick()});
 document.addEventListener('a11y:load',e=>{if(!e.detail.fromScan&&scan&&scan.state!=='run'){scan=null;gauges(A.last);tick()}});
 document.addEventListener('a11y:scan',e=>{const d=e.detail;
   if(d.state==='start'){scan={state:'run',t0:d.t0,host:d.host};setPages(0,d.total)}
-  else if(d.state==='progress'&&scan)setPages(d.n,d.total);
+  else if((d.state==='progress'||d.state==='page')&&scan)setPages(d.n,d.total);
   else if(d.state==='done'&&scan){scan.state='done';scan.el=Math.floor((Date.now()-scan.t0)/1000)}
   else if(d.state==='fail'){scan=null;gauges(A.last)}
   tick()});
