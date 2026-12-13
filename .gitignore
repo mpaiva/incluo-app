@@ -4,3 +4,4 @@ apps/desktop/app/
 apps/desktop/release/
 a11y-scan.json
 .DS_Store
+__pycache__/

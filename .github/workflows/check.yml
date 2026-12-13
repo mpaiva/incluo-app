@@ -23,7 +23,7 @@ jobs:
         run: SKIP=1 python3 site/build.py
       - name: Scripts parse
         run: |
-          for f in packages/scan/*.mjs apps/desktop/*.cjs apps/desktop/scripts/*.mjs; do node --check "$f"; done
+          for f in packages/scan/*.mjs rankings/*.mjs apps/desktop/*.cjs apps/desktop/scripts/*.mjs; do node --check "$f"; done
       - name: Scanner runs
         working-directory: packages/scan
         run: npm ci --ignore-scripts && node cli.mjs --help

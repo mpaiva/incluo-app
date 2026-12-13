@@ -80,16 +80,19 @@ export async function launch(opts = {}) {
   }
 }
 
-export async function scan({ url, max = 200, log = console.log, warn = console.warn, onPage, signal, ...opts } = {}) {
+// urls: scan exactly these pages on the start site, in order, and follow no links (the rankings use a fixed sample).
+// delay: milliseconds to wait between pages. userAgent: how the browser introduces itself.
+export async function scan({ url, max = 200, urls, delay = 0, userAgent, log = console.log, warn = console.warn, onPage, signal, ...opts } = {}) {
   const start = toUrl(url);
-  const MAX = Math.min(1000, Math.max(1, Math.floor(Number(max) || 200)));
+  const MAX = Math.min(1000, Math.max(1, Math.floor(Number(urls ? urls.length : max) || 200)));
   const browser = await launch({ log, ...opts });
   try {
     // A fresh browser: no saved logins, no downloads, no service workers.
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: false, serviceWorkers: 'block' });
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: false, serviceWorkers: 'block', ...(userAgent ? { userAgent } : {}) });
     const page = await context.newPage();
     const queue = [start.href];
     const seen = new Set(queue);
+    const fixed = Array.isArray(urls);
     const pages = [];
     const add = (href) => {
       try {
@@ -100,14 +103,16 @@ export async function scan({ url, max = 200, log = console.log, warn = console.w
         queue.push(u.href);
       } catch {}
     };
+    if (fixed) for (const u of urls) add(u);
     // Seed from sitemap.xml when the site has one
-    try {
+    if (!fixed) try {
       const res = await context.request.get(new URL('/sitemap.xml', start).href);
       if (res.ok()) for (const m of (await res.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) add(m[1]);
     } catch {}
     const rules = new Set();
     while (queue.length && pages.length < MAX && !signal?.aborted) {
       const url = queue.shift();
+      if (delay && pages.length) await new Promise((r) => setTimeout(r, delay));
       try {
         const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
         if (!resp || !(resp.headers()['content-type'] || '').includes('text/html')) continue;
@@ -128,7 +133,7 @@ export async function scan({ url, max = 200, log = console.log, warn = console.w
             nodes: v.nodes.slice(0, 25).map((n) => ({ target: n.target, html: n.html.slice(0, 400), failureSummary: n.failureSummary })),
           })),
         });
-        for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.href))) add(href);
+        if (!fixed) for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.href))) add(href);
         for (const v of pages[pages.length - 1].violations) rules.add(v.id);
         // Progress line: pages done/limit, the page, distinct failing rules so far, and pages found but not scanned yet.
         log(`${pages.length}/${MAX} ${url} · ${rules.size} issue${rules.size === 1 ? '' : 's'} · ${queue.length} more found`);

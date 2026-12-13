@@ -1,0 +1,187 @@
+# Incluo rankings pages: incluo.org/rankings/ and one page per site. Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
+# Static HTML from rankings/data, written at build time. No script is needed to read them.
+import json, os, shutil, datetime
+from html import escape as e
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, '..', 'rankings')
+GRADES = {'A': 'Verified', 'B': 'Clean automated scan', 'C': 'Needs work', 'D': 'Poor', 'F': 'Failing'}
+IMPACTS = ['critical', 'serious', 'moderate', 'minor']
+
+def day(iso):
+    d = datetime.date.fromisoformat(iso[:10])
+    return f'{d.strftime("%B")} {d.day}, {d.year}'
+
+def change(r):
+    if not r['rank']: return '<span class="chg">Not ranked</span>'
+    if r['prevRank'] is None: return '<span class="chg new">New</span>'
+    d = r['prevRank'] - r['rank']
+    if d > 0: return f'<span class="chg up"><span aria-hidden="true">▲ </span>Up {d}</span>'
+    if d < 0: return f'<span class="chg down"><span aria-hidden="true">▼ </span>Down {-d}</span>'
+    return '<span class="chg same">Same</span>'
+
+def grade(letter, big=False):
+    if not letter: return '<span class="gb none">None</span>'
+    return f'<span class="gb{" big" if big else ""}" data-g="{letter}"><b>{letter}</b><span class="vh"> grade, </span><span class="gn">{GRADES[letter]}</span></span>'
+
+def spark(trend, n, w=120, h=32, big=False):
+    pts = [(i, t['rank']) for i, t in enumerate(trend) if t['rank']]
+    if not pts: return ''
+    span = max(1, len(trend) - 1)
+    x = lambda i: 4 + (w - 8) * (i / span if len(trend) > 1 else .5)
+    y = lambda r: 4 + (h - 8) * ((r - 1) / max(1, n - 1))
+    path = ' '.join(f'{"M" if k == 0 else "L"}{x(i):.1f},{y(r):.1f}' for k, (i, r) in enumerate(pts))
+    li, lr = pts[-1]
+    grid = ''.join(f'<line x1="0" x2="{w}" y1="{y(r):.1f}" y2="{y(r):.1f}"/>' for r in (1, n)) if big else ''
+    return f'<svg class="spark{" big" if big else ""}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true" focusable="false"><g class="gl">{grid}</g><path d="{path}"/><circle cx="{x(li):.1f}" cy="{y(lr):.1f}" r="{4 if big else 2.5}"/></svg>'
+
+def trend_text(trend):
+    ranked = [t for t in trend if t['rank']]
+    if len(ranked) < 2: return 'First week ranked.' if ranked else 'No ranked weeks yet.'
+    return f'Rank {ranked[0]["rank"]} in the week of {day(ranked[0]["week"])}, rank {ranked[-1]["rank"]} now, over {len(ranked)} weeks.'
+
+def shell(title, desc, body, depth, tokens, css):
+    up = '../' * depth
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="author" content="Marcelo Paiva">
+<link rel="icon" type="image/png" href="{up}icon.png">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<style>
+@font-face{{font-family:'Barlow';font-weight:400;font-display:swap;src:url({up}vendor/fonts/barlow-latin-400-normal.woff2) format('woff2')}}
+@font-face{{font-family:'Barlow';font-weight:500;font-display:swap;src:url({up}vendor/fonts/barlow-latin-500-normal.woff2) format('woff2')}}
+@font-face{{font-family:'Barlow';font-weight:700;font-display:swap;src:url({up}vendor/fonts/barlow-latin-700-normal.woff2) format('woff2')}}
+@font-face{{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url({up}vendor/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2')}}
+@font-face{{font-family:'IBM Plex Mono';font-weight:500;font-display:swap;src:url({up}vendor/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2')}}
+{tokens}
+{css}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="bar space">
+  <div class="wrap">
+    <a class="mark" href="{up}"><b>Incluo</b><span class="vh">, home</span></a>
+    <nav aria-label="Site"><ul><li><a href="{up}">Scan a site</a></li><li><a href="{up}rankings/"{' aria-current="page"' if depth == 1 else ''}>Top 50 rankings</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p>Rankings come from automated rules (axe-core, WCAG 2.2 A and AA) on a small fixed sample of pages. Automated rules find only part of the barriers, and no ranking replaces testing with disabled people. It says how a site did on these checks, not whether it is legally compliant.</p>
+    <p>Incluo, by Marcelo Paiva. Code under the MIT License, words and design under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/mpaiva/incluo-app/tree/main/rankings">How the rankings are made, and the raw data</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
+'''
+
+def build(dist, head_css):
+    tokens = head_css.split('*{box-sizing')[0]
+    css = open(os.path.join(HERE, 'src', 'rankings.css')).read()
+    sites = json.load(open(os.path.join(DATA, 'sites.json')))['sites']
+    path = os.path.join(DATA, 'data', 'rankings.json')
+    R = json.load(open(path)) if os.path.exists(path) else {'week': None, 'weeks': [], 'ranked': 0, 'sites': [dict(s, rank=None, prevRank=None, grade=None, load=None, pages=0, rules=None, impact=None, trend=[]) for s in sites]}
+    out = os.path.join(dist, 'rankings')
+    os.makedirs(out, exist_ok=True)
+    rows = R['sites']; n = len(rows); ranked = [r for r in rows if r['rank']]; unranked = [r for r in rows if not r['rank']]
+    when = f'the week of {day(R["week"])}' if R['week'] else None
+    counts = {g: sum(1 for r in ranked if r['grade'] == g) for g in 'BCDF'}
+    figs = ''.join(f'<div role="listitem" data-g="{g}"><b>{counts[g]}</b><span>{GRADES[g]} ({g})</span></div>' for g in 'BCDF')
+    if ranked:
+        trs = ''.join(f'''<tr>
+<td class="num rk">{r["rank"]}</td><td>{change(r)}</td>
+<th scope="row"><a href="{e(r["id"])}/">{e(r["name"])}</a><span class="host">{e(r["url"].split("//")[1].rstrip("/"))}</span></th>
+<td>{e(r["region"])}</td><td>{grade(r["grade"])}</td><td class="num">{r["load"]:g}</td><td class="num">{r["rules"]}</td>
+<td class="num">{r["impact"]["critical"]} of {r["pages"]}</td>
+<td class="tr">{spark(r["trend"], n)}<span class="vh">{trend_text(r["trend"])}</span></td>
+</tr>''' for r in ranked)
+        table = f'''<div class="scroll" role="region" aria-labelledby="cap" tabindex="0"><table class="rank">
+<caption id="cap">Top 50 accessibility rankings, {when}. Best first.</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Since last week</th><th scope="col">Site</th><th scope="col">Region</th><th scope="col">Grade</th><th scope="col">Barrier load <span class="unit">(lower is better)</span></th><th scope="col">Failing rules</th><th scope="col">Pages with critical barriers</th><th scope="col">Rank over time</th></tr></thead>
+<tbody>{trs}</tbody></table></div>'''
+    else:
+        table = '<p class="empty">The first weekly scan has not run yet. Rankings appear here after it does.</p>'
+    miss = ''
+    if unranked:
+        lis = ''.join(f'<li><a href="{e(r["id"])}/">{e(r["name"])}</a>{": " + e(r["error"]) if r.get("error") else ""}</li>' for r in unranked)
+        miss = f'<section aria-labelledby="miss"><h2 id="miss" class="h3">Not ranked {"this week" if ranked else "yet"}</h2><p>{"These sites could not be scanned this week, usually because they block automated browsers or their robots.txt asks crawlers to stay away. Incluo respects that." if ranked else "Every site on the list:"}</p><ul class="cols">{lis}</ul></section>'
+    body = f'''<section class="hero space" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="kicker">Incluo Top 50</p>
+    <h1 id="h1">How accessible are the websites the world uses most?</h1>
+    <p class="lede">Every week Incluo checks 50 of the most visited websites, from every region, against the Web Content Accessibility Guidelines. Each site gets the same A to F grade as any Incluo report, and a place in the ranking.</p>
+    <p class="meta">{("Latest scan: " + when + ". " + str(len(ranked)) + " of " + str(n) + " sites ranked.") if when else "Scans run every Monday."}</p>
+    {f'<div class="figs" role="list" aria-label="Sites by grade">{figs}</div>' if ranked else ''}
+  </div>
+</section>
+<div class="wrap body">
+<section aria-labelledby="cap-h"><h2 id="cap-h" class="vh">Rankings</h2>{table}</section>
+{miss}
+<section aria-labelledby="how" class="how">
+  <h2 id="how" class="h3">How the ranking works</h2>
+  <ul>
+    <li><b>The list.</b> 50 widely used websites, chosen from public popularity rankings such as Tranco and Similarweb, and spread across regions so it is not only American sites.</li>
+    <li><b>The pages.</b> Each site's home page plus up to 9 key pages from its main navigation, picked once and kept the same every week, so the weeks compare fairly.</li>
+    <li><b>The checks.</b> axe-core rules for WCAG 2.0 to 2.2, levels A and AA, in a fresh desktop browser with no login. These are the same rules as an Incluo scan.</li>
+    <li><b>The order.</b> First by grade. Within a grade, by barrier load: each failing rule counts 10 if critical, 5 if serious, 2 if moderate and 1 if minor, times the share of sampled pages it was found on. Lower is better.</li>
+    <li><b>Polite by design.</b> Incluo reads each site's robots.txt and follows it, scans one page at a time with a pause between pages, and names itself IncluoBot. A site that blocks it is listed as not ranked.</li>
+    <li><b>No A grades.</b> A scan alone cannot earn an A. An A needs a person to check by hand, so the best a site can get here is B.</li>
+  </ul>
+  <p>Run a site? <a href="../">Scan it with Incluo</a> for the full list of barriers and a fix packet for your AI assistant.</p>
+</section>
+</div>'''
+    open(os.path.join(out, 'index.html'), 'w').write(shell('Incluo Top 50: accessibility rankings', 'Weekly accessibility rankings of 50 of the most used websites in the world, by Incluo.', body, 1, tokens, css))
+    for r in rows: site_page(out, r, n, tokens, css)
+
+def site_page(out, r, n, tokens, css):
+    d = os.path.join(out, r['id']); os.makedirs(d, exist_ok=True)
+    hp = os.path.join(DATA, 'data', 'sites', r['id'] + '.json')
+    hist = json.load(open(hp))['history'] if os.path.exists(hp) else []
+    if hist: shutil.copy(hp, os.path.join(d, 'history.json'))
+    good = [h for h in hist if h.get('pages')]
+    last = good[-1] if good else None; prev = good[-2] if len(good) > 1 else None
+    host = r['url'].split('//')[1].rstrip('/')
+    if r['rank']:
+        status = f'<p class="meta">Rank <b>{r["rank"]}</b> of {n}, {change(r)}. Scanned {day(r["scannedAt"])}.</p>'
+    else:
+        status = f'<p class="meta">Not ranked {"this week" if hist else "yet"}.{" " + e(r["error"]) + "." if r.get("error") else ""}</p>'
+    parts = []
+    if last:
+        imp = ''.join(f'<div data-i="{i}"><b>{last["impact"][i]}</b><span>Pages with {i} barriers</span></div>' for i in IMPACTS)
+        parts.append(f'''<section aria-labelledby="now"><h2 id="now" class="h3">Latest scan</h2>
+<div class="now">{grade(last["grade"]["letter"], True)}<div class="figs small">{imp}</div></div>
+<p>{last["pages"]} pages scanned, {len(last["rules"])} failing WCAG A and AA rules, {last["instances"]} failing elements, and {last["review"]} items axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
+        old = set(prev['rules']) if prev else set()
+        rules = sorted(last['rules'].items(), key=lambda kv: (IMPACTS.index(kv[1]['impact']) if kv[1]['impact'] in IMPACTS else 9, -kv[1]['pages'], kv[0]))
+        trs = ''.join(f'<tr><th scope="row">{e(v.get("help") or k)}<span class="host">{e(k)}</span></th><td><span class="imp" data-i="{e(v["impact"] or "")}">{e((v["impact"] or "").capitalize())}</span></td><td class="num">{v["pages"]} of {last["pages"]}</td><td class="num">{v["count"]}</td><td>{"" if not prev else ("Still open" if k in old else "New")}</td></tr>' for k, v in rules)
+        if trs:
+            parts.append(f'''<section aria-labelledby="rules"><h2 id="rules" class="h3">Failing rules</h2><div class="scroll" role="region" aria-label="Failing rules table" tabindex="0"><table>
+<thead><tr><th scope="col">Rule</th><th scope="col">Impact</th><th scope="col">Pages</th><th scope="col">Elements</th><th scope="col">{"Since the scan before" if prev else '<span class="vh">Status</span>'}</th></tr></thead><tbody>{trs}</tbody></table></div></section>''')
+        if prev:
+            fixed = [k for k in prev['rules'] if k not in last['rules']]
+            if fixed:
+                parts.append('<section aria-labelledby="fixed"><h2 id="fixed" class="h3">Fixed since the scan before</h2><ul>' + ''.join(f'<li>{e(prev["rules"][k].get("help") or k)} <span class="host">{e(k)}</span></li>' for k in fixed) + '</ul></section>')
+    weeks = [t for t in r['trend'] if t['rank']]
+    if weeks:
+        trs = ''.join(f'<tr><th scope="row">{day(t["week"])}</th><td class="num">{t["rank"]}</td><td>{grade(t["grade"])}</td><td class="num">{t["load"]:g}</td><td class="num">{t["rules"]}</td><td class="num">{t["pages"]}</td></tr>' for t in reversed(weeks))
+        parts.append(f'''<section aria-labelledby="hist"><h2 id="hist" class="h3">Over time</h2>
+<figure class="chart">{spark(r["trend"], n, 640, 160, True)}<figcaption>Rank each week, 1 at the top. {trend_text(r["trend"])} The table has every week.</figcaption></figure>
+<div class="scroll" role="region" aria-label="Week by week table" tabindex="0"><table><thead><tr><th scope="col">Week of</th><th scope="col">Rank</th><th scope="col">Grade</th><th scope="col">Barrier load</th><th scope="col">Failing rules</th><th scope="col">Pages</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p><a href="history.json" download="{e(r["id"])}-history.json">Download the full history (JSON)</a></p></section>''')
+    sample = [r['url']] + next((s.get('pages') or [] for s in json.load(open(os.path.join(DATA, 'sites.json')))['sites'] if s['id'] == r['id']), [])
+    parts.append('<section aria-labelledby="sample"><h2 id="sample" class="h3">Pages in the sample</h2><p>The same pages are scanned every week.</p><ul class="urls">' + ''.join(f'<li><a href="{e(u)}">{e(u)}</a></li>' for u in sample) + '</ul></section>')
+    body = f'''<section class="hero space slim" aria-labelledby="h1"><div class="wrap">
+<p class="kicker"><a href="../">Incluo Top 50</a> · {e(r["region"])}</p>
+<h1 id="h1">{e(r["name"])} <span class="host">{e(host)}</span></h1>
+{status}
+</div></section>
+<div class="wrap body">{"".join(parts)}</div>'''
+    open(os.path.join(d, 'index.html'), 'w').write(shell(f'{r["name"]} accessibility ranking, Incluo Top 50', f'How {r["name"]} does on automated accessibility checks, week by week.', body, 2, tokens, css))
