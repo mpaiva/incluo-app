@@ -50,10 +50,10 @@ def icon(p):
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#rimlight)"/>')
     o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#spec)"/>')
     o.append('</g>')
-    # scan arcs as glossy tubes from limb to limb, each with its satellite where it meets the limb
+    # scan arcs as glossy tubes from limb to limb; a satellite either sits on its line or out in the sky with its beam
     tw=p.get('tube',30)
     o.append('<g clip-path="url(#disc)">')
-    balls=[]
+    balls=[]; fans=[]; fan_at=len(o)-1
     for M,D,sc in arcs:
         phi=math.atan2(D[2],M[2])
         xy=[P(tuple(math.cos(t)*M[k]+math.sin(t)*D[k] for k in range(3))) for t in [phi-math.pi/2+math.pi*i/400 for i in range(401)]]
@@ -66,8 +66,18 @@ def icon(p):
         # the satellite sits on the scan line, a little in from where the line meets the planet's edge
         top=0 if (xy[0][1]-xy[0][0])<(xy[-1][1]-xy[-1][0]) else len(xy)-1
         k=int(len(xy)*sc.get('pos',.12)); end=xy[k] if top==0 else xy[-1-k]
+        if 'beam' in sc:
+            # this line is the one a satellite out in the sky is scanning: a green triangle from the satellite to a stretch of it
+            bm=sc['beam']; x0,x1=bm['x']; sx,sy=bm['sat']
+            seg=sorted([q for q in xy if x0<=q[0]<=x1 and math.hypot(q[0]-cx,q[1]-cy)<=R],key=lambda q:q[0])
+            poly=' '.join(f'{x:.1f},{y:.1f}' for x,y in [(sx,sy)]+seg)
+            fans.append(f'<polygon points="{poly}" fill="#4dff5e" opacity="{bm.get("op",.22)}"/>')
+            for ex,ey in (seg[0],seg[-1]):
+                if bm.get('edge',5): fans.append(f'<line x1="{sx}" y1="{sy}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="#8dff8a" stroke-width="{bm.get("edge",5)}" stroke-linecap="round" opacity=".8"/>')
+            balls.append(((sx,sy),bm.get('satr',96),'green'))
         if sc.get('ball',True): balls.append((end,sc.get('satr',36),sc.get('ballcol','white')))
     o.append('</g>')
+    o[fan_at:fan_at]=fans
     for (x,y),sr,col in balls:
         o.append(f'<circle cx="{x:.1f}" cy="{y+sr*.35:.1f}" r="{sr*1.05}" fill="#000" opacity=".45" filter="url(#shadow)"/>')
         o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{sr}" fill="url(#{"ball" if col=="white" else "gball"})"/>')
