@@ -12,7 +12,7 @@ def icon(p):
     f'<clipPath id="tile"><rect x="{T0}" y="{T0}" width="{TS}" height="{TS}" rx="{RAD}"/></clipPath>',
     f'<clipPath id="disc"><circle cx="{cx}" cy="{cy}" r="{R}"/></clipPath>',
     f'<linearGradient id="bg" x1="0" y1="{T0}" x2="0" y2="{T0+TS}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="{p.get("bg0","#1b2650")}"/><stop offset="1" stop-color="{p.get("bg1","#060914")}"/></linearGradient>',
-    f'<radialGradient id="sph" cx="{cx+R*.55}" cy="{cy-R*.62}" r="{R*1.25}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4f8bff"/><stop offset=".45" stop-color="#2556c9"/><stop offset="1" stop-color="#0b1d5a"/></radialGradient>',
+    f'<radialGradient id="sph" cx="{cx+R*.55}" cy="{cy-R*.62}" r="{R*1.25}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a6fd8"/><stop offset=".45" stop-color="#1a3f9a"/><stop offset="1" stop-color="#071440"/></radialGradient>',
     f'<radialGradient id="atm" cx="{cx}" cy="{cy}" r="{R*1.12}" gradientUnits="userSpaceOnUse"><stop offset="{1/1.12-.01:.4f}" stop-color="#8fb8ff" stop-opacity=".0"/><stop offset="{1/1.12:.4f}" stop-color="#8fb8ff" stop-opacity=".6"/><stop offset="1" stop-color="#8fb8ff" stop-opacity="0"/></radialGradient>',
     f'<radialGradient id="rimlight" cx="{cx}" cy="{cy}" r="{R}" gradientUnits="userSpaceOnUse"><stop offset=".82" stop-color="#bcd5ff" stop-opacity="0"/><stop offset="1" stop-color="#bcd5ff" stop-opacity=".55"/></radialGradient>',
     f'<radialGradient id="spec" cx="{cx+R*.42}" cy="{cy-R*.72}" r="{R*.42}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>',
