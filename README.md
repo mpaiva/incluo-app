@@ -43,6 +43,8 @@ The app is not code-signed yet:
 - **Windows:** on the SmartScreen warning, choose **More info**, then **Run anyway**.
 - **Linux:** make the file executable: `chmod +x Incluo.AppImage`.
 
+When a new version is out, the app shows a bar at the top with a **Download** button that opens the release page. Install it over the old one. The app checks once at launch by asking GitHub for the latest release; it sends nothing about you or your scans. To turn the check off, start the app with `INCLUO_NO_UPDATE_CHECK=1`.
+
 ### 3. One command
 
 Needs Node 18 or newer.
@@ -64,6 +66,7 @@ Or press **Ask Claude** in Incluo and paste your own Anthropic API key. The requ
 - No accounts, no analytics, no trackers, no server.
 - Fonts and libraries are served from the site itself.
 - Scan results stay on your computer.
+- The desktop app makes one request at launch, to GitHub, to see whether a newer version exists.
 - The experts map shows how many CPWAs each country has, never who they are.
 
 ## Honest limits
@@ -88,7 +91,12 @@ cd apps/desktop && npm ci && npm start     # run
 npm run dist                               # package for this system
 ```
 
-Releases are built by GitHub Actions when a `v*` tag is pushed. See [.github/workflows](.github/workflows).
+Releases are built by GitHub Actions when a `v*` tag is pushed. See [.github/workflows](.github/workflows). To release:
+
+1. Set `version` in `apps/desktop/package.json` (for example `0.2.0`) and merge it to `main`.
+2. Tag that commit with the same version and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
+
+The workflow stops if the tag and the app version differ, then builds the three installers and publishes the release. Apps already installed see it at their next launch.
 
 ## Licenses
 
