@@ -1,0 +1,24 @@
+name: Law or standard correction
+description: A law or standard in the Laws section is missing, out of date or wrong.
+labels: ["laws and standards"]
+body:
+  - type: input
+    id: country
+    attributes:
+      label: Country or region
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?
+      description: For example, the WCAG version or level it points to, a new deadline, or a law we're missing.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the law, regulation or government page.
+    validations:
+      required: true

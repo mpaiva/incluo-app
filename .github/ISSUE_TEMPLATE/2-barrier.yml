@@ -1,0 +1,22 @@
+name: Accessibility barrier in Roll Call
+description: Something in Roll Call is hard or impossible to use with your assistive technology or settings.
+labels: ["accessibility"]
+body:
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What is the barrier?
+      description: Which part of Roll Call, and what stopped you or slowed you down?
+    validations:
+      required: true
+  - type: input
+    id: at
+    attributes:
+      label: What do you use?
+      description: For example, NVDA with Chrome, zoom at 400%, keyboard only, Reduce Motion on, Windows High Contrast.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would work better for you? (optional)

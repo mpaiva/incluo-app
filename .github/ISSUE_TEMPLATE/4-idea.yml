@@ -1,0 +1,17 @@
+name: Idea or offer to help
+description: Suggest an improvement, or tell us what you'd like to work on.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to see, and who would it help?
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help build it?
+      options:
+        - label: Yes, I'd like to work on this.
