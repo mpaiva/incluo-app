@@ -175,8 +175,22 @@
 <section id="summary" class="band" data-n="03" aria-labelledby="find">
   <div class="wrap">
     <p class="kicker">03 · Report <span id="srcline"></span></p>
-    <h2 id="find" class="find" tabindex="-1">Loading results</h2>
-    <p id="findsub" class="lead" style="margin:0"></p>
+    <div class="sumhead">
+      <div>
+        <h2 id="find" class="find" tabindex="-1">Loading results</h2>
+        <p id="findsub" class="lead" style="margin:0"></p>
+      </div>
+      <div class="grade" id="grade" role="group" aria-labelledby="gname" hidden>
+        <div class="gring" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><circle class="gc" cx="50" cy="50" r="45"/></g></svg><b id="gletter"></b></div>
+        <div class="gtext">
+          <p class="gkick">Grade</p>
+          <p class="gname" id="gname"></p>
+          <p class="gwhy" id="gwhy"></p>
+        </div>
+        <p class="gnote" id="gnote"></p>
+        <ol class="gscale" id="gscale" aria-label="Grade scale, best to worst"></ol>
+      </div>
+    </div>
     <div class="figs" id="figs"></div>
     <div class="sumgrid">
       <div>

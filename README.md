@@ -70,6 +70,7 @@ Or press **Ask Claude** in Incluo and paste your own Anthropic API key. The requ
 
 - An automated scan finds roughly a third to a half of WCAG issues. It is a starting point, not proof of conformance.
 - COGA signals are hints for a person to review, not failures.
+- The report's grade (A to F) reflects this. A clean scan gets a B. An A needs a person to finish the manual checks, so a scan alone never earns one. Below B, the letter follows the worst impact found and how many pages it reaches (rules in `packages/scan/grade.mjs`).
 - Scan only sites you own or have permission to test.
 
 ## Build from source

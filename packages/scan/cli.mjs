@@ -2,6 +2,7 @@
 // Incluo scanner, command line. Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
 import { writeFile, readFile } from 'node:fs/promises';
 import { scan } from './scan.mjs';
+import { scanGrade, GRADE_SCALE } from './grade.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name, short) => { const i = args.findIndex((a) => a === '--' + name || a === '-' + short); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
@@ -44,8 +45,33 @@ try {
   await writeFile(out, JSON.stringify(result));
   const issues = result.pages.reduce((n, p) => n + p.violations.length, 0);
   console.log(`\nSaved ${out}: ${result.pages.length} pages, ${issues} rule failures across them.`);
+  printGrade(result);
   console.log('Next: open https://incluo.org/ and load this file in the Data section.');
 } catch (e) {
   console.error('Incluo: ' + e.message);
   process.exit(1);
+}
+
+// The grade counts failures against WCAG 2.0 to 2.2, Levels A and AA: what the website checks by default.
+// Pick other laws and standards on the website and the grade there can differ.
+function printGrade(result) {
+  const AA = /^wcag2(1|2)?a{1,2}$/;
+  const byRule = new Map();
+  for (const p of result.pages) for (const v of p.violations) {
+    if (!(v.tags || []).some((t) => AA.test(t))) continue;
+    const r = byRule.get(v.id) || { impact: v.impact, pages: new Set() };
+    r.pages.add(p.url); byRule.set(v.id, r);
+  }
+  const review = result.pages.reduce((n, p) => n + (Array.isArray(p.incomplete) ? p.incomplete.length : +p.incomplete || 0), 0);
+  const g = scanGrade({ pages: result.pages.length, issues: [...byRule.values()], review });
+  if (!g) return;
+  const tty = process.stdout.isTTY && !process.env.NO_COLOR;
+  const hue = { A: 32, B: 32, C: 36, D: 33, F: 31 }[g.letter];
+  const paint = (t, code) => (tty ? `\x1b[${code}m${t}\x1b[0m` : t);
+  const scale = GRADE_SCALE.map((s) => (s.letter === g.letter ? paint(`[${s.letter}]`, `1;${hue}`) : ` ${s.letter} `)).join(' ');
+  console.log(`\n  ${paint(`Grade ${g.letter}`, `1;${hue}`)} · ${g.name}`);
+  console.log(`  ${scale}   (A needs a person, F is worst)`);
+  console.log(`  ${g.reason}`);
+  console.log(`  ${g.note}`);
+  console.log('  Graded against WCAG 2.2 A and AA. The website report lets you pick the laws and standards that apply to you.');
 }

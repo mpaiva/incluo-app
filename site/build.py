@@ -50,7 +50,10 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </head>
 <body>
 '''
+grade_js=re.sub(r'^export ','',open(os.path.join(HERE,'..','packages','scan','grade.mjs')).read(),flags=re.M)
 tail='''
+<script>
+'''+grade_js+'''</script>
 <script>
 '''+open('core.js').read().replace('{{SELF}}',self_json.replace('<','\\u003c'))+'''</script>
 <script>

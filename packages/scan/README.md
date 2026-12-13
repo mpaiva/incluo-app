@@ -20,6 +20,10 @@ Load that file in **Incluo** at https://incluo.org/ to see the report, which law
 
 The first run downloads Playwright's Chromium (about 150 MB), unless you use `--chrome`.
 
+## Grade
+
+After a scan the command prints a grade from A to F, counted against WCAG 2.2 Levels A and AA. A clean scan gets a B: automated rules catch only part of the barriers, so an A is left for a person who has finished the manual checks. C means serious barriers on a few pages or only moderate and minor ones, D means critical barriers or serious ones on more than a quarter of the pages, and F means critical barriers on more than a quarter of the pages.
+
 ## Use it in code
 
 ```js
