@@ -1,7 +1,7 @@
 // Renders the icon drawings into every file the app and the website use.
 // Big sizes use master.svg; 48 and 64 px use mid.svg (bigger dots, thicker lines); 16 to 32 px use small.svg
-// (no dot grid, a bold rim and bold scan arcs) so the icon still reads in a menu or a browser tab.
-// Run: python3 gen.py && node build.mjs   (needs Playwright's Chromium)
+// (no land dots, thicker arcs) so the icon still reads in a menu or a browser tab.
+// Run: python3 tahoe.py && node build.mjs   (needs Playwright's Chromium)
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright'); // from apps/desktop's dependencies
 import { readFile, writeFile } from 'node:fs/promises';
