@@ -143,8 +143,8 @@ else{
     // Smaller, dimmer blue dots on a coarse grid over every continent: decoration, so the bright points above still mean "a country with certified experts".
     const gD=mat(FS_GLOBE,'#6ea3ff',.9,VS_GLOBE,SU),dots=[];for(let i=0;i<LAND.length;i+=4){const x=parseInt(LAND.slice(i,i+2),36),y=parseInt(LAND.slice(i+2,i+4),36),lat=78-y*STEP;if(x%4===0&&y%4===2&&lat>-58)dots.push(sph(lat,-180+x*STEP,1.008))}
     points(earth,dots,dots.map(()=>4.4),dots.map(()=>0),gD);
-    // The three largest cities of each country, as white dots: from Natural Earth's populated places (public domain), cities of 50,000 people or more.
-    const gC=mat(FS_GLOBE,'#f5f6f8',.95,VS_GLOBE,SU),cities='{{CITIES}}'.split(';').map(c=>{const [la,lo]=c.split(',');return sph(+la,+lo,1.01)});
+    // The three largest cities of each country, as plain blue dots (no halo, unlike the expert countries): from Natural Earth's populated places (public domain), cities of 50,000 people or more.
+    const gC=mat(FS_GLOBE,'#6ea3ff',1,VS_GLOBE,SU),cities='{{CITIES}}'.split(';').map(c=>{const [la,lo]=c.split(',');return sph(+la,+lo,1.01)});
     points(earth,cities,cities.map(()=>6.5),cities.map(()=>0),gC);
     points(earth,H3,hz.map(s=>s*2.4),hz.map(()=>1),gHalo);points(earth,H3,hz,hz.map(()=>0),gH);
     earth.add(new T.Mesh(new T.SphereGeometry(.99,64,48),new T.MeshBasicMaterial({color:0x020309})));
