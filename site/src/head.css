@@ -367,8 +367,9 @@ a.g:focus-visible{outline-offset:0}a.ro{text-decoration:none;pointer-events:auto
 .clock{position:absolute;left:0;right:0;bottom:8px;text-align:center;pointer-events:none;white-space:nowrap;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:22px;align-items:baseline}
 #ro-l{grid-column:1;justify-self:end}#tclock{grid-column:2}#ro-r{grid-column:3;justify-self:start}
 .clock>b{font:500 22px/1.1 var(--f);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;max-width:min(40vw,440px);overflow:hidden;text-overflow:ellipsis}
-/* gauges wait for the finished report; visibility keeps the layout and takes them out of tab order */
-.cmd .gz,.cmd .ro{transition:opacity .4s,visibility .4s}.cmd.scanning .gz,.cmd.scanning .ro{opacity:0;visibility:hidden}
+/* gauges wait for the finished report and the arc takes their room; visibility takes them out of tab order */
+.cmd .gz{max-width:240px;overflow:hidden;transition:opacity .4s,visibility .4s,max-width .5s ease}.cmd .ro{transition:opacity .4s,visibility .4s}
+.cmd.scanning .gz,.cmd.scanning .ro{opacity:0;visibility:hidden}.cmd.scanning .gz{max-width:0}
 @media(prefers-reduced-motion:reduce){.cmd .gz,.cmd .ro{transition:none}}:root[data-motion=off] .cmd .gz,:root[data-motion=off] .cmd .ro{transition:none}
 /* scanning: green like the scan arc on the planet */
 .clock.run>b,.clock.run #tstat{color:#6bea6b}
