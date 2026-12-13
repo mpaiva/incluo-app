@@ -16,7 +16,9 @@ paintMotion();
 // gauges
 const S=212.06,C=282.74,SC={critical:'#ff6a5c',serious:'#ffb224',moderate:'#45cfe8',minor:'#aea8ff'};
 const seg=(from,len,color,w=5)=>len>0?`<circle cx="50" cy="50" r="45" stroke="${color}" stroke-width="${w}" stroke-dasharray="${(len*S).toFixed(2)} ${C}" stroke-dashoffset="${(-from*S).toFixed(2)}"/>`:'';
-function gauge(id,text,segs){const g=$(id);g.querySelector('b').textContent=text;g.querySelector('.gv').innerHTML=segs}
+// Each gauge is a link to the part of the report it counts; its name keeps the visible number and label first.
+const GO={'#g-pages':'the report','#g-issues':'the issues','#g-inst':'the issues','#g-std':'the laws and standards'};
+function gauge(id,text,segs){const g=$(id);g.querySelector('b').textContent=text;g.querySelector('.gv').innerHTML=segs;g.setAttribute('aria-label',`${text} ${g.querySelector('span').textContent}, go to ${GO[id]}`)}
 const pad=n=>String(n).padStart(2,'0');
 function setPages(n,of){gauge('#g-pages',pad(n),seg(0,of?Math.min(1,n/of):1,'#fff'));$('#ro-l b').textContent=pad(n)}
 function gauges(d){

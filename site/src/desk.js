@@ -10,7 +10,38 @@ let busy=false,stopped=false;
 $('#url').value=store.get('url','');$('#maxp').value=store.get('maxp',200);
 function target(){const raw=$('#url').value.trim();if(!raw)return null;let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{return null}return /^https?:$/.test(u.protocol)&&(u.hostname.includes('.')||u.hostname==='localhost')&&!u.username&&!u.password?u:null}
 const maxPages=()=>Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));
-const setProg=f=>{$('#progbar').style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%'};
+const setProg=f=>{f=Math.max(0,Math.min(1,f));$('#progbar').style.width=Math.round(f*100)+'%';$('#progwrap').setAttribute('aria-valuenow',f.toFixed(2))};
+// ---------- progress for long scans: pages, time, an estimate of what is left, issues so far ----------
+const pad2=n=>String(n).padStart(2,'0'),hms=s=>[s/3600|0,(s/60|0)%60,s%60|0].map(pad2).join(':');
+let prog=null,clock=0;
+function progStart(m){prog={t0:Date.now(),n:0,max:m,est:m,issues:0,said:0,saidAt:Date.now()};$('#ps-pages').textContent='00';$('#ps-left').textContent='Estimating';$('#ps-issues').textContent='00';$('#ps-time').textContent='00:00:00';$('#progwrap').setAttribute('aria-valuetext','Starting');
+  clearInterval(clock);clock=setInterval(()=>{if(prog)$('#ps-time').textContent=hms((Date.now()-prog.t0)/1000)},1000);flyClear()}
+function progStop(){clearInterval(clock);prog=null}
+function progPage(n,max,url,issues,more){
+  if(!prog)return;const p=prog;p.n=n;p.issues=issues??p.issues;p.est=more==null?max:Math.min(max,n+more);
+  const el=(Date.now()-p.t0)/1000,left=n>=3&&p.est>n?el/n*(p.est-n):null;
+  setProg(n/p.est);
+  $('#ps-pages').innerHTML=`${pad2(n)}<small>of ${p.est}${p.est<max?'':' max'}</small>`;
+  $('#ps-issues').textContent=pad2(p.issues);
+  $('#ps-left').setAttribute('aria-label',left==null?'':left<60?'Under a minute':`About ${Math.round(left/60)} minutes`);if(!$('#ps-left').getAttribute('aria-label'))$('#ps-left').removeAttribute('aria-label');$('#ps-left').textContent=left==null?(p.est<=n?'Finishing':'Estimating'):left<60?'< 1 min':`~${Math.round(left/60)} min`;
+  $('#progtext').textContent=url;
+  const text=`${n} of ${p.est<max?'about '+p.est:'up to '+max} pages scanned, ${p.issues} issue${p.issues===1?'':'s'} so far`;
+  $('#progwrap').setAttribute('aria-valuetext',text);
+  // Screen readers hear progress at most every 30 seconds, not on every page.
+  if(Date.now()-p.saidAt>=30000){p.saidAt=Date.now();say(text+'.')}
+  if(planet)$('#gpprog').textContent=`${n} of ${p.est<max?p.est:'up to '+max} pages · ${p.issues} issue${p.issues===1?'':'s'}`;
+  fly(url);fire({state:'page',n,total:p.est});
+}
+// A few of the latest addresses drift across the planet. Decoration only: the progress above is what assistive technology reads.
+const flyEl=$('#urlfly');
+function flyClear(){flyEl.textContent=''}
+function fly(url){
+  let path;try{const u=new URL(url);path=(u.pathname+u.search)||'/'}catch{path=url}
+  const s=document.createElement('span');s.textContent=path.length>48?path.slice(0,47)+'…':path;
+  s.style.setProperty('--x',(8+Math.random()*44).toFixed(1)+'%');flyEl.prepend(s);
+  while(flyEl.children.length>(A.motion()?7:5))flyEl.lastElementChild.remove();
+  if(A.motion())s.addEventListener('animationend',()=>s.remove());
+}
 const shq=s=>/^[\w.:\/?=&%~+-]+$/.test(s)?s:'"'+s.replace(/["\\$`]/g,'\\$&')+'"';
 const command=(u,m)=>`npx incluo ${shq(u.href)}${m!==200?' --max '+m:''}`;
 
@@ -45,13 +76,13 @@ async function installBrowser(){
 }
 async function desktopScan(u,m){
   if(busy)return;busy=true;stopped=false;const inPlace=!!planet; // Scan again from the report: stay where the person is
-  const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;
+  const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;progStart(m);
   let started=false;
   try{
     if(!(await preflight())&&!(await installBrowser()))return;
     say(`Scanning ${u.host}, up to ${m} pages.`);started=true;fire({state:'start',host:u.host,total:m,t0:Date.now()});
     const json=await rc.scan({url:u.href,max:m});
-    if(inPlace&&stopped){say(`Scan stopped. The previous report for ${u.host} is still shown.`);$('#find').focus({preventScroll:true});return} // a stopped rescan keeps the full report it was replacing
+    if(inPlace&&stopped){say(`Scan stopped. The previous report for ${u.host} is still shown.`);setTimeout(()=>$('#find').focus({preventScroll:true}));return} // a stopped rescan keeps the full report it was replacing
     if(!json.pages.length)throw new Error('No pages could be scanned. Check the address and that the site is reachable.');
     setProg(1);fire({state:'done',host:u.host,n:json.pages.length,total:m});started=false;
     A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
@@ -59,7 +90,7 @@ async function desktopScan(u,m){
     const d=A.last;if(d){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
     if(!inPlace)$('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
   }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
-  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});hidePlanet();paintRescan()}
+  finally{progStop();busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});hidePlanet();paintRescan()}
 }
 
 // ---------- scan again (desktop app): same site, same page limit, from the status bar or the report ----------
@@ -76,18 +107,17 @@ function showPlanet(u){
   if(planet)return;planet={hidden:gbox.hidden};
   $('#gphost').textContent=u.host;$('#gpprog').textContent='Getting ready';
   gbox.hidden=false;gbox.classList.add('scanning');gbox.setAttribute('aria-labelledby','gphost');$('#gplanet').hidden=false;
-  $('#gpcanvas').append(globe);
+  $('#gpcanvas').append(globe,flyEl);
   const r=gbox.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-140)gbox.scrollIntoView({block:'center'}); // move only if the box is out of sight
 }
 function hidePlanet(){
-  if(!planet)return;home.prepend(globe);
+  if(!planet)return;home.prepend(globe);globe.after(flyEl);
   gbox.classList.remove('scanning');gbox.setAttribute('aria-labelledby','gname');$('#gplanet').hidden=true;
   if(!A.last?.grade)gbox.hidden=planet.hidden;planet=null;
 }
 document.addEventListener('a11y:scan',e=>{const d=e.detail;
   if(!planet)return;
   if(d.state==='start')$('#gpprog').textContent=`Up to ${d.total} pages`;
-  else if(d.state==='page')$('#gpprog').textContent=`${d.n} of up to ${d.total} pages`;
   else if(d.state==='done'||d.state==='fail')hidePlanet();
 });
 $('#gpstop').addEventListener('click',()=>{stopped=true;rc.cancel();$('#gpprog').textContent='Stopping after the current page'});
@@ -105,7 +135,7 @@ document.addEventListener('a11y:render',paintRescan);
 document.addEventListener('a11y:scan',paintRescan);
 if(rc){
   document.body.classList.add('app');
-  rc.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (.*)$/.exec(t.trim());if(m){setProg(m[1]/m[2]);$('#progtext').textContent=`${m[1]} of up to ${m[2]} pages · ${m[3]}`;fire({state:'page',n:+m[1],total:+m[2]})}});
+  rc.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (\S+)(?: · (\d+) issues? · (\d+) more found)?$/.exec(t.trim());if(m)progPage(+m[1],+m[2],m[3],m[4]==null?null:+m[4],m[5]==null?null:+m[5])});
   $('#getapp').hidden=true;$('#cmdpath').hidden=false;$('#preflight').hidden=false;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
   $('#runbtn').textContent='Start scan';
   $('#runmode').textContent='Start scan crawls the site on this computer with the built-in scanner, then loads the report here.';

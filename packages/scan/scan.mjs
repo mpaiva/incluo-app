@@ -105,6 +105,7 @@ export async function scan({ url, max = 200, log = console.log, warn = console.w
       const res = await context.request.get(new URL('/sitemap.xml', start).href);
       if (res.ok()) for (const m of (await res.text()).matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)) add(m[1]);
     } catch {}
+    const rules = new Set();
     while (queue.length && pages.length < MAX && !signal?.aborted) {
       const url = queue.shift();
       try {
@@ -128,7 +129,9 @@ export async function scan({ url, max = 200, log = console.log, warn = console.w
           })),
         });
         for (const href of await page.$$eval('a[href]', (as) => as.map((a) => a.href))) add(href);
-        log(`${pages.length}/${MAX} ${url}`);
+        for (const v of pages[pages.length - 1].violations) rules.add(v.id);
+        // Progress line: pages done/limit, the page, distinct failing rules so far, and pages found but not scanned yet.
+        log(`${pages.length}/${MAX} ${url} · ${rules.size} issue${rules.size === 1 ? '' : 's'} · ${queue.length} more found`);
         onPage?.(pages.length, MAX, url);
       } catch (e) { warn('skip ' + url + ' (' + e.message.split('\n')[0] + ')'); }
     }
