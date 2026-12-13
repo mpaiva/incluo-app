@@ -34,13 +34,12 @@ function progPage(n,max,url,issues,more){
 }
 // A tiny terminal over the planet logs each page as it is scanned. Decoration only: the progress panel is what assistive technology reads.
 const flyEl=$('#urlfly'),flyLog=flyEl.querySelector('.tlog');let flyIssues=0;
-function flyLine(text,cls){const l=document.createElement('span');l.className=cls||'';l.textContent=text;flyLog.append(l);while(flyLog.children.length>24)flyLog.firstElementChild.remove()}
+function flyLine(text,cls,note){const l=document.createElement('span');l.className=cls||'';const t=document.createElement('b');t.textContent=text;l.append(t);if(note){const n=document.createElement('em');n.textContent=note;l.append(n)}flyLog.append(l);while(flyLog.children.length>24)flyLog.firstElementChild.remove()}
 function flyClear(){flyLog.textContent='';flyIssues=0;flyEl.querySelector('.thost').textContent=$('#url').value.replace(/^https?:\/\/|\/$/g,'');flyLine('$ incluo scan','tc')}
 function fly(url){
   let path;try{const u=new URL(url);path=(u.pathname+u.search)||'/'}catch{path=url}
-  if(path.length>34)path=path.slice(0,33)+'…';
   const add=prog?prog.issues-flyIssues:0;if(prog)flyIssues=prog.issues;
-  flyLine(`✓ ${path}${add>0?`  +${add} issue${add===1?'':'s'}`:''}`,add>0?'tw':'');
+  flyLine(`✓ ${path}`,add>0?'tw':'',add>0?`+${add} issue${add===1?'':'s'}`:'');
 }
 const shq=s=>/^[\w.:\/?=&%~+-]+$/.test(s)?s:'"'+s.replace(/["\\$`]/g,'\\$&')+'"';
 const command=(u,m)=>`npx incluo ${shq(u.href)}${m!==200?' --max '+m:''}`;

@@ -110,14 +110,14 @@ body.scanning .urlfly{display:flex}
 .urlfly .tbar i{width:7px;height:7px;border-radius:50%;background:#2f4a33}
 .urlfly .thost{margin-left:6px;font-weight:500;color:#7dff7d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .urlfly .tlog{flex:1;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:6px 9px 0}
-.urlfly .tlog span{flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:tin .25s ease-out}
+.urlfly .tlog span{flex:none;display:flex;gap:1ch;white-space:nowrap;animation:tin .25s ease-out}.urlfly .tlog b{font-weight:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis}.urlfly .tlog em{flex:none;font-style:normal}
 .urlfly .tlog .tw{color:#ffd27a}.urlfly .tlog .tc{color:#a9aeb8}
 .urlfly .tcur{padding:0 9px 6px;color:#7dff7d}
 .urlfly .tcur u{display:inline-block;width:6px;height:11px;margin-left:4px;vertical-align:-1px;background:#7dff7d;text-decoration:none;animation:blink 1s steps(1) infinite}
 @keyframes tin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
 :root[data-motion=off] .urlfly *{animation:none!important}
-.gpcanvas .urlfly{right:4%;top:auto;bottom:7%;width:min(42%,300px);height:46%}
+.gpcanvas .urlfly{z-index:2;right:4%;top:auto;bottom:7%;width:min(42%,300px);height:46%}
 @media(max-width:980px){#run>.urlfly{display:none!important}}
 .scanprog{margin:18px 0 0;padding:20px 22px;border:1px solid var(--line);background:rgba(0,0,0,.74)}
 .scanprog .prog{height:8px;margin:0 0 16px}
