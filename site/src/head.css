@@ -164,7 +164,7 @@ legend{font:600 13px var(--f);text-transform:uppercase;letter-spacing:.18em;colo
 .gscale span{font:500 11px/1.25 var(--m);letter-spacing:.06em;text-transform:uppercase}
 .gscale li[aria-current]{border-top:6px solid var(--gc);color:var(--ink);padding-top:5px}
 .gscale li[aria-current] b{color:var(--gc)}
-.grade.scanning{--gc:var(--acc)}
+.grade.scanning{--gc:var(--acc);color-scheme:dark;background:#000;color:var(--ink);border-color:var(--line);border-top-color:var(--gc)} /* the planet is drawn for a night sky, so this box stays dark in both themes */
 .grade.scanning>:not(.gplanet){display:none}
 .gplanet{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
 .gpcanvas{position:relative;aspect-ratio:1;min-height:180px}
