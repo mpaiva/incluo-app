@@ -1,0 +1,81 @@
+{
+  "name": "roll-call-desktop",
+  "productName": "Roll Call",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Roll Call desktop app: scan a whole website for accessibility barriers on your own computer. By Marcelo Paiva.",
+  "author": "Marcelo Paiva",
+  "license": "MIT",
+  "homepage": "https://mpaiva.github.io/roll-call/",
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-app": "node scripts/prepare.mjs",
+    "start": "npm run prepare-app && electron .",
+    "dist": "npm run prepare-app && electron-builder --publish never",
+    "test": "npm run prepare-app && node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.mpaiva.rollcall",
+    "productName": "Roll Call",
+    "copyright": "Copyright (c) 2026 Marcelo Paiva",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "app/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "artifactName": "Roll-Call-mac.${ext}",
+      "icon": "build/icon.png"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "Roll-Call-Setup.${ext}",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": "AppImage",
+      "artifactName": "Roll-Call.${ext}",
+      "category": "Development",
+      "icon": "build/icon.png"
+    },
+    "asar": false,
+    "publish": {
+      "provider": "github",
+      "owner": "mpaiva",
+      "repo": "roll-call",
+      "releaseType": "release"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mpaiva/roll-call.git",
+    "directory": "apps/desktop"
+  }
+}

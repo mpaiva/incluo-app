@@ -1,0 +1,535 @@
+<a class="skip" href="#main">Skip to main content</a>
+<div class="titlebar" id="titlebar" aria-hidden="true" hidden>Roll Call · by Marcelo Paiva</div>
+<header class="top space">
+  <div class="wrap">
+    <div class="brand"><a class="mark" href="#run">Roll <b>Call</b></a><p class="by">by Marcelo Paiva</p></div>
+    <div class="topnav"><a href="#how" class="helplink">Help</a><button type="button" class="ghost" id="deskbtn" aria-haspopup="dialog">Get the app</button></div>
+  </div>
+</header>
+
+<div class="cmd space" id="cmd" role="region" aria-label="Audit status">
+  <div class="cmd-full">
+    <div class="gz">
+      <div class="g" id="g-pages"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Pages</span></div>
+      <div class="g" id="g-issues"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Issues</span></div>
+    </div>
+    <div class="arcw">
+      <nav class="arc" aria-label="Sections">
+        <svg id="arcsvg" aria-hidden="true" preserveAspectRatio="none"><path id="arc-base"/><path id="arc-prog"/><circle id="arc-halo" r="9"/><circle id="arc-head" r="4"/></svg>
+        <ol id="tl">
+          <li><a href="#run" data-s="run"><span>Scan</span><i></i></a></li>
+          <li><a href="#load" data-s="load"><span>Data</span><i></i></a></li>
+          <li><a href="#summary" data-s="summary"><span>Report</span><i></i></a></li>
+          <li><a href="#issues" data-s="issues"><span>Issues</span><i></i></a></li>
+          <li><a href="#standards" data-s="standards"><span>Laws</span><i></i></a></li>
+          <li><a href="#coga" data-s="coga"><span>COGA</span><i></i></a></li>
+          <li><a href="#manual" data-s="manual"><span>Manual</span><i></i></a></li>
+          <li><a href="#acr" data-s="acr"><span>ACR</span><i></i></a></li>
+          <li><a href="#experts" data-s="experts"><span>Experts</span><i></i></a></li>
+          <li><a href="#packet" data-s="packet"><span>Fix</span><i></i></a></li>
+        </ol>
+      </nav>
+      <div class="clock"><span class="ro" id="ro-l"><b>00</b>Pages</span><b id="tclock">Ready</b><span class="ro" id="ro-r"><b>00</b>Issues</span><span id="tstat"></span></div>
+    </div>
+    <div class="gz">
+      <div class="g" id="g-inst"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Instances</span></div>
+      <div class="g" id="g-std"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>0/0</b><span>Laws failing</span></div>
+    </div>
+  </div>
+  <nav class="secmenu" id="secmenu" aria-label="Sections" hidden><ol id="secol"></ol></nav>
+  <div class="cmd-mini">
+    <b class="mc" id="mclock">Ready</b>
+    <a class="btn ib" id="mprev" role="link" aria-disabled="true" aria-label="Previous section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6"/></svg></a>
+    <button type="button" class="ms" id="msbtn" aria-expanded="false" aria-controls="secmenu"><span class="sr">Jump to a section. Now on </span><span id="mstage">1/10 · Scan</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg></button>
+    <a class="btn ib" id="mnext" href="#load" aria-label="Next section: Data"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 6 6-6 6"/></svg></a>
+  </div>
+  <div class="cmd-ctl">
+    <button type="button" class="cb" id="motionbtn"><span>Pause<span class="sr"> motion</span></span></button>
+    <button type="button" class="cb" id="hudtoggle"><span>Hide<span class="sr"> status panel</span></span></button>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<section id="run" class="space" aria-labelledby="run-h">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="herotxt">
+      <p class="kicker in1">Whole-site accessibility audit</p>
+      <h1 id="run-h" class="in1" style="--d:.08s">Make the web work for <b>everyone.</b></h1>
+      <p class="lead in1" style="--d:.16s;margin-bottom:0">Audit a whole site against 23 accessibility laws and standards, plus the W3C cognitive accessibility objectives. Find certified experts. Hand the fixes to your AI assistant.</p>
+      <div class="getapp hudbox in1" style="--d:.24s" id="getapp">
+        <h2>Scan your whole site</h2>
+        <p>Get the free desktop app, type your site address and press one button. It scans every page on your own computer.</p>
+        <p class="row"><button type="button" class="solid" id="deskbtn3" aria-haspopup="dialog">Get the desktop app</button><button type="button" class="ghost" id="herosample">Show a sample report</button></p>
+        <details class="opt trust"><summary>What the app does on your computer</summary><div>
+          <ul>
+            <li>Runs only when you press Start scan.</li>
+            <li>Uses Playwright 1.66.0 and axe-core 4.14.1, pinned to those exact versions and built into the app. The first scan downloads a copy of Chromium, once.</li>
+            <li>Opens a fresh browser with no saved logins and no downloads, and visits only pages on the site you typed. It never follows a redirect to another site.</li>
+            <li>Keeps the results on your computer. Nothing is sent to Roll Call or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
+            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/roll-call">github.com/mpaiva/roll-call</a>.</li>
+          </ul>
+          <p class="small" style="margin:0">Scan only sites you own or have permission to test.</p></div>
+        </details>
+        <p class="small alt"><button type="button" class="ghost" id="cmdtoggle" aria-expanded="false" aria-controls="cmdpath">Scan with one command instead</button><span>For developers. Needs Node 18 or newer.</span></p>
+      </div>
+      <div id="cmdpath" hidden>
+      <form class="runform hudbox" id="runform" novalidate>
+        <div><label class="f" for="url">Website address</label><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.example.com" spellcheck="false"></div>
+        <div><label class="f" for="maxp">Max pages</label><input id="maxp" type="number" min="1" max="5000" value="200" inputmode="numeric"></div>
+        <button type="submit" id="runbtn" class="solid">Get the command</button>
+      </form>
+      <p id="runmode" class="small" style="margin:0">A web page can't read other sites, so this prepares one command for your site.</p>
+      <p id="runstat" role="status" aria-live="polite"></p>
+      <div id="runbrowser" hidden>
+        <ol class="cmds">
+          <li><strong>Run this in a terminal.</strong> <span class="small">Needs Node 18 or newer. The first run downloads a copy of Chromium.</span>
+<pre class="code" id="cmdrun" tabindex="0" role="group" aria-label="Scan command"><code></code></pre>
+            <button type="button" class="ghost" data-copy="cmdrun">Copy command</button></li>
+          <li><strong>Load the results.</strong> The scan saves <code>a11y-scan.json</code>. Load it in the <a href="#load">Data section</a>.</li>
+        </ol>
+        <p class="small">No install, up to about 50 pages: <a id="siteopen" href="#run">open the site</a> and paste the console snippet into DevTools.</p>
+        <p class="row"><button type="button" class="ghost" data-copy="code-console">Copy console snippet</button><button type="button" class="ghost" id="deskbtn2" aria-haspopup="dialog">Get the desktop app</button></p>
+      </div>
+      </div>
+
+      <div id="preflight" class="pf hudbox" hidden>
+        <h2>System check</h2>
+        <ul class="poll">
+          <li><span>Roll Call desktop app</span><b id="pf-access" data-s="wait">Waiting</b></li>
+          <li><span>Scanner engine, built in</span><b id="pf-node" data-s="wait">Waiting</b></li>
+          <li><span>Chromium browser for scanning</span><b id="pf-engine" data-s="wait">Waiting</b></li>
+        </ul>
+        <div class="row"><button type="button" id="pfbtn">Run system check</button><button type="button" id="pfinstall" hidden>Download Chromium</button></div>
+        <p class="small" id="pfnote" style="margin:12px 0 0">The first scan downloads Chromium, about 150 MB, once. It is kept with your other Playwright browsers.</p>
+      </div>
+
+      <div id="rundesk" hidden>
+        <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+        <p class="small" id="progtext" style="margin:0 0 12px;font:500 14px var(--m)"></p>
+        <p class="row" style="margin:0 0 10px"><button type="button" class="ghost" id="cancelscan" hidden>Stop scan</button></p>
+        <details class="opt"><summary>Scan log</summary><div><pre class="code" id="runlog" tabindex="0" role="group" aria-label="Scan log"></pre></div></details>
+      </div>
+
+    </div>
+  </div>
+  <div class="crew hudbox">
+    <h2 id="crew-h">Certified experts</h2>
+    <p><b data-cpwa>761</b> certified web accessibility professionals in <b data-cpwac>37</b> countries. Each glowing point on the globe is one country.</p>
+    <a href="#experts">Find an expert</a>
+  </div>
+</section>
+
+<section id="why" class="band space gridbg" aria-labelledby="why-h">
+  <div class="wrap">
+    <p class="kicker">Why this exists</p>
+    <h2 id="why-h" class="mega">Accessibility is a right. <b>Not a feature.</b></h2>
+    <div class="stats">
+      <div><b>1.3B</b><p>people live with a significant disability. That is 1 in 6 of us.</p><a href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health">World Health Organization</a></div>
+      <div><b>95.9%</b><p>of the top million home pages fail the Web Content Accessibility Guidelines (WCAG) in ways a machine can detect.</p><a href="https://webaim.org/projects/million/">WebAIM Million, 2026</a></div>
+      <div><b>23</b><p>accessibility laws and standards, mapped here to every finding.</p><small class="small">This tool</small></div>
+    </div>
+    <div class="creed">
+      <p>A roll call tells you who is missing. On a website that shuts people out, the missing are the people who could not get in. Roll Call finds what kept them out.</p>
+      <p>Most barriers on the web are not mysteries. They are missing labels, low contrast and keyboard traps: things a scan can find in minutes and a team can fix in days. This tool makes the first step fast, then hands the second step to your AI assistant.</p>
+      <p>The rest takes people. Testers with disabilities. Certified professionals. Teams who decide that everyone gets in. Automated checks are where the work starts, never where it ends.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="band" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="kicker">Help</p>
+    <h2 id="how-h">How it works: three steps</h2>
+    <ol class="steps">
+      <li><h3 class="obj"><span>Step 1</span>Scan</h3><p>Open the desktop app, type your site address and press Start scan. The scan runs on your own computer. Developers can scan with commands instead.</p><a href="#run">Go to Scan</a></li>
+      <li><h3 class="obj"><span>Step 2</span>Review</h3><p>Read the report: the issues, the laws they touch, cognitive accessibility, what a person still has to check, and what an ACR is.</p><a href="#summary">Go to the report</a></li>
+      <li><h3 class="obj"><span>Step 3</span>Fix</h3><p>Copy the packet and give it to Claude, Codex or the AI assistant you use. Then scan again to see that the fixes worked.</p><a href="#packet">Go to Fix</a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="load" class="band" data-n="02" aria-labelledby="load-h">
+  <div class="wrap">
+    <p class="kicker">02 · Data</p>
+    <h2 id="load-h">Load results</h2>
+    <p class="lead">Use the JSON from the crawler or the console snippet. Plain axe-core output works too: one result object or an array of them.</p>
+    <div class="loadgrid">
+      <div>
+        <label class="f" for="jsonfile">Results file</label>
+        <input type="file" id="jsonfile" accept=".json,application/json">
+        <p style="margin:18px 0 0"><label class="f" for="jsonin">Or paste JSON</label></p>
+        <textarea id="jsonin" rows="6" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:14px"><button type="button" class="solid" id="loadbtn">Load results</button><button type="button" class="ghost" id="samplebtn">Show a sample report</button><button type="button" class="ghost" id="selfbtn">Show this page's own scan</button></div>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0" id="reg-h">Laws and standards to check</h3><span class="row"><button type="button" class="ghost" id="allregs">All<span class="sr"> standards</span></button><button type="button" class="ghost" id="noregs">None<span class="sr"> of the standards</span></button></span></div>
+        <p class="small" style="margin:0 0 14px">Each maps to the WCAG version and level it references. Your choice is remembered in this browser.</p>
+        <div id="regpick"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="summary" class="band" data-n="03" aria-labelledby="find">
+  <div class="wrap">
+    <p class="kicker">03 · Report <span id="srcline"></span></p>
+    <h2 id="find" class="find" tabindex="-1">Loading results</h2>
+    <p id="findsub" class="lead" style="margin:0"></p>
+    <div class="figs" id="figs"></div>
+    <div class="sumgrid">
+      <div>
+        <h3>Instances by impact</h3>
+        <ul class="bars" id="sevbars"></ul>
+        <p style="margin:32px 0 0" class="row"><a class="btn solid" href="#packet">Get the fix packet</a><a class="btn ghost" href="#experts">Find a certified expert</a></p>
+      </div>
+      <div>
+        <h3>Laws and standards affected</h3>
+        <ul class="regs" id="reggrid"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="issues" class="band" data-n="04" aria-labelledby="issues-h">
+  <div class="wrap">
+    <p class="kicker">04 · Issues</p>
+    <h2 id="issues-h">Issues, worst first</h2>
+    <div class="filters">
+      <div><label class="f" for="q">Search issues, selectors or URLs</label><input id="q" type="search" autocomplete="off"></div>
+      <div><label class="f" for="sev">Impact</label><select id="sev"><option value="">All impacts</option><option>critical</option><option>serious</option><option>moderate</option><option>minor</option></select></div>
+      <div><label class="f" for="scope">Show</label><select id="scope"><option value="reg">Issues that break a chosen standard</option><option value="all">All, including best practice</option></select></div>
+    </div>
+    <div class="scroll"><table class="stack" id="itable">
+      <caption id="icap"></caption>
+      <thead><tr><th scope="col">Impact</th><th scope="col">Issue</th><th scope="col">WCAG</th><th scope="col" class="n">Pages</th><th scope="col" class="n">Instances</th></tr></thead>
+      <tbody id="ibody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="standards" class="band" data-n="05" aria-labelledby="std-h">
+  <div class="wrap">
+    <p class="kicker">05 · Laws</p>
+    <h2 id="std-h">Where each standard stands</h2>
+    <p class="lead">A standard fails when at least one issue maps to a success criterion it requires. Passing here means only that automated rules found nothing. It is not a conformance claim.</p>
+    <div class="scroll"><table class="stack">
+      <caption>Selected standards, their WCAG baseline and the automated failures that apply</caption>
+      <thead><tr><th scope="col">Standard</th><th scope="col">Where</th><th scope="col">Baseline</th><th scope="col" class="n">Failing</th><th scope="col">Notes</th></tr></thead>
+      <tbody id="sbody"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section id="coga" class="band" data-n="06" aria-labelledby="coga-h">
+  <div class="wrap">
+    <p class="kicker">06 · Cognitive accessibility</p>
+    <h2 id="coga-h">Usable for people with cognitive and learning disabilities</h2>
+    <p class="lead">COGA is the W3C task force on cognitive and learning disabilities accessibility. Its guide, <a href="https://www.w3.org/TR/coga-usable/">Making Content Usable for People with Cognitive and Learning Disabilities</a>, sets eight objectives. Most go beyond WCAG, and a scan can only hint at them. Here is what this scan suggests, and what a person should review.</p>
+    <div class="figs" id="cogafigs" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px"></div>
+    <ol class="cogalist" id="cogalist"></ol>
+    <p class="small" id="coganote" style="margin:16px 0 0"></p>
+    <p class="small" style="margin:16px 0 0;max-width:76ch">Objective and pattern names come from the W3C note of April 29, 2021. The link between a scan finding and an objective is this tool's reading, not a W3C mapping. Signals are hints, not failures. Test with people who have cognitive and learning disabilities. Section 5 of the guide explains how.</p>
+  </div>
+</section>
+
+<section id="manual" class="band" data-n="07" aria-labelledby="man-h">
+  <div class="wrap">
+    <p class="kicker">07 · Manual checks</p>
+    <h2 id="man-h">What a person still has to check</h2>
+    <p class="lead" id="mlead"></p>
+    <div class="mcols">
+      <div><h3>No automated test</h3><ul class="mlist" id="mnone"></ul></div>
+      <div><h3>Partly automated, confirm by hand</h3><ul class="mlist" id="mpart"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="acr" class="band" data-n="08" aria-labelledby="acr-h">
+  <div class="wrap">
+    <p class="kicker">08 · Conformance report</p>
+    <h2 id="acr-h">What an ACR is, and what goes in it</h2>
+    <p class="lead">Buyers often ask a vendor for an Accessibility Conformance Report (ACR). It says, criterion by criterion, how well one product meets accessibility standards. Here is how to read one, and what this scan can and cannot put in it.</p>
+    <ol class="steps">
+      <li><h3 class="obj"><span>The blank form</span>VPAT</h3><p>The Voluntary Product Accessibility Template (VPAT) is a free template from the Information Technology Industry Council (ITI). The current version is 2.5Rev. It comes in four editions: WCAG, 508 for the United States, EU for EN 301 549, and INT for all three.</p><a href="https://www.itic.org/policy/accessibility/vpat">Get the template from ITI</a></li>
+      <li><h3 class="obj"><span>The filled-in form</span>ACR</h3><p>When a vendor completes the template for one product and one version, the result is the ACR. People often say VPAT when they mean ACR.</p><a href="https://www.section508.gov/sell/how-to-create-acr-with-vpat/">How to write one, from Section508.gov</a></li>
+      <li><h3 class="obj"><span>Who uses it</span>Buyers and vendors</h3><p>Governments, universities and large companies ask for it before they buy. Vendors write it. The strongest reports come from an independent expert who tests by hand and with assistive technology.</p><a href="#experts">Find a certified expert</a></li>
+    </ol>
+    <div class="acrgrid">
+      <div>
+        <h3>The words in the conformance column</h3>
+        <dl class="terms">
+          <dt>Supports</dt><dd>The product meets the criterion, with no known defects.</dd>
+          <dt>Partially Supports</dt><dd>Some parts of the product meet it and some do not.</dd>
+          <dt>Does Not Support</dt><dd>Most of the product does not meet it.</dd>
+          <dt>Not Applicable</dt><dd>The criterion does not apply. For example, captions for a product with no video.</dd>
+          <dt>Not Evaluated</dt><dd>Nobody tested it. This is allowed only for Level AAA criteria.</dd>
+        </dl>
+        <p class="small" style="margin:14px 0 0">Each row has three columns: the criterion, the conformance level, and remarks. Read the remarks first. They say what works, what fails, and for whom.</p>
+      </div>
+      <div>
+        <h3>Signs of a report you can trust</h3>
+        <ul class="mlist">
+          <li>It names the product, the version and the report date.</li>
+          <li>It says how the product was tested: by whom, and with which browsers and assistive technology.</li>
+          <li>Every Partially Supports and Does Not Support has a remark that explains the gap.</li>
+          <li>It uses the edition that your law or contract needs.</li>
+        </ul>
+        <h3 style="margin-top:28px">Warning signs</h3>
+        <ul class="mlist">
+          <li>Every row says Supports, with no remarks.</li>
+          <li>Testing was automated only.</li>
+          <li>The report is old, or covers a different version.</li>
+          <li>Not Applicable appears on features the product clearly has.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Which report for which country</h3>
+    <p class="small" style="margin:0 0 12px;max-width:76ch">The VPAT comes in four editions: 508, EU (EN 301 549), WCAG, and INT, which combines all three. Most countries build on WCAG, so a WCAG-based report is the common ground.</p>
+    <div class="scroll" style="margin-bottom:36px"><table class="stack" id="acrwhere">
+      <caption class="sr">Which accessibility report buyers usually ask for, by country</caption>
+      <thead><tr><th scope="col">Where</th><th scope="col">What applies</th><th scope="col">What to provide</th></tr></thead>
+      <tbody>
+        <tr><td><b>United States</b></td><td>Federal agencies: Revised Section 508. States, universities, companies: usually WCAG 2.1 or 2.2 AA.</td><td>ACR on the 508 edition for federal buyers, or the WCAG edition.</td></tr>
+        <tr><td><b>European Union</b></td><td>EN 301 549 for public bodies. The European Accessibility Act for many private services since June 2025.</td><td>ACR on the EU edition for buyers. For services covered by the Act, an accessibility statement in the terms and conditions.</td></tr>
+        <tr><td><b>United Kingdom</b></td><td>Public sector accessibility regulations. Government guidance tests against WCAG 2.2 AA.</td><td>A published accessibility statement for public-sector sites. Buyers often ask for an ACR too.</td></tr>
+        <tr><td><b>Canada</b></td><td>CAN/ASC - EN 301 549:2024, Canada's free copy of the European standard.</td><td>ACR on the EU or INT edition.</td></tr>
+        <tr><td><b>Australia</b></td><td>AS EN 301 549, the Australian copy of the European standard.</td><td>ACR on the EU or INT edition, or a WCAG 2.1 AA report. Some states call it a declaration of conformance.</td></tr>
+        <tr><td><b>Japan</b></td><td>JIS X 8341-3, Japan's version of WCAG.</td><td>Published test results that list each success criterion as met or not met.</td></tr>
+        <tr><td><b>Several countries</b></td><td>A mix of the above.</td><td>ACR on the INT edition, which covers 508, EN 301 549 and WCAG in one report.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small" style="margin:-24px 0 36px;max-width:76ch">A general guide, checked December 2026. It is not legal advice: check the contract or the law that applies to you.</p>
+    <h3>What this scan can put in an ACR</h3>
+    <p class="lead" id="acrlead" style="margin-bottom:8px"></p>
+    <div class="figs" id="acrfigs" style="grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px"></div>
+    <div class="filters" style="grid-template-columns:minmax(0,22em) auto;align-items:end;justify-content:start">
+      <div><label class="f" for="acrshow">Show</label><select id="acrshow"><option value="fail">Criteria where the scan found failures</option><option value="all">All Level A and AA criteria</option></select></div>
+      <div class="row"><button type="button" class="ghost" id="acrcopy">Copy evidence notes</button><span id="acrstat" role="status" aria-live="polite" class="small"></span></div>
+    </div>
+    <div class="scroll"><table class="stack" id="atable">
+      <caption id="acap"></caption>
+      <thead><tr><th scope="col">Criterion</th><th scope="col">Level</th><th scope="col">Scan evidence</th><th scope="col">Still to do</th></tr></thead>
+      <tbody id="abody"></tbody>
+    </table></div>
+    <p class="small" style="margin:16px 0 0;max-width:76ch">These are evidence notes for the person who writes the report. They are not an ACR. A scan can show that a criterion fails. It can never show that a criterion is supported.</p>
+  </div>
+</section>
+
+<section id="experts" class="band space" data-n="09" aria-labelledby="x-h">
+  <div class="wrap">
+    <p class="kicker">09 · Experts</p>
+    <h2 id="x-h">Certified help for your conformance report</h2>
+    <p class="lead">An Accessibility Conformance Report (ACR) needs a person to judge every criterion, including the ones no scan can test. It is often built on the Voluntary Product Accessibility Template (VPAT). The International Association of Accessibility Professionals (IAAP) certifies people for that work. Its CPWA credential stands for Certified Professional in Web Accessibility. Each point marks a country where CPWA holders who opted in are based.</p>
+    <div class="regbar" id="regbar">
+      <p class="kicker" id="reg-l" style="margin:0">Filter by region</p>
+      <div class="regions" role="group" aria-labelledby="reg-l" id="regions">
+            <button type="button" data-r="world" aria-pressed="true">World</button><button type="button" data-r="am" aria-pressed="false">Americas</button><button type="button" data-r="eu" aria-pressed="false">Europe</button><button type="button" data-r="as" aria-pressed="false">Asia and Pacific</button>
+          </div>
+    </div>
+    <div class="xgrid">
+      <div class="xside">
+        <div class="xfig"><div><b data-cpwa>761</b><span>CPWA holders listed</span></div><div><b data-cpwac>37</b><span>Countries</span></div></div>
+        <h3 id="clist-h">By country<span id="clist-r"></span></h3>
+        <ul class="clist" id="clist" aria-labelledby="clist-h"></ul>
+      </div>
+      <div class="xmap">
+        <div class="mapwrap" id="mapwrap">
+        <div class="maptools">
+          <div class="zoom" role="group" aria-label="Zoom the map"><button type="button" class="ghost" id="zin" aria-label="Zoom in">+</button><button type="button" class="ghost" id="zout" aria-label="Zoom out">−</button><button type="button" class="ghost" id="zreset">Reset</button></div>
+          <button type="button" class="ghost mapexp" id="mapexp" aria-haspopup="dialog">Expand map</button>
+        </div>
+        <div class="mapbox hudbox" id="mapbox">
+          <canvas id="map" aria-hidden="true"></canvas>
+          <div class="xh" id="xh" hidden></div><div class="xv" id="xv" hidden></div>
+          <div class="maptip" id="maptip" hidden></div>
+          <span class="mapnote" id="mapnote">Choose a region, then a country</span>
+        </div>
+        <div class="mapsel" id="mapsel" hidden><p><b id="ms-name"></b> <span id="ms-count"></span></p><p class="row"><a class="btn solid" id="ms-link" href="https://www.linkedin.com/search/results/people/?keywords=CPWA">Find on LinkedIn</a><button type="button" class="ghost" id="ms-clear">Clear</button></p></div>
+        <p class="small mapuse" id="mapuse">Drag to move the map. Zoom with the buttons, a pinch, or Ctrl and scroll. On a touch screen, use two fingers here, or one finger in the expanded map.</p>
+        <p class="maphint small" id="maphint" hidden>Turn your phone sideways for a wider map.</p>
+        </div>
+        <p class="small" style="margin:12px 0 0">Source: IAAP Certified Professional Directory, CPWA filter, counted December 12, 2026. Counts by country only. The directory lists people who opted in, so real numbers are higher. Points sit at country centers, not cities.</p>
+      </div>
+    </div>
+    <div class="xconn">
+      <div>
+        <h3 id="conn-h" style="margin:0 0 6px">Connect with a professional</h3>
+        <ol class="plan conn">
+          <li><b>Check</b>Find someone in the IAAP directory. That confirms they hold the CPWA.</li>
+          <li><b>Find</b>Type their name below to open a LinkedIn search for them.</li>
+          <li><b>Ask</b>Send a connection request with the note below. LinkedIn lets you message people once you are connected.</li>
+        </ol>
+        <p class="row" style="margin:0 0 18px"><a class="btn solid" href="https://www.accessibilityassociation.org/certification-portal/s/certified-professional-directory">Open the IAAP directory</a><a class="btn ghost" id="xlink" href="https://www.linkedin.com/search/results/people/?keywords=CPWA">Find CPWAs on LinkedIn</a></p>
+        <p class="small" style="margin:12px 0 0">Nothing you type here is saved or sent anywhere. LinkedIn search needs a LinkedIn account. Pick the profile that matches the person you found in the directory.</p>
+      </div>
+      <div>
+        <form id="connform" class="connform hudbox" novalidate aria-labelledby="conn-h">
+          <div><label class="f" for="cn-name">Their name, as in the IAAP directory</label><input id="cn-name" autocomplete="off" required aria-describedby="cn-err"><p id="cn-err" class="small err" hidden></p></div>
+          <div class="two"><div><label class="f" for="cn-need">What you need</label><select id="cn-need"><option>an accessibility audit</option><option>an Accessibility Conformance Report (ACR)</option><option>a review of our accessibility fixes</option><option>accessibility training for our team</option></select></div>
+          <div><label class="f" for="cn-prod">For which product <span class="opt">(optional)</span></label><input id="cn-prod" autocomplete="off"></div></div>
+          <div class="two"><div><label class="f" for="cn-when">By when <span class="opt">(optional)</span></label><input id="cn-when" autocomplete="off" placeholder="" aria-describedby="cn-when-h"><p id="cn-when-h" class="small" style="margin:6px 0 0">For example: end of March</p></div>
+          <div><label class="f" for="cn-me">Your name <span class="opt">(optional)</span></label><input id="cn-me" autocomplete="name"></div></div>
+          <button type="submit" class="solid">Prepare LinkedIn search and note</button>
+        </form>
+        <div id="connout" class="connout" hidden>
+          <h4 id="connout-h" tabindex="-1">Ready for <span id="co-name"></span></h4>
+          <p class="row" style="margin:0 0 14px"><a class="btn solid" id="co-link" href="https://www.linkedin.com/">Search LinkedIn</a></p>
+          <label class="f" for="co-note">Note for the connection request</label>
+          <textarea id="co-note" rows="6" aria-describedby="co-count"></textarea>
+          <p class="row" style="margin:10px 0 0"><button type="button" class="ghost" id="co-copy">Copy note</button><span id="co-count" class="small"></span></p>
+          <p id="co-stat" class="small" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packet" class="band" data-n="10" aria-labelledby="pk-h">
+  <div class="wrap">
+    <p class="kicker">10 · Fix</p>
+    <h2 id="pk-h">Hand it to your AI assistant</h2>
+    <p class="lead">Copy this Markdown into Claude, Codex, Cursor or any AI coding assistant with your code open. It says what to fix, in what order, under which standards, and how to prove the fix worked. It also asks for a cognitive accessibility review.</p>
+    <div class="pkopts">
+      <div><label class="f" for="stack">Stack and repo notes</label><textarea id="stack" rows="3" placeholder="e.g. Next.js 15, Tailwind, components in src/components, tokens in tokens.css"></textarea></div>
+      <div><label class="f" for="maxi">Examples per issue</label><select id="maxi"><option>3</option><option selected>5</option><option>10</option><option value="999">All saved</option></select>
+        <label class="chk" style="margin-top:8px"><input type="checkbox" id="incman" checked><span>Include the manual check list</span></label>
+        <label class="chk"><input type="checkbox" id="incbp" checked><span>Include best-practice issues</span></label>
+        <label class="chk"><input type="checkbox" id="inccoga" checked><span>Include the cognitive accessibility review (COGA)</span></label></div>
+    </div>
+    <div class="row"><button type="button" class="solid" id="copypk">Copy packet</button><button type="button" class="ghost" id="dlpk" hidden>Download .md</button><span id="pkstat" role="status" aria-live="polite" class="small"></span></div>
+    <div class="console hudbox">
+      <header><span>a11y-fix-packet.md</span><span>For any AI assistant</span></header>
+      <pre id="pkout" tabindex="0" role="group" aria-label="Packet preview"></pre>
+    </div>
+    <details class="opt askai" id="askai">
+      <summary>Send it to Claude with your own API key</summary>
+      <div>
+        <p class="small" style="margin:0 0 14px">Optional. The packet and your key go straight from this browser to Anthropic. Roll Call has no server and never sees either. Requests are billed to your Anthropic account.</p>
+        <form id="aiform" class="aiform" novalidate>
+          <div><label class="f" for="aikey">Anthropic API key</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" aria-describedby="aikey-h aikey-err"><p id="aikey-h" class="small" style="margin:6px 0 0">Starts with sk-ant-. Create one at <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>.</p><p id="aikey-err" class="small err" hidden></p></div>
+          <div class="two">
+            <div><label class="f" for="aitask">What you want</label><select id="aitask"><option value="plan">A fix plan, in priority order</option><option value="explain">The issues explained in plain language</option><option value="code">Code fixes for the top five issues</option></select></div>
+            <div><label class="f" for="aimodel">Model</label><select id="aimodel"><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="airemember"><span>Remember the key on this device</span></label>
+          <p class="row" style="margin:0"><button type="submit" class="solid" id="aigo">Ask Claude</button><button type="button" class="ghost" id="aistop" hidden>Stop</button><button type="button" class="ghost" id="aiforget" hidden>Forget the key</button></p>
+        </form>
+        <p id="aistat" role="status" aria-live="polite" class="small"></p>
+        <div class="console hudbox" id="aiout" hidden>
+          <header><span>Claude's answer</span><button type="button" class="ghost" data-copy="aitext">Copy answer</button></header>
+          <pre id="aitext" tabindex="0" role="group" aria-label="Claude's answer"></pre>
+        </div>
+        <p class="small" style="margin:10px 0 0">Check the answer before you change code. AI can be wrong.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+
+
+<section id="scan" class="band" aria-labelledby="scan-h">
+  <div class="wrap">
+    <p class="kicker">Tools</p>
+    <h2 id="scan-h">Scanner scripts</h2>
+    <p class="lead">The same scanner the desktop app runs, a console version, and a quick check for pasted HTML.</p>
+    <details class="opt">
+      <summary>Command line scanner</summary>
+      <div>
+        <p>Run <code>npx roll-call-scan example.com</code>. It follows the sitemap and same-site links, renders each page in Chromium, and saves <code>a11y-scan.json</code>. Options: <code>--max 50</code> for fewer pages, <code>--chrome</code> to use your installed Chrome. Below is the scanner's source, also on <a href="https://github.com/mpaiva/roll-call/tree/main/packages/scan">GitHub</a>.</p>
+        <button type="button" class="ghost" data-copy="code-node">Copy source</button>
+{{NODE}}
+      </div>
+    </details>
+    <details class="opt">
+      <summary>Browser console crawler</summary>
+      <div>
+        <p>Open any page of the site, paste this into the DevTools Console and press Enter. It scans same-site pages in a hidden frame and copies the results. It won't work if the site's security policy blocks cdnjs or refuses to be framed.</p>
+        <button type="button" class="ghost" data-copy="code-console">Copy snippet</button>
+{{CONS}}
+      </div>
+    </details>
+    <details class="opt">
+      <summary>Scan pasted HTML here</summary>
+      <div>
+        <p>Scripts are removed and outside stylesheets may not load, so contrast and layout results can differ from the live page.</p>
+        <label class="f" for="htmlin">Page HTML</label>
+        <textarea id="htmlin" rows="6" spellcheck="false"></textarea>
+        <div class="row" style="margin-top:14px"><button type="button" id="htmlscan">Scan this HTML</button></div>
+      </div>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer class="end space gridbg">
+  <div class="wrap">
+    <p class="kicker">Keep going</p>
+    <p class="mega">Accessibility is never done. <b>Scan again after every release.</b></p>
+    <div class="selfaudit">
+      <h2 class="h3">Held to its own rules</h2>
+      <div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><b>{{SELF_V}}</b><span>Rule failures found</span></div><div><b>{{SELF_N}}</b><span>States scanned</span></div><div><b>23</b><span>Laws and standards checked</span></div></div>
+      <p>This page was scanned on December 12, 2026 with the same rule set its crawler uses: axe-core {{SELF_ENGINE}}, covering the Web Content Accessibility Guidelines 2.0 to 2.2 at levels A, AA and AAA, plus best practices. The states cover both themes, phone and 400% zoom widths, every panel open, and the desktop dialog. Contrast, keyboard reach, focus visibility, target size, reflow and text spacing were also measured by script. The crawler's cognitive signals for this page: sentences average {{SELF_AVG}} words, headings, search and a help link are present, nothing plays or moves without end, and all motion stops when reduced motion is switched on.</p>
+      <p class="small">On layered backgrounds axe-core could not decide its contrast rules ({{SELF_REVIEW}} undecided rule results across the {{SELF_N}} states), so those colors were measured separately. No scan replaces testing with screen readers and with disabled people.</p>
+      <p><button type="button" class="ghost" id="selfbtn2">Load this scan into the report</button></p>
+    </div>
+    <div class="endgrid">
+      <div>
+        <h2 class="h3">Built to be used by everyone</h2>
+        <ul class="prac">
+          <li>Every control works from the keyboard, with a focus ring you can always see.</li>
+          <li>Body text has a contrast of 7 to 1 or better, in light and dark.</li>
+          <li>One button pauses all motion. Motion also pauses by itself whenever your system asks for less.</li>
+          <li>The globe and the map are decoration. The same data is in lists and tables.</li>
+          <li>Status changes are announced to screen readers without moving focus.</li>
+          <li>It reflows to 320 pixels wide and supports forced colors and high contrast.</li>
+          <li>Plain words, clear steps and no time limits. Your choices are remembered on this device.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="h3">Read before relying on it</h2>
+        <p class="small">Baselines reflect what each law or standard references as of December 2026. Several apply only to certain sectors, and EN 301 549 and ABNT NBR 17225 add requirements beyond WCAG that no WCAG rule set tests. This is engineering triage, not legal advice. Confirm obligations with counsel.</p>
+        <p class="small">Automated rules come from <a href="https://github.com/dequelabs/axe-core">axe-core</a>. Automated testing finds a minority of WCAG issues, so a clean scan is a starting point, not a pass.</p>
+      </div>
+    </div>
+    <div class="credit">
+      <p class="who">Roll Call, by Marcelo Paiva</p>
+      <p>Dedicated to the accessibility community: the testers, advocates and builders who keep the web open.</p>
+      <p class="small">© 2026 Marcelo Paiva. Open source. The code is under the MIT License. The words and the design are under the <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license (CC BY 4.0)</a>. Use it, share it and adapt it, with credit. Built with axe-core (MPL 2.0), three.js (MIT), and the Barlow and IBM Plex Mono typefaces (OFL).</p>
+      <details class="opt lic"><summary>Read the MIT License</summary><div class="small"><p>MIT License</p><p>Copyright (c) 2026 Marcelo Paiva</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></div></details>
+    </div>
+  </div>
+</footer>
+
+<dialog id="mapdlg" class="mapdlg" aria-label="Map of certified professionals"><button type="button" class="ghost mapclose" id="mapclose">Close map</button><div id="mapslot"></div></dialog>
+<dialog id="dock" aria-labelledby="dock-h">
+  <div class="dk">
+    <div class="dkv" aria-hidden="true">
+      <div class="dkring">
+        <svg viewBox="0 0 100 100"><circle class="t2" cx="50" cy="50" r="49" stroke-dasharray=".5 2.07"/><circle class="t1" cx="50" cy="50" r="46"/><circle class="pr" cx="50" cy="50" r="46" transform="rotate(-90 50 50)"/></svg>
+        <img class="dkicon" id="dkicon" alt="" src="{{ICON}}">
+        <div class="dkorb"></div>
+      </div>
+      <div class="dkstate" id="dkstate">Free</div>
+    </div>
+    <div class="dkb">
+      <button type="button" class="dkx" id="dockx" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button>
+      <p class="kicker">Desktop app</p>
+      <h2 id="dock-h" tabindex="-1" autofocus>Get Roll Call for your computer</h2>
+      <p class="small" style="font-size:16px;margin-bottom:12px">Free and open source. One button scans your whole site, on your own computer.</p>
+      <ul class="dl" aria-label="Downloads">
+        <li data-os="mac"><a class="btn solid" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-mac.dmg">Download for Mac</a><span>macOS 12 or newer, Apple silicon and Intel</span></li>
+        <li data-os="win"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-Setup.exe">Download for Windows</a><span>Windows 10 or 11</span></li>
+        <li data-os="linux"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call.AppImage">Download for Linux</a><span>AppImage, 64-bit</span></li>
+      </ul>
+      <p class="small" style="margin:8px 0 0"><a href="https://github.com/mpaiva/roll-call/releases">All versions and release notes</a></p>
+      <details class="opt" style="margin-top:14px"><summary>If your computer warns about the app</summary><div>
+        <p class="small" style="margin:0">The app is not code-signed yet, so your system may ask you to confirm. On a Mac, Control-click the app, choose Open, then Open again. On Windows, choose More info, then Run anyway. Only download it from this page or the GitHub releases page.</p></div>
+      </details>
+      <p id="dockstat" role="status" aria-live="polite"></p>
+      <div class="row"><button type="button" class="ghost" id="dockclose">Close</button></div>
+    </div>
+  </div>
+</dialog>

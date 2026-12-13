@@ -1,0 +1,91 @@
+// ===== Scan: one command in a browser, one button in the Roll Call desktop app =====
+// Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
+{
+const A=window.__a11y,$=A.$,store=A.store;
+const rc=window.rollcall||null; // set only inside the Roll Call desktop app, by its preload script
+const fire=d=>document.dispatchEvent(new CustomEvent('a11y:scan',{detail:d}));
+const rstat=$('#runstat'),say=t=>{rstat.textContent=t};
+const logEl=$('#runlog'),log=t=>{logEl.textContent+=t.endsWith('\n')?t:t+'\n';if(logEl.textContent.length>60000)logEl.textContent=logEl.textContent.slice(-40000);logEl.scrollTop=logEl.scrollHeight};
+let busy=false;
+$('#url').value=store.get('url','');$('#maxp').value=store.get('maxp',200);
+function target(){const raw=$('#url').value.trim();if(!raw)return null;let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{return null}return /^https?:$/.test(u.protocol)&&(u.hostname.includes('.')||u.hostname==='localhost')&&!u.username&&!u.password?u:null}
+const maxPages=()=>Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));
+const setProg=f=>{$('#progbar').style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%'};
+const shq=s=>/^[\w.:\/?=&%~+-]+$/.test(s)?s:'"'+s.replace(/["\\$`]/g,'\\$&')+'"';
+const command=(u,m)=>`npx roll-call-scan ${shq(u.href)}${m!==200?' --max '+m:''}`;
+
+$('#runform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const u=target(),inp=$('#url');
+  if(!u){say('Enter a full web address, like https://www.example.com.');inp.setAttribute('aria-invalid','true');inp.setAttribute('aria-describedby','runstat');inp.focus();return}
+  inp.removeAttribute('aria-invalid');inp.removeAttribute('aria-describedby');
+  const m=maxPages();
+  inp.value=u.href;$('#maxp').value=m;store.set('url',u.href);store.set('maxp',m);
+  $('#cmdrun').firstElementChild.textContent=command(u,m);
+  const a=$('#siteopen');a.href=u.href;a.textContent='open '+u.host;
+  if(rc)desktopScan(u,m);
+  else{$('#runbrowser').hidden=false;say(`Command ready for ${u.host}. Run it, then load the results.`)}
+});
+
+// ---------- desktop app ----------
+const PF={access:$('#pf-access'),node:$('#pf-node'),engine:$('#pf-engine')};
+const setPf=(k,s,t)=>{PF[k].dataset.s=s;PF[k].textContent=t};
+async function preflight(){
+  setPf('access','go','Ready');setPf('node','go','Ready');setPf('engine','run','Checking');
+  let ok=false;try{ok=(await rc.check()).chromium}catch{}
+  setPf('engine',ok?'go':'no',ok?'Ready':'Not downloaded yet');$('#pfinstall').hidden=ok;
+  return ok;
+}
+async function installBrowser(){
+  $('#pfinstall').disabled=true;setPf('engine','run','Downloading');say('Downloading Chromium for scanning. This happens once and takes a few minutes.');
+  $('#rundesk').hidden=false;
+  try{await rc.installBrowser();setPf('engine','go','Ready');$('#pfinstall').hidden=true;say('Chromium is ready. You can start a scan.');return true}
+  catch(e){setPf('engine','no','Failed');say('Chromium could not be downloaded: '+(e.message||e)+'. Check your connection and try again.');return false}
+  finally{$('#pfinstall').disabled=false}
+}
+async function desktopScan(u,m){
+  if(busy)return;busy=true;
+  const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;
+  let started=false;
+  try{
+    if(!(await preflight())&&!(await installBrowser()))return;
+    say(`Scanning ${u.host}, up to ${m} pages.`);started=true;fire({state:'start',host:u.host,total:m,t0:Date.now()});
+    const json=await rc.scan({url:u.href,max:m});
+    if(!json.pages.length)throw new Error('No pages could be scanned. Check the address and that the site is reachable.');
+    setProg(1);fire({state:'done',host:u.host,n:json.pages.length,total:m});started=false;
+    A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
+    say(`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`);
+    const d=A.last;if(d){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
+    $('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
+  }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
+  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'})}
+}
+if(rc){
+  document.body.classList.add('app');
+  rc.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (.*)$/.exec(t.trim());if(m){setProg(m[1]/m[2]);$('#progtext').textContent=`${m[1]} of up to ${m[2]} pages · ${m[3]}`;fire({state:'page',n:+m[1],total:+m[2]})}});
+  $('#getapp').hidden=true;$('#cmdpath').hidden=false;$('#preflight').hidden=false;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
+  $('#runbtn').textContent='Start scan';
+  $('#runmode').textContent='Start scan crawls the site on this computer with the built-in scanner, then loads the report here.';
+  $('#pfbtn').addEventListener('click',preflight);$('#pfinstall').addEventListener('click',installBrowser);
+  $('#cancelscan').addEventListener('click',()=>{rc.cancel();say('Stopping after the current page.')});
+  preflight().then(ok=>say(ok?'Everything is ready. Type an address and press Start scan.':'One more step: download Chromium for scanning, then start a scan.'));
+}
+
+// ---------- download dialog (browser only) ----------
+const dlg=$('#dock');let opener=null;
+const os=(()=>{const p=(navigator.userAgentData?.platform||navigator.platform||navigator.userAgent).toLowerCase();return /mac|iphone|ipad/.test(p)?'mac':/win/.test(p)?'win':/linux|x11/.test(p)?'linux':''})();
+function openDock(e){
+  opener=e?.currentTarget||null;
+  // Put the download for this computer first and make it the main button.
+  const list=dlg.querySelector('.dl'),mine=os&&list.querySelector(`[data-os="${os}"]`);
+  if(mine){list.prepend(mine);list.querySelectorAll('a.btn').forEach(a=>{a.classList.toggle('solid',a.closest('li')===mine);a.classList.toggle('ghost',a.closest('li')!==mine)})}
+  $('#dockstat').textContent=/android|iphone|ipad/i.test(navigator.userAgent)?'The app runs on Mac, Windows and Linux computers, not on phones. Open this page on a computer to download it.':'';
+  dlg.classList.remove('lift');dlg.showModal();setTimeout(()=>dlg.classList.add('lift'),A.motion()?120:0);
+}
+for(const id of ['#deskbtn','#deskbtn2','#deskbtn3'])$(id).addEventListener('click',openDock);
+const ct=$('#cmdtoggle');ct.addEventListener('click',()=>{const open=ct.getAttribute('aria-expanded')!=='true';ct.setAttribute('aria-expanded',String(open));$('#cmdpath').hidden=!open});
+$('#herosample').addEventListener('click',()=>{$('#samplebtn').click();$('#summary').scrollIntoView();$('#find').focus({preventScroll:true})});
+for(const id of ['#dockx','#dockclose'])$(id).addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{opener?.focus?.()});
+}
