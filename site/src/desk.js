@@ -15,8 +15,8 @@ const setProg=f=>{f=Math.max(0,Math.min(1,f));$('#progbar').style.width=Math.rou
 const pad2=n=>String(n).padStart(2,'0'),hms=s=>[s/3600|0,(s/60|0)%60,s%60|0].map(pad2).join(':');
 let prog=null,clock=0;
 function progStart(m){prog={t0:Date.now(),n:0,max:m,est:m,issues:0,said:0,saidAt:Date.now()};$('#ps-pages').textContent='00';$('#ps-left').textContent='Estimating';$('#ps-issues').textContent='00';$('#ps-time').textContent='00:00:00';$('#progwrap').setAttribute('aria-valuetext','Starting');
-  clearInterval(clock);clock=setInterval(()=>{if(prog)$('#ps-time').textContent=hms((Date.now()-prog.t0)/1000)},1000);flyClear()}
-function progStop(){clearInterval(clock);prog=null}
+  document.body.classList.add('scanning');clearInterval(clock);clock=setInterval(()=>{if(prog)$('#ps-time').textContent=hms((Date.now()-prog.t0)/1000)},1000);flyClear()}
+function progStop(){clearInterval(clock);prog=null;document.body.classList.remove('scanning')}
 function progPage(n,max,url,issues,more){
   if(!prog)return;const p=prog;p.n=n;p.issues=issues??p.issues;p.est=more==null?max:Math.min(max,n+more);
   const el=(Date.now()-p.t0)/1000,left=n>=3&&p.est>n?el/n*(p.est-n):null;
@@ -32,15 +32,15 @@ function progPage(n,max,url,issues,more){
   if(planet)$('#gpprog').textContent=`${n} of ${p.est<max?p.est:'up to '+max} pages · ${p.issues} issue${p.issues===1?'':'s'}`;
   fly(url);fire({state:'page',n,total:p.est});
 }
-// A few of the latest addresses drift across the planet. Decoration only: the progress above is what assistive technology reads.
-const flyEl=$('#urlfly');
-function flyClear(){flyEl.textContent=''}
+// A tiny terminal over the planet logs each page as it is scanned. Decoration only: the progress panel is what assistive technology reads.
+const flyEl=$('#urlfly'),flyLog=flyEl.querySelector('.tlog');let flyIssues=0;
+function flyLine(text,cls){const l=document.createElement('span');l.className=cls||'';l.textContent=text;flyLog.append(l);while(flyLog.children.length>24)flyLog.firstElementChild.remove()}
+function flyClear(){flyLog.textContent='';flyIssues=0;flyEl.querySelector('.thost').textContent=$('#url').value.replace(/^https?:\/\/|\/$/g,'');flyLine('$ incluo scan','tc')}
 function fly(url){
   let path;try{const u=new URL(url);path=(u.pathname+u.search)||'/'}catch{path=url}
-  const s=document.createElement('span');s.textContent=path.length>48?path.slice(0,47)+'…':path;
-  s.style.setProperty('--x',(8+Math.random()*44).toFixed(1)+'%');flyEl.prepend(s);
-  while(flyEl.children.length>(A.motion()?7:5))flyEl.lastElementChild.remove();
-  if(A.motion())s.addEventListener('animationend',()=>s.remove());
+  if(path.length>34)path=path.slice(0,33)+'…';
+  const add=prog?prog.issues-flyIssues:0;if(prog)flyIssues=prog.issues;
+  flyLine(`✓ ${path}${add>0?`  +${add} issue${add===1?'':'s'}`:''}`,add>0?'tw':'');
 }
 const shq=s=>/^[\w.:\/?=&%~+-]+$/.test(s)?s:'"'+s.replace(/["\\$`]/g,'\\$&')+'"';
 const command=(u,m)=>`npx incluo ${shq(u.href)}${m!==200?' --max '+m:''}`;
