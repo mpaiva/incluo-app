@@ -169,11 +169,11 @@ else{
     let GW=1,GH=1,speed=1,tx=0,ty=0;const topEl=document.querySelector('.top'),txtEl=document.querySelector('.herotxt');
     const gfit=()=>{GW=gc.clientWidth;GH=gc.clientHeight;if(!GW||!GH)return;gr.setSize(GW,GH,false);gcam.aspect=GW/GH;gcam.updateProjectionMatrix();
       const h=Math.tan(15*Math.PI/180)*gcam.position.z,w=h*gcam.aspect;
-      const boxed=gc.parentElement.id==='gpcanvas',narrow=boxed||matchMedia('(max-width:980px)').matches;
+      const boxed=gc.parentElement.id==='gpcanvas',narrow=!boxed&&matchMedia('(max-width:980px)').matches;
       // On narrow screens the planet is small, so the scan line is drawn thinner to keep it in proportion.
       // Narrow: a hairline. Scanned dots light up without growing, no fading trail, no wide glow.
       mLine.uniforms.px.value=DPR*(narrow?.42:1);mLine.uniforms.color.value.set(narrow?'#7dff7d':'#c8ffc8');mGlow.uniforms.alpha.value=narrow?0:.28;SU.scanW.value=narrow?.016:.075;SU.scanGrow.value=narrow?0:1.3;SU.scanTail.value=narrow?0:.4;mFan.opacity=narrow?.06:.14;
-      if(boxed){rig.position.set(0,0,0);rig.scale.setScalar(h/1.62)} // Scan again: the whole planet and its orbits, centred in the report's grade box
+      if(boxed){const s=h*1.08;rig.position.set(w-s*.5,-h*.12,0);rig.scale.setScalar(s)} // Scan again: a close-up planet like the hero's, bleeding off the right of the report's grade box
       else if(!narrow){rig.position.set(Math.max(.4,w-.98),.06,0);rig.scale.setScalar(1)}
       else{ // narrow: a whole small planet, centred in the band of sky between the header and the headline
         const cr=gc.getBoundingClientRect(),top=topEl.offsetParent?topEl.getBoundingClientRect().bottom-cr.top:16,bot=txtEl.getBoundingClientRect().top-cr.top-8,u=2*h/GH,R=Math.max(32,((bot-top)/2-6)/1.16);

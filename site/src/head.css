@@ -166,10 +166,12 @@ legend{font:600 13px var(--f);text-transform:uppercase;letter-spacing:.18em;colo
 .gscale li[aria-current] b{color:var(--gc)}
 .grade.scanning{--gc:var(--acc);color-scheme:dark;background:#000;color:var(--ink);border-color:var(--line);border-top-color:var(--gc)} /* the planet is drawn for a night sky, so this box stays dark in both themes */
 .grade.scanning>:not(.gplanet){display:none}
-.gplanet{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
-.gpcanvas{position:relative;aspect-ratio:1;min-height:180px}
+.grade.scanning{padding:0;overflow:hidden}
+.gplanet{grid-column:1/-1;position:relative;min-height:clamp(300px,26vw,380px);display:flex;align-items:center}
+.gpcanvas{position:absolute;inset:0}
 .gpcanvas #globe{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:none;mask-image:none}
-.gpinfo p{margin:0}.gpinfo .gname{word-break:break-word}.gpinfo button{margin-top:16px;min-height:44px;padding:8px 18px}
+.gpinfo{position:relative;z-index:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;width:min(68%,320px);padding:24px 40px 24px 24px;background:linear-gradient(90deg,#000 66%,rgba(0,0,0,.8) 84%,transparent)}
+.gpinfo p{margin:0}.gpinfo .gname{word-break:break-word}.gpinfo button{margin-top:16px;min-height:44px;padding:8px 18px;align-self:flex-start;background:#000}
 @media(max-width:900px){.sumhead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){.grade{grid-template-columns:minmax(0,1fr)}.gscale span{font-size:10px;letter-spacing:0}}
 @media(forced-colors:active){.grade{border-top-color:CanvasText}.gring .gc{stroke:CanvasText}.gring b,.gscale li[aria-current] b{color:CanvasText}.gscale li[aria-current]{border-top-color:Highlight}}
