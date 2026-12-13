@@ -69,7 +69,7 @@ def icon(p):
         if 'beam' in sc:
             # this line is the one a satellite out in the sky is scanning: a green triangle from the satellite to a stretch of it
             bm=sc['beam']; x0,x1=bm['x']; sx,sy=bm['sat']
-            seg=sorted([q for q in xy if x0<=q[0]<=x1 and math.hypot(q[0]-cx,q[1]-cy)<=R],key=lambda q:q[0])
+            seg=sorted([q for q in xy if x0<=q[0]<=x1 and T0<=q[1]<=T0+TS and math.hypot(q[0]-cx,q[1]-cy)<=R],key=lambda q:q[0])
             poly=' '.join(f'{x:.1f},{y:.1f}' for x,y in [(sx,sy)]+seg)
             fans.append(f'<polygon points="{poly}" fill="#4dff5e" opacity="{bm.get("op",.22)}"/>')
             for ex,ey in (seg[0],seg[-1]):
