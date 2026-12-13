@@ -52,7 +52,7 @@ document.addEventListener('a11y:scan',e=>{const d=e.detail;
   else if((d.state==='progress'||d.state==='page')&&scan)setPages(d.n,d.total);
   else if(d.state==='done'&&scan){scan.state='done';scan.el=Math.floor((Date.now()-scan.t0)/1000)}
   else if(d.state==='fail'){scan=null;gauges(A.last)}
-  $('.clock').classList.toggle('run',!!(scan&&scan.state==='run'));tick()});
+  const run=!!(scan&&scan.state==='run');$('.clock').classList.toggle('run',run);$('#cmd').classList.toggle('scanning',run);tick()});
 
 // arc timeline
 const links=[...document.querySelectorAll('#tl a')],secs=links.map(a=>document.getElementById(a.dataset.s)),N=links.length,names=links.map(a=>a.textContent.trim());
