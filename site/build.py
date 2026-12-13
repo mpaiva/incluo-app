@@ -14,8 +14,8 @@ scene=open('scene.js').read().replace('{{LAND}}',open('land.txt').read().strip()
 head='''<!DOCTYPE html>
 <html lang="en">
 <!--
-Roll Call: a whole-site accessibility audit that ends in a fix packet for any AI assistant. By Marcelo Paiva.
-Source: https://github.com/mpaiva/roll-call
+Incluo: a whole-site accessibility audit that ends in a fix packet for any AI assistant. By Marcelo Paiva.
+Source: https://github.com/mpaiva/incluo-app
 Copyright (c) 2026 Marcelo Paiva. Open source.
 Code: MIT License (SPDX-License-Identifier: MIT). The full license text is in the closing section of this page.
 Words and design: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
@@ -24,9 +24,9 @@ Third-party parts keep their own licenses: axe-core (MPL 2.0), three.js (MIT), B
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roll Call</title>
+<title>Incluo</title>
 <meta name="description" content="Scan a whole website for accessibility barriers, see which laws and standards they affect worldwide, review cognitive accessibility, learn what an ACR is, find certified experts, and hand the fixes to your AI assistant. Free and open source, by Marcelo Paiva.">
-<meta property="og:title" content="Roll Call, by Marcelo Paiva">
+<meta property="og:title" content="Incluo, by Marcelo Paiva">
 <meta property="og:description" content="Make the web work for everyone. A free, open-source whole-site accessibility audit.">
 <link rel="icon" type="image/png" href="{{ICON}}">
 <meta name="author" content="Marcelo Paiva">
@@ -76,5 +76,5 @@ assert '{{' not in out
 assert '—' not in out, 'em dash'
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(out)
-import shutil;shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
+import shutil;shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copy('CNAME',os.path.join(HERE,'dist','CNAME'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
 print(len(out))

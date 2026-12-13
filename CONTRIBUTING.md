@@ -1,6 +1,6 @@
-# Contributing to Roll Call
+# Contributing to Incluo
 
-Roll Call is open source, and it gets better with every person who helps. You don't need to write code to make a difference. If you test websites, know the accessibility law in your country, speak another language, or just tried the app and got stuck, we want to hear from you.
+Incluo is open source, and it gets better with every person who helps. You don't need to write code to make a difference. If you test websites, know the accessibility law in your country, speak another language, or just tried the app and got stuck, we want to hear from you.
 
 Thank you for helping make the web work for everyone.
 
@@ -9,11 +9,11 @@ Thank you for helping make the web work for everyone.
 ### No code needed
 
 - **Tell us where you got stuck.** If a step was confusing, a word was unclear or something didn't work, [open an issue](https://github.com/mpaiva/incluo-app/issues/new/choose). That is the most useful thing a new visitor can do.
-- **Report a barrier in Roll Call itself.** A tool that checks accessibility has to be accessible. If you use a screen reader, magnifier, switch, voice control or keyboard only, tell us what works and what doesn't.
+- **Report a barrier in Incluo itself.** A tool that checks accessibility has to be accessible. If you use a screen reader, magnifier, switch, voice control or keyboard only, tell us what works and what doesn't.
 - **Check the law for your country.** The Laws section lists 23 laws and standards. If one is out of date, missing or wrong for your country, send a correction with a link to the official source.
-- **Review the COGA links.** Roll Call links WCAG criteria and axe-core rules to the W3C cognitive accessibility (COGA) objectives. Those links are our own reading. People with COGA experience can tell us where they're wrong.
-- **Improve the words.** Roll Call aims for plain language. Point out jargon, long sentences or anything that reads like a legal verdict.
-- **Translate.** Roll Call is English only today. If you'd like to help translate it, open an issue first so we can plan how translations fit in.
+- **Review the COGA links.** Incluo links WCAG criteria and axe-core rules to the W3C cognitive accessibility (COGA) objectives. Those links are our own reading. People with COGA experience can tell us where they're wrong.
+- **Improve the words.** Incluo aims for plain language. Point out jargon, long sentences or anything that reads like a legal verdict.
+- **Translate.** Incluo is English only today. If you'd like to help translate it, open an issue first so we can plan how translations fit in.
 - **Spread the word.** Share it with people who build websites, and tell us how they use it.
 
 ### With code
@@ -35,7 +35,7 @@ Thank you for helping make the web work for everyone.
 | Folder | What it is |
 | --- | --- |
 | `site/src/` | Page sources: `body.html`, `head.css`, and the scripts. `site/build.py` joins them into `site/dist/index.html`. |
-| `packages/scan/` | The scanner and the `roll-call-scan` command, published to npm. |
+| `packages/scan/` | The scanner and the `incluo` command, published to npm. |
 | `apps/desktop/` | The Electron desktop app. It shows the built page and runs the scanner. |
 
 ## Build and try it

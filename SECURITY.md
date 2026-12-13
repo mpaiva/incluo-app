@@ -1,8 +1,8 @@
 # Security
 
-Roll Call runs a browser on your computer and visits websites, so security matters. This page says what it does and how to report a problem.
+Incluo runs a browser on your computer and visits websites, so security matters. This page says what it does and how to report a problem.
 
-## What Roll Call does
+## What Incluo does
 
 - **The website** has no server and no analytics. Fonts, three.js and axe-core are served from the site itself, so the page makes no requests to other companies. Scan results stay in your browser. The only exception is the optional DevTools snippet, which runs on your own site and loads axe-core from cdnjs.
 - **Ask Claude** is optional. If you use it, your API key and the fix packet go straight from your browser to Anthropic (api.anthropic.com). The key is kept in memory, or on your device only if you tick "Remember the key".

@@ -1,12 +1,12 @@
-name: Accessibility barrier in Roll Call
-description: Something in Roll Call is hard or impossible to use with your assistive technology or settings.
+name: Accessibility barrier in Incluo
+description: Something in Incluo is hard or impossible to use with your assistive technology or settings.
 labels: ["accessibility"]
 body:
   - type: textarea
     id: barrier
     attributes:
       label: What is the barrier?
-      description: Which part of Roll Call, and what stopped you or slowed you down?
+      description: Which part of Incluo, and what stopped you or slowed you down?
     validations:
       required: true
   - type: input

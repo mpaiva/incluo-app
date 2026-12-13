@@ -1,12 +1,12 @@
-# Roll Call
+# Incluo
 
 **Make the web work for everyone.**
 
-Roll Call audits a whole website for accessibility barriers, explains which laws and standards are affected around the world, and turns the results into a fix packet you can hand to Claude, Codex or any AI assistant.
+Incluo audits a whole website for accessibility barriers, explains which laws and standards are affected around the world, and turns the results into a fix packet you can hand to Claude, Codex or any AI assistant.
 
 By Marcelo Paiva.
 
-![Roll Call: Make the web work for everyone. A website address field and a Start scan button.](docs/screenshot.png)
+![Incluo: Make the web work for everyone. A website address field and a Start scan button.](docs/screenshot.png)
 
 ## What it does
 
@@ -15,7 +15,7 @@ By Marcelo Paiva.
 - **Checks motion.** Finds animation that keeps running when the visitor asks for reduced motion.
 - **Maps the law.** Shows 23 laws and standards, from the ADA and Section 508 to the European Accessibility Act and EN 301 549, and which ones your results touch.
 - **Explains ACRs and VPATs.** Which report fits which country.
-- **Lists manual checks.** An automated scan finds only part of the barriers. Roll Call says what a person still needs to test.
+- **Lists manual checks.** An automated scan finds only part of the barriers. Incluo says what a person still needs to test.
 - **Finds experts.** A map of IAAP Certified Professionals in Web Accessibility (CPWA) by country. Counts only, no names.
 - **Writes a fix packet.** One Markdown file with every issue, where it is and how to fix it, ready for any AI assistant.
 
@@ -23,17 +23,17 @@ By Marcelo Paiva.
 
 ### 1. The website
 
-Open **https://mpaiva.github.io/roll-call/**. Load a scan file, see the report, download the fix packet. Nothing is uploaded.
+Open **https://incluo.org/**. Load a scan file, see the report, download the fix packet. Nothing is uploaded.
 
 ### 2. The desktop app
 
-Download from [Releases](https://github.com/mpaiva/roll-call/releases/latest):
+Download from [Releases](https://github.com/mpaiva/incluo-app/releases/latest):
 
 | System | File |
 | --- | --- |
-| macOS (Apple silicon and Intel) | `Roll-Call-mac.dmg` |
-| Windows | `Roll-Call-Setup.exe` |
-| Linux | `Roll-Call.AppImage` |
+| macOS (Apple silicon and Intel) | `Incluo-mac.dmg` |
+| Windows | `Incluo-Setup.exe` |
+| Linux | `Incluo.AppImage` |
 
 Type an address and press **Start scan**. The first scan downloads Chromium (about 150 MB).
 
@@ -41,14 +41,14 @@ The app is not code-signed yet:
 
 - **macOS:** right-click the app, choose **Open**, then **Open** again.
 - **Windows:** on the SmartScreen warning, choose **More info**, then **Run anyway**.
-- **Linux:** make the file executable: `chmod +x Roll-Call.AppImage`.
+- **Linux:** make the file executable: `chmod +x Incluo.AppImage`.
 
 ### 3. One command
 
 Needs Node 18 or newer.
 
 ```sh
-npx roll-call-scan example.com
+npx incluo example.com
 ```
 
 This saves `a11y-scan.json`. Load it in the website or the app. Options: `--max 50` for fewer pages, `--chrome` to use your installed Chrome. See [packages/scan](packages/scan).
@@ -57,7 +57,7 @@ This saves `a11y-scan.json`. Load it in the website or the app. Options: `--max 
 
 Every report ends with a fix packet, `a11y-fix-packet.md`. Give it to the AI assistant you already use: Claude, ChatGPT or Codex, Copilot, Cursor and others.
 
-Or press **Ask Claude** in Roll Call and paste your own Anthropic API key. The request goes straight from your browser to Anthropic. Roll Call has no server and never sees your key. The key is forgotten when you close the page unless you tick **Remember the key**.
+Or press **Ask Claude** in Incluo and paste your own Anthropic API key. The request goes straight from your browser to Anthropic. Incluo has no server and never sees your key. The key is forgotten when you close the page unless you tick **Remember the key**.
 
 ## Privacy
 
@@ -75,7 +75,7 @@ Or press **Ask Claude** in Roll Call and paste your own Anthropic API key. The r
 ## Build from source
 
 ```sh
-git clone https://github.com/mpaiva/roll-call && cd roll-call
+git clone https://github.com/mpaiva/incluo-app && cd incluo-app
 
 # Website: writes site/dist/index.html
 SKIP=1 python3 site/build.py
@@ -93,15 +93,15 @@ Releases are built by GitHub Actions when a `v*` tag is pushed. See [.github/wor
 ## Licenses
 
 - Code: [MIT](LICENSE).
-- Words and design, including the app icon: [CC BY 4.0](LICENSE-CONTENT.md). Credit "Roll Call by Marcelo Paiva".
+- Words and design, including the app icon: [CC BY 4.0](LICENSE-CONTENT.md). Credit "Incluo by Marcelo Paiva".
 - Third-party parts keep their own licenses: axe-core (MPL 2.0), three.js (MIT), Playwright (Apache 2.0), Barlow and IBM Plex Mono (OFL 1.1).
 
 ## Contribute
 
-Roll Call is open source and welcomes help from everyone, not only developers:
+Incluo is open source and welcomes help from everyone, not only developers:
 
 - **Tried it and got stuck?** [Open an issue](https://github.com/mpaiva/incluo-app/issues/new/choose) and tell us where.
-- **Use assistive technology?** Tell us what works and what doesn't in Roll Call itself.
+- **Use assistive technology?** Tell us what works and what doesn't in Incluo itself.
 - **Know the accessibility law in your country?** Help keep the Laws section right.
 - **Write code?** Start with a [good first issue](https://github.com/mpaiva/incluo-app/labels/good%20first%20issue).
 

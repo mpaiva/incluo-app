@@ -1,8 +1,8 @@
-// ===== Scan: one command in a browser, one button in the Roll Call desktop app =====
+// ===== Scan: one command in a browser, one button in the Incluo desktop app =====
 // Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
 {
 const A=window.__a11y,$=A.$,store=A.store;
-const rc=window.rollcall||null; // set only inside the Roll Call desktop app, by its preload script
+const rc=window.incluo||null; // set only inside the Incluo desktop app, by its preload script
 const fire=d=>document.dispatchEvent(new CustomEvent('a11y:scan',{detail:d}));
 const rstat=$('#runstat'),say=t=>{rstat.textContent=t};
 const logEl=$('#runlog'),log=t=>{logEl.textContent+=t.endsWith('\n')?t:t+'\n';if(logEl.textContent.length>60000)logEl.textContent=logEl.textContent.slice(-40000);logEl.scrollTop=logEl.scrollHeight};
@@ -12,7 +12,7 @@ function target(){const raw=$('#url').value.trim();if(!raw)return null;let u;try
 const maxPages=()=>Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));
 const setProg=f=>{$('#progbar').style.width=Math.round(Math.max(0,Math.min(1,f))*100)+'%'};
 const shq=s=>/^[\w.:\/?=&%~+-]+$/.test(s)?s:'"'+s.replace(/["\\$`]/g,'\\$&')+'"';
-const command=(u,m)=>`npx roll-call-scan ${shq(u.href)}${m!==200?' --max '+m:''}`;
+const command=(u,m)=>`npx incluo ${shq(u.href)}${m!==200?' --max '+m:''}`;
 
 $('#runform').addEventListener('submit',e=>{
   e.preventDefault();

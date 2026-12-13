@@ -6,7 +6,7 @@ const page = await appWin.firstWindow();
 await page.waitForLoadState('domcontentloaded');
 await page.waitForTimeout(1500);
 console.log('title:', await page.title());
-console.log('bridge:', await page.evaluate(() => Object.keys(window.rollcall || {}).join(',')));
+console.log('bridge:', await page.evaluate(() => Object.keys(window.incluo || {}).join(',')));
 console.log('node in page:', await page.evaluate(() => typeof require + ' ' + typeof process));
 console.log('status:', await page.textContent('#runstat'));
 await page.fill('#url', url);
