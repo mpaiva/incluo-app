@@ -6,7 +6,7 @@ const rc=window.incluo||null; // set only inside the Incluo desktop app, by its 
 const fire=d=>document.dispatchEvent(new CustomEvent('a11y:scan',{detail:d}));
 const rstat=$('#runstat'),say=t=>{rstat.textContent=t};
 const logEl=$('#runlog'),log=t=>{logEl.textContent+=t.endsWith('\n')?t:t+'\n';if(logEl.textContent.length>60000)logEl.textContent=logEl.textContent.slice(-40000);logEl.scrollTop=logEl.scrollHeight};
-let busy=false;
+let busy=false,stopped=false;
 $('#url').value=store.get('url','');$('#maxp').value=store.get('maxp',200);
 function target(){const raw=$('#url').value.trim();if(!raw)return null;let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{return null}return /^https?:$/.test(u.protocol)&&(u.hostname.includes('.')||u.hostname==='localhost')&&!u.username&&!u.password?u:null}
 const maxPages=()=>Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));
@@ -44,13 +44,14 @@ async function installBrowser(){
   finally{$('#pfinstall').disabled=false}
 }
 async function desktopScan(u,m){
-  if(busy)return;busy=true;const inPlace=!!planet; // Scan again from the report: stay where the person is
+  if(busy)return;busy=true;stopped=false;const inPlace=!!planet; // Scan again from the report: stay where the person is
   const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;
   let started=false;
   try{
     if(!(await preflight())&&!(await installBrowser()))return;
     say(`Scanning ${u.host}, up to ${m} pages.`);started=true;fire({state:'start',host:u.host,total:m,t0:Date.now()});
     const json=await rc.scan({url:u.href,max:m});
+    if(inPlace&&stopped){say(`Scan stopped. The previous report for ${u.host} is still shown.`);$('#find').focus({preventScroll:true});return} // a stopped rescan keeps the full report it was replacing
     if(!json.pages.length)throw new Error('No pages could be scanned. Check the address and that the site is reachable.');
     setProg(1);fire({state:'done',host:u.host,n:json.pages.length,total:m});started=false;
     A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
@@ -65,7 +66,7 @@ async function desktopScan(u,m){
 const again=()=>{const d=A.last;if(!rc||!d||d.sample)return null;try{const u=new URL(d.start);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
 function paintRescan(){
   const u=again();$('#rescanbox').hidden=$('#rescanrow').hidden=!u;if(!u)return;
-  for(const b of [$('#rescanhud'),$('#rescanrep')])b.setAttribute('aria-disabled',String(busy));
+  for(const b of [$('#rescanhud'),$('#rescanrep'),$('#newscan')])b.setAttribute('aria-disabled',String(busy));
   $('#rescanhost').textContent=' '+u.host;
   $('#rescanrep').textContent=busy?`Scanning ${u.host}`:`Scan ${u.host} again`;
 }
@@ -89,7 +90,7 @@ document.addEventListener('a11y:scan',e=>{const d=e.detail;
   else if(d.state==='page')$('#gpprog').textContent=`${d.n} of up to ${d.total} pages`;
   else if(d.state==='done'||d.state==='fail')hidePlanet();
 });
-$('#gpstop').addEventListener('click',()=>{rc.cancel();$('#gpprog').textContent='Stopping after the current page'});
+$('#gpstop').addEventListener('click',()=>{stopped=true;rc.cancel();$('#gpprog').textContent='Stopping after the current page'});
 function rescan(){
   const u=again();if(!u||busy)return;
   showPlanet(u);
@@ -98,6 +99,8 @@ function rescan(){
   paintRescan();
 }
 for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',rescan);
+// New scan: back to an empty address box, ready to type another site.
+$('#newscan').addEventListener('click',()=>{if(busy)return;const inp=$('#url');inp.value='';inp.scrollIntoView({block:'center'});inp.focus({preventScroll:true})});
 document.addEventListener('a11y:render',paintRescan);
 document.addEventListener('a11y:scan',paintRescan);
 if(rc){
@@ -107,7 +110,7 @@ if(rc){
   $('#runbtn').textContent='Start scan';
   $('#runmode').textContent='Start scan crawls the site on this computer with the built-in scanner, then loads the report here.';
   $('#pfbtn').addEventListener('click',preflight);$('#pfinstall').addEventListener('click',installBrowser);
-  $('#cancelscan').addEventListener('click',()=>{rc.cancel();say('Stopping after the current page.')});
+  $('#cancelscan').addEventListener('click',()=>{stopped=true;rc.cancel();say('Stopping after the current page.')});
   preflight().then(ok=>say(ok?'Everything is ready. Type an address and press Start scan.':'One more step: download Chromium for scanning, then start a scan.'));
 }
 
