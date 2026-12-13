@@ -281,6 +281,7 @@ td details summary::before{content:"+";font:500 18px var(--m)}td details[open] s
 .prac{margin:0;padding:0;list-style:none}
 .prac li{padding:10px 0 10px 26px;border-bottom:1px solid var(--line);position:relative}
 .prac li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:10px;border:1.5px solid var(--acc)}
+.contrib{margin:clamp(40px,6vw,72px) 0 0;border-top:1px solid var(--edge);padding-top:32px;max-width:76ch}.contrib .row{margin:20px 0 10px}
 .credit{margin:clamp(40px,6vw,72px) 0 0;border-top:1px solid var(--edge);padding-top:28px;max-width:76ch}
 .lic{max-width:76ch}.lic p{margin:0 0 10px}
 .who{font:600 clamp(20px,2vw,26px)/1.2 var(--f);letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px}
