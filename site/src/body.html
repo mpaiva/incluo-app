@@ -67,7 +67,7 @@
             <li>Uses Playwright 1.66.0 and axe-core 4.14.1, pinned to those exact versions and built into the app. The first scan downloads a copy of Chromium, once.</li>
             <li>Opens a fresh browser with no saved logins and no downloads, and visits only pages on the site you typed. It never follows a redirect to another site.</li>
             <li>Keeps the results on your computer. Nothing is sent to Roll Call or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
-            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/roll-call">github.com/mpaiva/roll-call</a>.</li>
+            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/incluo-app">github.com/mpaiva/incluo-app</a>.</li>
           </ul>
           <p class="small" style="margin:0">Scan only sites you own or have permission to test.</p></div>
         </details>
@@ -438,7 +438,7 @@
     <details class="opt">
       <summary>Command line scanner</summary>
       <div>
-        <p>Run <code>npx roll-call-scan example.com</code>. It follows the sitemap and same-site links, renders each page in Chromium, and saves <code>a11y-scan.json</code>. Options: <code>--max 50</code> for fewer pages, <code>--chrome</code> to use your installed Chrome. Below is the scanner's source, also on <a href="https://github.com/mpaiva/roll-call/tree/main/packages/scan">GitHub</a>.</p>
+        <p>Run <code>npx roll-call-scan example.com</code>. It follows the sitemap and same-site links, renders each page in Chromium, and saves <code>a11y-scan.json</code>. Options: <code>--max 50</code> for fewer pages, <code>--chrome</code> to use your installed Chrome. Below is the scanner's source, also on <a href="https://github.com/mpaiva/incluo-app/tree/main/packages/scan">GitHub</a>.</p>
         <button type="button" class="ghost" data-copy="code-node">Copy source</button>
 {{NODE}}
       </div>
@@ -520,11 +520,11 @@
       <h2 id="dock-h" tabindex="-1" autofocus>Get Roll Call for your computer</h2>
       <p class="small" style="font-size:16px;margin-bottom:12px">Free and open source. One button scans your whole site, on your own computer.</p>
       <ul class="dl" aria-label="Downloads">
-        <li data-os="mac"><a class="btn solid" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-mac.dmg">Download for Mac</a><span>macOS 12 or newer, Apple silicon and Intel</span></li>
-        <li data-os="win"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-Setup.exe">Download for Windows</a><span>Windows 10 or 11</span></li>
-        <li data-os="linux"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call.AppImage">Download for Linux</a><span>AppImage, 64-bit</span></li>
+        <li data-os="mac"><a class="btn solid" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Roll-Call-mac.dmg">Download for Mac</a><span>macOS 12 or newer, Apple silicon and Intel</span></li>
+        <li data-os="win"><a class="btn ghost" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Roll-Call-Setup.exe">Download for Windows</a><span>Windows 10 or 11</span></li>
+        <li data-os="linux"><a class="btn ghost" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Roll-Call.AppImage">Download for Linux</a><span>AppImage, 64-bit</span></li>
       </ul>
-      <p class="small" style="margin:8px 0 0"><a href="https://github.com/mpaiva/roll-call/releases">All versions and release notes</a></p>
+      <p class="small" style="margin:8px 0 0"><a href="https://github.com/mpaiva/incluo-app/releases">All versions and release notes</a></p>
       <details class="opt" style="margin-top:14px"><summary>If your computer warns about the app</summary><div>
         <p class="small" style="margin:0">The app is not code-signed yet, so your system may ask you to confirm. On a Mac, Control-click the app, choose Open, then Open again. On Windows, choose More info, then Run anyway. Only download it from this page or the GitHub releases page.</p></div>
       </details>

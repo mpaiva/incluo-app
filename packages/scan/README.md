@@ -8,7 +8,7 @@ npx roll-call-scan example.com
 
 It follows the sitemap and same-site links, renders each page in Chromium, and checks it with axe-core against WCAG 2.0, 2.1 and 2.2 (Levels A to AAA) plus best practices. It also collects cognitive accessibility signals (W3C COGA) and checks that motion stops when the visitor asks for less. Results are saved to `a11y-scan.json`.
 
-Load that file in **Roll Call** at https://mpaiva.github.io/roll-call/ to see the report, which laws and standards are affected worldwide, and a fix packet for Claude, Codex or any AI assistant.
+Load that file in **Roll Call** at https://mpaiva.github.io/incluo-app/ to see the report, which laws and standards are affected worldwide, and a fix packet for Claude, Codex or any AI assistant.
 
 ## Options
 
@@ -34,4 +34,4 @@ const result = await scan({ url: 'example.com', max: 50 });
 - Nothing is sent anywhere. Scan only sites you own or may test.
 - An automated scan finds only part of the barriers. A person still needs to check the rest.
 
-MIT License. By Marcelo Paiva. Part of [Roll Call](https://github.com/mpaiva/roll-call).
+MIT License. By Marcelo Paiva. Part of [Roll Call](https://github.com/mpaiva/incluo-app).

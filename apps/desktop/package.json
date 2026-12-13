@@ -6,7 +6,7 @@
   "description": "Roll Call desktop app: scan a whole website for accessibility barriers on your own computer. By Marcelo Paiva.",
   "author": "Marcelo Paiva",
   "license": "MIT",
-  "homepage": "https://mpaiva.github.io/roll-call/",
+  "homepage": "https://mpaiva.github.io/incluo-app/",
   "main": "main.cjs",
   "scripts": {
     "prepare-app": "node scripts/prepare.mjs",
@@ -69,13 +69,13 @@
     "publish": {
       "provider": "github",
       "owner": "mpaiva",
-      "repo": "roll-call",
+      "repo": "incluo-app",
       "releaseType": "release"
     }
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mpaiva/roll-call.git",
+    "url": "git+https://github.com/mpaiva/incluo-app.git",
     "directory": "apps/desktop"
   }
 }

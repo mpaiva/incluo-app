@@ -27,7 +27,7 @@ Examples
 What it does
   Visits pages on that one site only, in a fresh browser with no saved logins,
   checks each page with axe-core and collects cognitive accessibility signals.
-  Saves the results to a11y-scan.json. Open https://mpaiva.github.io/roll-call/
+  Saves the results to a11y-scan.json. Open https://mpaiva.github.io/incluo-app/
   and load the file in the Data section to see the report and the fix packet.
   Nothing is sent anywhere. Scan only sites you own or may test.`);
   process.exit(args.length ? 0 : 1);
@@ -44,7 +44,7 @@ try {
   await writeFile(out, JSON.stringify(result));
   const issues = result.pages.reduce((n, p) => n + p.violations.length, 0);
   console.log(`\nSaved ${out}: ${result.pages.length} pages, ${issues} rule failures across them.`);
-  console.log('Next: open https://mpaiva.github.io/roll-call/ and load this file in the Data section.');
+  console.log('Next: open https://mpaiva.github.io/incluo-app/ and load this file in the Data section.');
 } catch (e) {
   console.error('Roll Call: ' + e.message);
   process.exit(1);

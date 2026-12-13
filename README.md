@@ -23,11 +23,11 @@ By Marcelo Paiva.
 
 ### 1. The website
 
-Open **https://mpaiva.github.io/roll-call/**. Load a scan file, see the report, download the fix packet. Nothing is uploaded.
+Open **https://mpaiva.github.io/incluo-app/**. Load a scan file, see the report, download the fix packet. Nothing is uploaded.
 
 ### 2. The desktop app
 
-Download from [Releases](https://github.com/mpaiva/roll-call/releases/latest):
+Download from [Releases](https://github.com/mpaiva/incluo-app/releases/latest):
 
 | System | File |
 | --- | --- |
@@ -75,7 +75,7 @@ Or press **Ask Claude** in Roll Call and paste your own Anthropic API key. The r
 ## Build from source
 
 ```sh
-git clone https://github.com/mpaiva/roll-call && cd roll-call
+git clone https://github.com/mpaiva/incluo-app && cd incluo-app
 
 # Website: writes site/dist/index.html
 SKIP=1 python3 site/build.py

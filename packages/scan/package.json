@@ -14,7 +14,7 @@
   "keywords": ["accessibility", "a11y", "wcag", "axe-core", "crawler", "coga", "section-508", "en-301-549"],
   "author": "Marcelo Paiva",
   "license": "MIT",
-  "homepage": "https://mpaiva.github.io/roll-call/",
-  "repository": { "type": "git", "url": "git+https://github.com/mpaiva/roll-call.git", "directory": "packages/scan" },
-  "bugs": "https://github.com/mpaiva/roll-call/issues"
+  "homepage": "https://mpaiva.github.io/incluo-app/",
+  "repository": { "type": "git", "url": "git+https://github.com/mpaiva/incluo-app.git", "directory": "packages/scan" },
+  "bugs": "https://github.com/mpaiva/incluo-app/issues"
 }
