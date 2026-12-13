@@ -5,7 +5,7 @@ const IC={pause:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v1
 
 // motion: one switch for every animation on the page
 const mbtn=$('#motionbtn');
-const paintMotion=()=>{const on=A.motion();mbtn.innerHTML=(on?IC.pause:IC.play)+`<span>${on?'Pause':'Play'}<span class="sr"> motion</span></span>`};
+const paintMotion=()=>{const on=A.motion();mbtn.innerHTML=(on?IC.pause:IC.play)+`<span>${on?'Stop':'Play'} motion</span>`};
 // The system's reduced-motion setting decides the start state. Pressing Play while it is on is remembered as the visitor's own choice ('force').
 const rmq=matchMedia('(prefers-reduced-motion: reduce)'),setMotion=on=>{root.dataset.motion=on?'on':'off';paintMotion();document.dispatchEvent(new Event('a11y:motion'))};
 mbtn.addEventListener('click',()=>{const on=!A.motion();A.store.set('motion',on?(rmq.matches?'force':'on'):'off');setMotion(on)});
