@@ -356,23 +356,23 @@ a.g:focus-visible{outline-offset:0}a.ro{text-decoration:none;pointer-events:auto
 .arcw{flex:1;position:relative;margin:0 clamp(6px,1.6vw,28px)}
 .arc{position:absolute;inset:0}
 .arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#arc-base{stroke:#6b707a;stroke-width:1.5;fill:none}#arc-prog{stroke:#fff;stroke-width:2.5;fill:none}
-#arc-head{fill:#fff}#arc-halo{fill:rgba(255,255,255,.22)}
+#arc-base{stroke:#4a4e56;stroke-width:1.5;fill:none}#arc-prog{stroke:#c9ced8;stroke-width:1.5;fill:none}
+#arc-head,#arc-halo{display:none}
 #tl{list-style:none;margin:0;padding:0}
-#tl a{position:absolute;transform:translateX(-50%);height:44px;min-width:44px;padding:5px 4px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-decoration:none;color:var(--mute);font:600 13px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-#tl a i{width:12px;height:12px;border-radius:50%;border:1.5px solid #8a8f99;background:#000}
+#tl a{position:absolute;transform:translateX(-50%);height:44px;min-width:44px;padding:8px 4px 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-decoration:none;color:#8a8f99;font:600 11px/1 var(--f);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+#tl a i{width:8px;height:8px;margin-bottom:2px;border-radius:50%;border:1.5px solid #6b707a;background:#000}
 #tl a:hover{color:#fff}#tl a:hover i{border-color:#fff}
-#tl a.done{color:var(--ink)}#tl a.done i{background:#fff;border-color:#fff}
-#tl a[aria-current]{color:#fff}#tl a[aria-current] i{background:#6ea3ff;border-color:#6ea3ff;box-shadow:0 0 0 4px rgba(110,163,255,.3)}
+#tl a.done i{background:#c9ced8;border-color:#c9ced8}
+#tl a[aria-current]{color:#fff}#tl a[aria-current] i{width:10px;height:10px;margin-bottom:1px;background:#6ea3ff;border-color:#6ea3ff}
 .clock{position:absolute;left:0;right:0;bottom:8px;text-align:center;pointer-events:none;white-space:nowrap;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:22px;align-items:baseline}
 #ro-l{grid-column:1;justify-self:end}#tclock{grid-column:2}#ro-r{grid-column:3;justify-self:start}
-.clock>b{font:500 26px/1.1 var(--f);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;max-width:min(40vw,440px);overflow:hidden;text-overflow:ellipsis}
+.clock>b{font:500 22px/1.1 var(--f);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;max-width:min(40vw,440px);overflow:hidden;text-overflow:ellipsis}
 /* gauges wait for the finished report; visibility keeps the layout and takes them out of tab order */
 .cmd .gz,.cmd .ro{transition:opacity .4s,visibility .4s}.cmd.scanning .gz,.cmd.scanning .ro{opacity:0;visibility:hidden}
 @media(prefers-reduced-motion:reduce){.cmd .gz,.cmd .ro{transition:none}}:root[data-motion=off] .cmd .gz,:root[data-motion=off] .cmd .ro{transition:none}
 /* scanning: green like the scan arc on the planet */
 .clock.run>b,.clock.run #tstat{color:#6bea6b}
-#tstat{grid-column:1/-1;justify-self:center;margin-top:5px;font:500 13px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);max-width:46vw;overflow:hidden;text-overflow:ellipsis}
+#tstat{grid-column:1/-1;justify-self:center;margin-top:6px;font:500 11px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);max-width:46vw;overflow:hidden;text-overflow:ellipsis}
 .ro{font:600 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:none}
 .ro b{font:500 20px/1 var(--f);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
 .cmd-ctl{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 clamp(10px,1.4vw,20px) 0 0;flex:none}
