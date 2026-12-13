@@ -19,8 +19,9 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 48,
-    "fan": 0.16
+    "satr": 144,
+    "fan": 0.16,
+    "ballcol": "green"
    },
    {
     "midv": [
@@ -29,8 +30,9 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 48,
-    "fan": 0.12
+    "satr": 144,
+    "fan": 0.12,
+    "ballcol": "green"
    }
   ]
  },
@@ -54,8 +56,9 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 56,
-    "fan": 0.16
+    "satr": 168,
+    "fan": 0.16,
+    "ballcol": "green"
    },
    {
     "midv": [
@@ -64,8 +67,9 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 56,
-    "fan": 0.12
+    "satr": 168,
+    "fan": 0.12,
+    "ballcol": "green"
    }
   ]
  },
@@ -89,8 +93,9 @@
     ],
     "heading": 20,
     "alt": 1.5,
-    "satr": 70,
-    "fan": 0.16
+    "satr": 144,
+    "fan": 0.16,
+    "ballcol": "green"
    },
    {
     "midv": [
@@ -99,8 +104,9 @@
     ],
     "heading": -70,
     "alt": 1.5,
-    "satr": 70,
-    "fan": 0.12
+    "satr": 144,
+    "fan": 0.12,
+    "ballcol": "green"
    }
   ],
   "noland": true,
