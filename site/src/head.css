@@ -337,6 +337,10 @@ td details summary::before{content:"+";font:500 18px var(--m)}td details[open] s
 .ro{font:600 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:none}
 .ro b{font:500 20px/1 var(--f);color:var(--ink);margin-right:6px;font-variant-numeric:tabular-nums}
 .cmd-ctl{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 clamp(10px,1.4vw,20px) 0 0;flex:none}
+.cmd-re{display:flex;align-items:center;padding:0 6px 0 0;flex:none}
+.cmd-re .cb{height:98px;width:76px;gap:8px;line-height:1.2}
+.cmd-re .cb svg{width:18px;height:18px}
+.cb[aria-disabled=true]{opacity:.55;cursor:default}
 .cb{min-height:46px;width:68px;padding:4px 0;border:1px solid #6b707a;flex-direction:column;gap:5px;font-size:13px;letter-spacing:.1em}
 .cb svg{width:14px;height:14px;fill:currentColor;flex:none}
 .cmd-mini{display:none;flex:1;align-items:center;gap:10px;padding:0 12px}
@@ -356,8 +360,8 @@ td details summary::before{content:"+";font:500 18px var(--m)}td details[open] s
 .ib svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
 .ib[aria-disabled=true]{opacity:.4;pointer-events:none}
 @media(max-width:1239px){.gz{display:none}.ro{display:inline}}
-html.hud-min .cmd-full{display:none}html.hud-min .cmd-mini{display:flex}html.hud-min .cmd-ctl{flex-direction:row;align-items:center}html.hud-min .cb{width:46px}html.hud-min .cb:not(#hudtoggle) span,html.hud-min #hudtoggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:699px),(max-height:620px){.cmd-full{display:none}.cmd-mini{display:flex}.cmd-ctl{flex-direction:row;align-items:center}#hudtoggle{display:none}.cb{width:46px}.cb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+html.hud-min .cmd-full{display:none}html.hud-min .cmd-mini{display:flex}html.hud-min .cmd-ctl{flex-direction:row;align-items:center}html.hud-min .cb{width:46px}html.hud-min .cmd-re .cb{height:46px;width:46px}html.hud-min .cmd-re .cb>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html.hud-min .cb:not(#hudtoggle) span,html.hud-min #hudtoggle span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:699px),(max-height:620px){.cmd-full{display:none}.cmd-mini{display:flex}.cmd-ctl{flex-direction:row;align-items:center}#hudtoggle{display:none}.cb{width:46px}.cmd-re{display:none}.cb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:480px){.mc{display:none}}
 @media(max-height:460px){.cmd{position:static;height:62px}.top{position:static;background:#000}#run{padding-top:24px;min-height:0}}
 

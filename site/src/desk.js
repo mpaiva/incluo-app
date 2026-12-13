@@ -58,8 +58,25 @@ async function desktopScan(u,m){
     const d=A.last;if(d){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
     $('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
   }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
-  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'})}
+  finally{busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});paintRescan()}
 }
+
+// ---------- scan again (desktop app): same site, same page limit, from the status bar or the report ----------
+const again=()=>{const d=A.last;if(!rc||!d||d.sample)return null;try{const u=new URL(d.start);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
+function paintRescan(){
+  const u=again();$('#rescanbox').hidden=$('#rescanrow').hidden=!u;if(!u)return;
+  for(const b of [$('#rescanhud'),$('#rescanrep')])b.setAttribute('aria-disabled',String(busy));
+  $('#rescanhost').textContent=' '+u.host;
+  $('#rescanrep').textContent=busy?`Scanning ${u.host}`:`Scan ${u.host} again`;
+}
+function rescan(){
+  const u=again();if(!u||busy)return;
+  $('#url').value=u.href;$('#runform').requestSubmit(); // stay on the report: the status bar shows progress, and the finished report takes focus
+  paintRescan();
+}
+for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',rescan);
+document.addEventListener('a11y:render',paintRescan);
+document.addEventListener('a11y:scan',paintRescan);
 if(rc){
   document.body.classList.add('app');
   rc.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (.*)$/.exec(t.trim());if(m){setProg(m[1]/m[2]);$('#progtext').textContent=`${m[1]} of up to ${m[2]} pages · ${m[3]}`;fire({state:'page',n:+m[1],total:+m[2]})}});
