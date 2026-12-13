@@ -140,6 +140,9 @@ else{
     const gL=mat(FS_GLOBE,'#c9ced8',.6,VS_GLOBE,SU),gH=mat(FS_GLOBE,'#6ea3ff',1,VS_GLOBE,SU),gHalo=mat(FS_GLOBE,'#6ea3ff',.24,VS_GLOBE,SU),gS=mat(FS_DOT,'#ffffff',.75);
     points(earth,land.map(p=>sph(p[0],p[1],1)),land.map(()=>2.5),land.map(()=>0),gL);
     const H3=CPWA.map(c=>sph(c[2],c[3],1.012)),hz=CPWA.map(c=>4+Math.sqrt(c[1])*1.15);
+    // Smaller, dimmer blue dots on a coarse grid over every continent: decoration, so the bright points above still mean "a country with certified experts".
+    const gD=mat(FS_GLOBE,'#6ea3ff',.9,VS_GLOBE,SU),dots=[];for(let i=0;i<LAND.length;i+=4){const x=parseInt(LAND.slice(i,i+2),36),y=parseInt(LAND.slice(i+2,i+4),36),lat=78-y*STEP;if(x%4===0&&y%4===2&&lat>-58)dots.push(sph(lat,-180+x*STEP,1.008))}
+    points(earth,dots,dots.map(()=>4.4),dots.map(()=>0),gD);
     points(earth,H3,hz.map(s=>s*2.4),hz.map(()=>1),gHalo);points(earth,H3,hz,hz.map(()=>0),gH);
     earth.add(new T.Mesh(new T.SphereGeometry(.99,64,48),new T.MeshBasicMaterial({color:0x020309})));
     const ac=document.createElement('canvas');ac.width=ac.height=256;const ax=ac.getContext('2d'),grd=ax.createRadialGradient(128,128,96,128,128,128);
