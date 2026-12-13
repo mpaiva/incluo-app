@@ -33,6 +33,10 @@ def icon(p):
     f'<radialGradient id="sea" cx="{cx}" cy="{cy}" r="{R}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#05070f"/><stop offset=".85" stop-color="#070b16"/><stop offset="1" stop-color="#0f1a33"/></radialGradient>',
     '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+str(p.get('glowblur',14))+'"/></filter>',
     '<filter id="sglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>',
+    f'<linearGradient id="gsheen" x1="0" y1="{T0}" x2="0" y2="{T0+TS}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+    f'<linearGradient id="grefl" x1="{T0}" y1="{T0}" x2="{T0+TS*.5}" y2="{T0+TS*.45}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>',
+    f'<linearGradient id="gbase" x1="0" y1="{T0+TS*.7}" x2="0" y2="{T0+TS}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>',
+    f'<linearGradient id="grim" x1="{T0}" y1="{T0}" x2="{T0+TS}" y2="{T0+TS}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".22" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>',
     '</defs>',
     '<g clip-path="url(#tile)">',
     f'<rect x="{T0}" y="{T0}" width="{TS}" height="{TS}" fill="url(#bg)"/>']
@@ -140,8 +144,19 @@ def icon(p):
         if s.get('sat',True):
             o.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{s.get("satr",20)*1.8}" fill="#fff" opacity=".5" filter="url(#sglow)"/>')
             o.append(f'<circle cx="{sx:.1f}" cy="{sy:.1f}" r="{s.get("satr",20)}" fill="#fff"/>')
+    g=p.get('glass',1)
+    if g:
+        # Glass: a light sheen across the top, a curved reflection, a darker base, and a rim that catches light top-left and bottom-right.
+        o.append(f'<rect x="{T0}" y="{T0}" width="{TS}" height="{TS}" fill="url(#gsheen)"/>')
+        o.append(f'<path d="M{T0},{T0+TS*.40} C{T0+TS*.30},{T0+TS*.30} {T0+TS*.62},{T0+TS*.20} {T0+TS},{T0+TS*.06} L{T0+TS},{T0} L{T0},{T0} Z" fill="url(#grefl)"/>')
+        o.append(f'<rect x="{T0}" y="{T0}" width="{TS}" height="{TS}" fill="url(#gbase)"/>')
     o.append('</g>')
-    o.append(f'<rect x="{T0+1}" y="{T0+1}" width="{TS-2}" height="{TS-2}" rx="{RAD}" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/>')
+    if g:
+        w=p.get('rimw',7)
+        o.append(f'<rect x="{T0+w/2}" y="{T0+w/2}" width="{TS-w}" height="{TS-w}" rx="{RAD-w/2}" fill="none" stroke="url(#grim)" stroke-width="{w}"/>')
+        o.append(f'<rect x="{T0+w+1}" y="{T0+w+1}" width="{TS-2*w-2}" height="{TS-2*w-2}" rx="{RAD-w-1}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>')
+    else:
+        o.append(f'<rect x="{T0+1}" y="{T0+1}" width="{TS-2}" height="{TS-2}" rx="{RAD}" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/>')
     o.append('</svg>')
     return '\n'.join(o)
 if __name__=='__main__':
