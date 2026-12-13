@@ -28,7 +28,9 @@ Third-party parts keep their own licenses: axe-core (MPL 2.0), three.js (MIT), B
 <meta name="description" content="Scan a whole website for accessibility barriers, see which laws and standards they affect worldwide, review cognitive accessibility, learn what an ACR is, find certified experts, and hand the fixes to your AI assistant. Free and open source, by Marcelo Paiva.">
 <meta property="og:title" content="Incluo, by Marcelo Paiva">
 <meta property="og:description" content="Make the web work for everyone. A free, open-source whole-site accessibility audit.">
-<link rel="icon" type="image/png" href="{{ICON}}">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="{{ICON}}">
+<link rel="apple-touch-icon" href="{{ICON}}">
 <meta name="author" content="Marcelo Paiva">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <link rel="license" href="https://opensource.org/license/mit">
@@ -76,5 +78,5 @@ assert '{{' not in out
 assert '—' not in out, 'em dash'
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(out)
-import shutil;shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copy('CNAME',os.path.join(HERE,'dist','CNAME'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
+import shutil;shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copy('icon-32.png',os.path.join(HERE,'dist','icon-32.png'));shutil.copy('CNAME',os.path.join(HERE,'dist','CNAME'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
 print(len(out))
