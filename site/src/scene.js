@@ -140,6 +140,9 @@ else{
     const gL=mat(FS_GLOBE,'#c9ced8',.6,VS_GLOBE,SU),gH=mat(FS_GLOBE,'#6ea3ff',1,VS_GLOBE,SU),gHalo=mat(FS_GLOBE,'#6ea3ff',.24,VS_GLOBE,SU),gS=mat(FS_DOT,'#ffffff',.75);
     points(earth,land.map(p=>sph(p[0],p[1],1)),land.map(()=>2.5),land.map(()=>0),gL);
     const H3=CPWA.map(c=>sph(c[2],c[3],1.012)),hz=CPWA.map(c=>4+Math.sqrt(c[1])*1.15);
+    // The three largest cities of each country, as plain blue dots (no halo, unlike the expert countries): from Natural Earth's populated places (public domain), cities of 50,000 people or more.
+    const gC=mat(FS_GLOBE,'#6ea3ff',1,VS_GLOBE,SU),cities='{{CITIES}}'.split(';').map(c=>{const [la,lo]=c.split(',');return sph(+la,+lo,1.01)});
+    points(earth,cities,cities.map(()=>6.5),cities.map(()=>0),gC);
     points(earth,H3,hz.map(s=>s*2.4),hz.map(()=>1),gHalo);points(earth,H3,hz,hz.map(()=>0),gH);
     earth.add(new T.Mesh(new T.SphereGeometry(.99,64,48),new T.MeshBasicMaterial({color:0x020309})));
     const ac=document.createElement('canvas');ac.width=ac.height=256;const ax=ac.getContext('2d'),grd=ax.createRadialGradient(128,128,96,128,128,128);
@@ -169,11 +172,12 @@ else{
     let GW=1,GH=1,speed=1,tx=0,ty=0;const topEl=document.querySelector('.top'),txtEl=document.querySelector('.herotxt');
     const gfit=()=>{GW=gc.clientWidth;GH=gc.clientHeight;if(!GW||!GH)return;gr.setSize(GW,GH,false);gcam.aspect=GW/GH;gcam.updateProjectionMatrix();
       const h=Math.tan(15*Math.PI/180)*gcam.position.z,w=h*gcam.aspect;
-      const narrow=matchMedia('(max-width:980px)').matches;
+      const boxed=gc.parentElement.id==='gpcanvas',narrow=!boxed&&matchMedia('(max-width:980px)').matches;
       // On narrow screens the planet is small, so the scan line is drawn thinner to keep it in proportion.
       // Narrow: a hairline. Scanned dots light up without growing, no fading trail, no wide glow.
       mLine.uniforms.px.value=DPR*(narrow?.42:1);mLine.uniforms.color.value.set(narrow?'#7dff7d':'#c8ffc8');mGlow.uniforms.alpha.value=narrow?0:.28;SU.scanW.value=narrow?.016:.075;SU.scanGrow.value=narrow?0:1.3;SU.scanTail.value=narrow?0:.4;mFan.opacity=narrow?.06:.14;
-      if(!narrow){rig.position.set(Math.max(.4,w-.98),.06,0);rig.scale.setScalar(1)}
+      if(boxed){const s=h*1.08;rig.position.set(w-s*.5,-h*.12,0);rig.scale.setScalar(s)} // Scan again: a close-up planet like the hero's, bleeding off the right of the report's grade box
+      else if(!narrow){rig.position.set(Math.max(.4,w-.98),.06,0);rig.scale.setScalar(1)}
       else{ // narrow: a whole small planet, centred in the band of sky between the header and the headline
         const cr=gc.getBoundingClientRect(),top=topEl.offsetParent?topEl.getBoundingClientRect().bottom-cr.top:16,bot=txtEl.getBoundingClientRect().top-cr.top-8,u=2*h/GH,R=Math.max(32,((bot-top)/2-6)/1.16);
         rig.scale.setScalar(R*u);rig.position.set((GW*.62-GW/2)*u,(GH/2-(top+bot)/2)*u,0)}
@@ -193,7 +197,7 @@ else{
     new IntersectionObserver(es=>{gvis=es[0].isIntersecting;gkick()}).observe(gc);
     document.addEventListener('a11y:motion',gkick);
     document.addEventListener('a11y:pose',e=>{angA=e.detail[0];angB=e.detail[1];gdraw(0)});
-    document.addEventListener('a11y:scan',e=>{speed=e.detail.state==='start'||e.detail.state==='progress'?5:1});
+    document.addEventListener('a11y:scan',e=>{speed=/^(start|progress|page)$/.test(e.detail.state)?5:1});
     $('#run').addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*.1;ty=(e.clientY/innerHeight-.5)*.06});
     gfit();gdraw(0);gkick();
   }

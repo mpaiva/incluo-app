@@ -10,8 +10,8 @@
 <div class="cmd space" id="cmd" role="region" aria-label="Audit status">
   <div class="cmd-full">
     <div class="gz">
-      <div class="g" id="g-pages"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Pages</span></div>
-      <div class="g" id="g-issues"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Issues</span></div>
+      <a class="g" id="g-pages" href="#summary"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Pages</span></a>
+      <a class="g" id="g-issues" href="#issues"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Issues</span></a>
     </div>
     <div class="arcw">
       <nav class="arc" aria-label="Sections">
@@ -29,11 +29,11 @@
           <li><a href="#packet" data-s="packet"><span>Fix</span><i></i></a></li>
         </ol>
       </nav>
-      <div class="clock"><span class="ro" id="ro-l"><b>00</b>Pages</span><b id="tclock">Ready</b><span class="ro" id="ro-r"><b>00</b>Issues</span><span id="tstat"></span></div>
+      <div class="clock"><a class="ro" id="ro-l" href="#summary"><b>00</b>Pages</a><b id="tclock">Ready</b><a class="ro" id="ro-r" href="#issues"><b>00</b>Issues</a><span id="tstat"></span></div>
     </div>
     <div class="gz">
-      <div class="g" id="g-inst"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Instances</span></div>
-      <div class="g" id="g-std"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>0/0</b><span>Laws failing</span></div>
+      <a class="g" id="g-inst" href="#issues"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>00</b><span>Instances</span></a>
+      <a class="g" id="g-std" href="#standards"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><g class="gv"></g></g></svg><b>0/0</b><span>Laws failing</span></a>
     </div>
   </div>
   <nav class="secmenu" id="secmenu" aria-label="Sections" hidden><ol id="secol"></ol></nav>
@@ -43,8 +43,11 @@
     <button type="button" class="ms" id="msbtn" aria-expanded="false" aria-controls="secmenu"><span class="sr">Jump to a section. Now on </span><span id="mstage">1/10 · Scan</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 10 5-5 5 5"/></svg></button>
     <a class="btn ib" id="mnext" href="#load" aria-label="Next section: Data"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 2 6 6-6 6"/></svg></a>
   </div>
+  <div class="cmd-re" id="rescanbox" hidden>
+    <button type="button" class="cb hi" id="rescanhud"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5a5.5 5.5 0 1 0 5.2 3.7l-1.5.5A3.9 3.9 0 1 1 8 4.1V6l3-2.8L8 .5z"/></svg><span>Scan again<span class="sr" id="rescanhost"></span></span></button>
+  </div>
   <div class="cmd-ctl">
-    <button type="button" class="cb" id="motionbtn"><span>Pause<span class="sr"> motion</span></span></button>
+    <button type="button" class="cb" id="motionbtn"><span>Stop motion</span></button>
     <button type="button" class="cb" id="hudtoggle"><span>Hide<span class="sr"> status panel</span></span></button>
   </div>
 </div>
@@ -52,6 +55,7 @@
 <main id="main" tabindex="-1">
 <section id="run" class="space" aria-labelledby="run-h">
   <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="urlfly" id="urlfly" aria-hidden="true"><div class="tbar"><i></i><i></i><i></i><b class="thost"></b></div><div class="tlog"></div><span class="tcur">&gt; scanning<u></u></span></div>
   <div class="wrap">
     <div class="herotxt">
       <p class="kicker in1">Whole-site accessibility audit</p>
@@ -81,6 +85,18 @@
       </form>
       <p id="runmode" class="small" style="margin:0">A web page can't read other sites, so this prepares one command for your site.</p>
       <p id="runstat" role="status" aria-live="polite"></p>
+      <div id="rundesk" class="scanprog" hidden>
+        <div class="prog" id="progwrap" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i id="progbar"></i></div>
+        <dl class="pstats">
+          <div><dt>Pages</dt><dd id="ps-pages">00</dd></div>
+          <div><dt>Elapsed</dt><dd id="ps-time">00:00:00</dd></div>
+          <div><dt>Time left</dt><dd id="ps-left">Estimating</dd></div>
+          <div><dt>Issues so far</dt><dd id="ps-issues">00</dd></div>
+        </dl>
+        <p class="small" id="progtext"></p>
+        <p class="row" style="margin:0 0 10px"><button type="button" class="ghost" id="cancelscan" hidden>Stop scan</button></p>
+        <details class="opt"><summary>Scan log</summary><div><pre class="code" id="runlog" tabindex="0" role="group" aria-label="Scan log"></pre></div></details>
+      </div>
       <div id="runbrowser" hidden>
         <ol class="cmds">
           <li><strong>Run this in a terminal.</strong> <span class="small">Needs Node 18 or newer. The first run downloads a copy of Chromium.</span>
@@ -104,18 +120,12 @@
         <p class="small" id="pfnote" style="margin:12px 0 0">The first scan downloads Chromium, about 150 MB, once. It is kept with your other Playwright browsers.</p>
       </div>
 
-      <div id="rundesk" hidden>
-        <div class="prog" aria-hidden="true"><i id="progbar"></i></div>
-        <p class="small" id="progtext" style="margin:0 0 12px;font:500 14px var(--m)"></p>
-        <p class="row" style="margin:0 0 10px"><button type="button" class="ghost" id="cancelscan" hidden>Stop scan</button></p>
-        <details class="opt"><summary>Scan log</summary><div><pre class="code" id="runlog" tabindex="0" role="group" aria-label="Scan log"></pre></div></details>
-      </div>
 
     </div>
   </div>
   <div class="crew hudbox">
     <h2 id="crew-h">Certified experts</h2>
-    <p><b data-cpwa>761</b> certified web accessibility professionals in <b data-cpwac>37</b> countries. Each glowing point on the globe is one country.</p>
+    <p><b data-cpwa>761</b> certified web accessibility professionals in <b data-cpwac>37</b> countries. Blue points with a glow are those countries. Plain blue dots are the three largest cities in each country.</p>
     <a href="#experts">Find an expert</a>
   </div>
 </section>
@@ -175,8 +185,32 @@
 <section id="summary" class="band" data-n="03" aria-labelledby="find">
   <div class="wrap">
     <p class="kicker">03 · Report <span id="srcline"></span></p>
-    <h2 id="find" class="find" tabindex="-1">Loading results</h2>
-    <p id="findsub" class="lead" style="margin:0"></p>
+    <div class="sumhead">
+      <div>
+        <h2 id="find" class="find" tabindex="-1">Loading results</h2>
+        <p id="findsub" class="lead" style="margin:0"></p>
+        <p class="row" id="rescanrow" style="margin:24px 0 0" hidden><button type="button" class="solid" id="rescanrep">Scan again</button><button type="button" class="ghost" id="newscan">New scan</button></p>
+      </div>
+      <div class="grade" id="grade" role="group" aria-labelledby="gname" hidden>
+        <div class="gring" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><circle class="gc" cx="50" cy="50" r="45"/></g></svg><b id="gletter"></b></div>
+        <div class="gtext">
+          <p class="gkick">Grade</p>
+          <p class="gname" id="gname"></p>
+          <p class="gwhy" id="gwhy"></p>
+        </div>
+        <p class="gnote" id="gnote"></p>
+        <ol class="gscale" id="gscale" aria-label="Grade scale, best to worst"></ol>
+        <div class="gplanet" id="gplanet" hidden>
+          <div class="gpcanvas" id="gpcanvas"></div>
+          <div class="gpinfo">
+            <p class="gkick">Scanning again</p>
+            <p class="gname" id="gphost"></p>
+            <p class="gwhy" id="gpprog">Getting ready</p>
+            <button type="button" class="ghost" id="gpstop">Stop scan</button>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="figs" id="figs"></div>
     <div class="sumgrid">
       <div>

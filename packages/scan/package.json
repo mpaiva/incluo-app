@@ -5,7 +5,7 @@
   "type": "module",
   "bin": { "incluo": "cli.mjs" },
   "exports": { ".": "./scan.mjs" },
-  "files": ["cli.mjs", "scan.mjs", "README.md", "LICENSE"],
+  "files": ["cli.mjs", "scan.mjs", "grade.mjs", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

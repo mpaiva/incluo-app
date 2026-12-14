@@ -5,7 +5,7 @@ const IC={pause:'<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.5v1
 
 // motion: one switch for every animation on the page
 const mbtn=$('#motionbtn');
-const paintMotion=()=>{const on=A.motion();mbtn.innerHTML=(on?IC.pause:IC.play)+`<span>${on?'Pause':'Play'}<span class="sr"> motion</span></span>`};
+const paintMotion=()=>{const on=A.motion();mbtn.innerHTML=(on?IC.pause:IC.play)+`<span>${on?'Stop':'Play'} motion</span>`};
 // The system's reduced-motion setting decides the start state. Pressing Play while it is on is remembered as the visitor's own choice ('force').
 const rmq=matchMedia('(prefers-reduced-motion: reduce)'),setMotion=on=>{root.dataset.motion=on?'on':'off';paintMotion();document.dispatchEvent(new Event('a11y:motion'))};
 mbtn.addEventListener('click',()=>{const on=!A.motion();A.store.set('motion',on?(rmq.matches?'force':'on'):'off');setMotion(on)});
@@ -16,7 +16,9 @@ paintMotion();
 // gauges
 const S=212.06,C=282.74,SC={critical:'#ff6a5c',serious:'#ffb224',moderate:'#45cfe8',minor:'#aea8ff'};
 const seg=(from,len,color,w=5)=>len>0?`<circle cx="50" cy="50" r="45" stroke="${color}" stroke-width="${w}" stroke-dasharray="${(len*S).toFixed(2)} ${C}" stroke-dashoffset="${(-from*S).toFixed(2)}"/>`:'';
-function gauge(id,text,segs){const g=$(id);g.querySelector('b').textContent=text;g.querySelector('.gv').innerHTML=segs}
+// Each gauge is a link to the part of the report it counts; its name keeps the visible number and label first.
+const GO={'#g-pages':'the report','#g-issues':'the issues','#g-inst':'the issues','#g-std':'the laws and standards'};
+function gauge(id,text,segs){const g=$(id);g.querySelector('b').textContent=text;g.querySelector('.gv').innerHTML=segs;g.setAttribute('aria-label',`${text} ${g.querySelector('span').textContent}, go to ${GO[id]}`)}
 const pad=n=>String(n).padStart(2,'0');
 function setPages(n,of){gauge('#g-pages',pad(n),seg(0,of?Math.min(1,n/of):1,'#fff'));$('#ro-l b').textContent=pad(n)}
 function gauges(d){
@@ -38,6 +40,7 @@ function tick(){
   else if(scan&&scan.state==='done'){t=scan.host;st='Scan finished in '+fmt(scan.el)}
   else if(d){t=d.host;st=d.sample?'Sample data':'Results loaded'}
   else{t='Ready';st=''}
+  if(st&&d&&d.grade&&!(scan&&scan.state==='run'))st+=' · Grade '+d.grade.letter;
   if($('#tclock').textContent!==t){$('#tclock').textContent=t;$('#mclock').textContent=t}
   if($('#tstat').textContent!==st)$('#tstat').textContent=st;
 }
@@ -46,10 +49,10 @@ document.addEventListener('a11y:render',e=>{gauges(e.detail);tick()});
 document.addEventListener('a11y:load',e=>{if(!e.detail.fromScan&&scan&&scan.state!=='run'){scan=null;gauges(A.last);tick()}});
 document.addEventListener('a11y:scan',e=>{const d=e.detail;
   if(d.state==='start'){scan={state:'run',t0:d.t0,host:d.host};setPages(0,d.total)}
-  else if(d.state==='progress'&&scan)setPages(d.n,d.total);
+  else if((d.state==='progress'||d.state==='page')&&scan)setPages(d.n,d.total);
   else if(d.state==='done'&&scan){scan.state='done';scan.el=Math.floor((Date.now()-scan.t0)/1000)}
   else if(d.state==='fail'){scan=null;gauges(A.last)}
-  tick()});
+  const run=!!(scan&&scan.state==='run');$('.clock').classList.toggle('run',run);$('#cmd').classList.toggle('scanning',run);tick()});
 
 // arc timeline
 const links=[...document.querySelectorAll('#tl a')],secs=links.map(a=>document.getElementById(a.dataset.s)),N=links.length,names=links.map(a=>a.textContent.trim());
