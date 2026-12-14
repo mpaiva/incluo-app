@@ -38,7 +38,7 @@ export async function buildRankings() {
       prevRank: prev ? ranks.get(prev).get(s.id) ?? null : null,
       grade: e?.grade?.letter ?? null, load: e ? load(e) : null, pages: e?.pages ?? 0,
       rules: e ? Object.keys(e.rules).length : null, impact: e?.impact ?? null, scannedAt: e?.scannedAt ?? null,
-      error: e ? undefined : lastTry?.error || (lastTry?.pages ? `only ${lastTry.pages} page${lastTry.pages === 1 ? '' : 's'} could be scanned, and ranking needs at least ${MIN_PAGES}` : undefined),
+      error: e ? undefined : lastTry?.error || (lastTry?.pages ? `only ${lastTry.pages} page${lastTry.pages === 1 ? ' was' : 's were'} found and scanned, and ranking needs at least ${MIN_PAGES}` : undefined),
       tried: !!lastTry,
       trend: weeks.map((w) => { const x = byWeek.get(w).get(s.id); return { week: w, rank: ranks.get(w).get(s.id) ?? null, grade: x?.grade?.letter ?? null, load: x ? load(x) : null, pages: x?.pages ?? 0, rules: x ? Object.keys(x.rules).length : null, scannedAt: x?.scannedAt ?? null }; }),
     };
