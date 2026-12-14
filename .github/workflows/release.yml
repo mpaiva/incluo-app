@@ -46,9 +46,9 @@ jobs:
         with:
           name: desktop-${{ matrix.os }}
           path: |
-            apps/desktop/release/Roll-Call-mac.dmg
-            apps/desktop/release/Roll-Call-Setup.exe
-            apps/desktop/release/Roll-Call.AppImage
+            apps/desktop/release/Incluo-mac.dmg
+            apps/desktop/release/Incluo-Setup.exe
+            apps/desktop/release/Incluo.AppImage
           if-no-files-found: ignore
 
   publish:
@@ -65,5 +65,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Roll Call $TAG" --generate-notes
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$TAG" -R "$GITHUB_REPOSITORY" --title "Incluo $TAG" --generate-notes
           gh release upload "$TAG" out/* -R "$GITHUB_REPOSITORY" --clobber

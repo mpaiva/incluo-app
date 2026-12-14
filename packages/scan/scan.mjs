@@ -1,4 +1,4 @@
-// Roll Call scanner. Copyright (c) 2026 Marcelo Paiva.
+// Incluo scanner. Copyright (c) 2026 Marcelo Paiva.
 // SPDX-License-Identifier: MIT
 // Crawls one website with Playwright and checks every page with axe-core (WCAG 2.0 to 2.2, A to AAA, plus best practices),
 // collects cognitive accessibility (W3C COGA) signals, and checks that motion stops when the visitor asks for less.
@@ -132,6 +132,6 @@ export async function scan({ url, max = 200, log = console.log, warn = console.w
         onPage?.(pages.length, MAX, url);
       } catch (e) { warn('skip ' + url + ' (' + e.message.split('\n')[0] + ')'); }
     }
-    return { tool: 'roll-call', start: start.href, scannedAt: new Date().toISOString(), pages };
+    return { tool: 'incluo', start: start.href, scannedAt: new Date().toISOString(), pages };
   } finally { await browser.close(); }
 }

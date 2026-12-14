@@ -1,6 +1,6 @@
 # Code of Conduct
 
-Roll Call exists to make the web work for everyone, and that starts here. We want this project to be a welcoming place for people of every ability, background, identity and level of experience.
+Incluo exists to make the web work for everyone, and that starts here. We want this project to be a welcoming place for people of every ability, background, identity and level of experience.
 
 ## What we expect
 

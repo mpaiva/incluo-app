@@ -1,12 +1,12 @@
 {
-  "name": "roll-call-desktop",
-  "productName": "Roll Call",
+  "name": "incluo-desktop",
+  "productName": "Incluo",
   "version": "0.1.0",
   "private": true,
-  "description": "Roll Call desktop app: scan a whole website for accessibility barriers on your own computer. By Marcelo Paiva.",
+  "description": "Incluo desktop app: scan a whole website for accessibility barriers on your own computer. By Marcelo Paiva.",
   "author": "Marcelo Paiva",
   "license": "MIT",
-  "homepage": "https://mpaiva.github.io/roll-call/",
+  "homepage": "https://incluo.org/",
   "main": "main.cjs",
   "scripts": {
     "prepare-app": "node scripts/prepare.mjs",
@@ -23,8 +23,8 @@
     "electron-builder": "26.18.0"
   },
   "build": {
-    "appId": "io.github.mpaiva.rollcall",
-    "productName": "Roll Call",
+    "appId": "org.incluo.desktop",
+    "productName": "Incluo",
     "copyright": "Copyright (c) 2026 Marcelo Paiva",
     "directories": {
       "output": "release",
@@ -46,12 +46,12 @@
         }
       ],
       "category": "public.app-category.developer-tools",
-      "artifactName": "Roll-Call-mac.${ext}",
+      "artifactName": "Incluo-mac.${ext}",
       "icon": "build/icon.png"
     },
     "win": {
       "target": "nsis",
-      "artifactName": "Roll-Call-Setup.${ext}",
+      "artifactName": "Incluo-Setup.${ext}",
       "icon": "build/icon.png"
     },
     "nsis": {
@@ -61,7 +61,7 @@
     },
     "linux": {
       "target": "AppImage",
-      "artifactName": "Roll-Call.${ext}",
+      "artifactName": "Incluo.${ext}",
       "category": "Development",
       "icon": "build/icon.png"
     },
@@ -69,13 +69,13 @@
     "publish": {
       "provider": "github",
       "owner": "mpaiva",
-      "repo": "roll-call",
+      "repo": "incluo-app",
       "releaseType": "release"
     }
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mpaiva/roll-call.git",
+    "url": "git+https://github.com/mpaiva/incluo-app.git",
     "directory": "apps/desktop"
   }
 }

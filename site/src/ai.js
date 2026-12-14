@@ -1,9 +1,9 @@
 // ===== Optional: send the fix packet to Claude with the visitor's own Anthropic API key =====
 // Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
-// The key and the packet go straight from this browser to api.anthropic.com. Roll Call has no server.
+// The key and the packet go straight from this browser to api.anthropic.com. Incluo has no server.
 // The key is kept only in memory unless the visitor ticks "Remember the key on this device".
 {
-const A=window.__a11y,$=A.$,KEY='rollcall.aikey';
+const A=window.__a11y,$=A.$,KEY='incluo.aikey';
 const f=$('#aiform'),key=$('#aikey'),err=$('#aikey-err'),stat=$('#aistat'),out=$('#aiout'),text=$('#aitext'),go=$('#aigo'),stop=$('#aistop'),forget=$('#aiforget'),rem=$('#airemember');
 let ctl=null;
 try{const k=localStorage.getItem(KEY);if(k){key.value=k;rem.checked=true;forget.hidden=false}}catch{}

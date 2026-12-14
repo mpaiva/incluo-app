@@ -1,4 +1,4 @@
-name: Publish roll-call-scan
+name: Publish the incluo package
 
 on:
   push:

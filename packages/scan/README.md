@@ -1,14 +1,14 @@
-# roll-call-scan
+# incluo
 
 Scan a whole website for accessibility barriers, from one command.
 
 ```sh
-npx roll-call-scan example.com
+npx incluo example.com
 ```
 
 It follows the sitemap and same-site links, renders each page in Chromium, and checks it with axe-core against WCAG 2.0, 2.1 and 2.2 (Levels A to AAA) plus best practices. It also collects cognitive accessibility signals (W3C COGA) and checks that motion stops when the visitor asks for less. Results are saved to `a11y-scan.json`.
 
-Load that file in **Roll Call** at https://mpaiva.github.io/roll-call/ to see the report, which laws and standards are affected worldwide, and a fix packet for Claude, Codex or any AI assistant.
+Load that file in **Incluo** at https://incluo.org/ to see the report, which laws and standards are affected worldwide, and a fix packet for Claude, Codex or any AI assistant.
 
 ## Options
 
@@ -23,7 +23,7 @@ The first run downloads Playwright's Chromium (about 150 MB), unless you use `--
 ## Use it in code
 
 ```js
-import { scan } from 'roll-call-scan';
+import { scan } from 'incluo';
 const result = await scan({ url: 'example.com', max: 50 });
 ```
 
@@ -34,4 +34,4 @@ const result = await scan({ url: 'example.com', max: 50 });
 - Nothing is sent anywhere. Scan only sites you own or may test.
 - An automated scan finds only part of the barriers. A person still needs to check the rest.
 
-MIT License. By Marcelo Paiva. Part of [Roll Call](https://github.com/mpaiva/roll-call).
+MIT License. By Marcelo Paiva. Part of [Incluo](https://github.com/mpaiva/incluo-app).

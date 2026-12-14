@@ -1,7 +1,7 @@
-// Roll Call desktop: the only bridge between the page and the computer. Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
+// Incluo desktop: the only bridge between the page and the computer. Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
 // The page gets these few functions and nothing else: no file access, no shell, no Node.
 const { contextBridge, ipcRenderer } = require('electron');
-contextBridge.exposeInMainWorld('rollcall', {
+contextBridge.exposeInMainWorld('incluo', {
   check: () => ipcRenderer.invoke('rc:check'),
   installBrowser: () => ipcRenderer.invoke('rc:install'),
   scan: (o) => ipcRenderer.invoke('rc:scan', { url: String(o?.url || ''), max: Number(o?.max) || 200 }),

@@ -1,8 +1,8 @@
 <a class="skip" href="#main">Skip to main content</a>
-<div class="titlebar" id="titlebar" aria-hidden="true" hidden>Roll Call · by Marcelo Paiva</div>
+<div class="titlebar" id="titlebar" aria-hidden="true" hidden>Incluo · by Marcelo Paiva</div>
 <header class="top space">
   <div class="wrap">
-    <div class="brand"><a class="mark" href="#run">Roll <b>Call</b></a><p class="by">by Marcelo Paiva</p></div>
+    <div class="brand"><a class="mark" href="#run"><b>Incluo</b></a><p class="by">by Marcelo Paiva</p></div>
     <div class="topnav"><a href="#how" class="helplink">Help</a><button type="button" class="ghost" id="deskbtn" aria-haspopup="dialog">Get the app</button></div>
   </div>
 </header>
@@ -66,8 +66,8 @@
             <li>Runs only when you press Start scan.</li>
             <li>Uses Playwright 1.66.0 and axe-core 4.14.1, pinned to those exact versions and built into the app. The first scan downloads a copy of Chromium, once.</li>
             <li>Opens a fresh browser with no saved logins and no downloads, and visits only pages on the site you typed. It never follows a redirect to another site.</li>
-            <li>Keeps the results on your computer. Nothing is sent to Roll Call or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
-            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/roll-call">github.com/mpaiva/roll-call</a>.</li>
+            <li>Keeps the results on your computer. Nothing is sent to Incluo or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
+            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/incluo-app">github.com/mpaiva/incluo-app</a>.</li>
           </ul>
           <p class="small" style="margin:0">Scan only sites you own or have permission to test.</p></div>
         </details>
@@ -96,7 +96,7 @@
       <div id="preflight" class="pf hudbox" hidden>
         <h2>System check</h2>
         <ul class="poll">
-          <li><span>Roll Call desktop app</span><b id="pf-access" data-s="wait">Waiting</b></li>
+          <li><span>Incluo desktop app</span><b id="pf-access" data-s="wait">Waiting</b></li>
           <li><span>Scanner engine, built in</span><b id="pf-node" data-s="wait">Waiting</b></li>
           <li><span>Chromium browser for scanning</span><b id="pf-engine" data-s="wait">Waiting</b></li>
         </ul>
@@ -130,7 +130,7 @@
       <div><b>23</b><p>accessibility laws and standards, mapped here to every finding.</p><small class="small">This tool</small></div>
     </div>
     <div class="creed">
-      <p>A roll call tells you who is missing. On a website that shuts people out, the missing are the people who could not get in. Roll Call finds what kept them out.</p>
+      <p>Incluo is Portuguese for "I include". On a website that shuts people out, the missing are the people who could not get in. Incluo finds what kept them out, so you can let them in.</p>
       <p>Most barriers on the web are not mysteries. They are missing labels, low contrast and keyboard traps: things a scan can find in minutes and a team can fix in days. This tool makes the first step fast, then hands the second step to your AI assistant.</p>
       <p>The rest takes people. Testers with disabilities. Certified professionals. Teams who decide that everyone gets in. Automated checks are where the work starts, never where it ends.</p>
     </div>
@@ -406,7 +406,7 @@
     <details class="opt askai" id="askai">
       <summary>Send it to Claude with your own API key</summary>
       <div>
-        <p class="small" style="margin:0 0 14px">Optional. The packet and your key go straight from this browser to Anthropic. Roll Call has no server and never sees either. Requests are billed to your Anthropic account.</p>
+        <p class="small" style="margin:0 0 14px">Optional. The packet and your key go straight from this browser to Anthropic. Incluo has no server and never sees either. Requests are billed to your Anthropic account.</p>
         <form id="aiform" class="aiform" novalidate>
           <div><label class="f" for="aikey">Anthropic API key</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" aria-describedby="aikey-h aikey-err"><p id="aikey-h" class="small" style="margin:6px 0 0">Starts with sk-ant-. Create one at <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>.</p><p id="aikey-err" class="small err" hidden></p></div>
           <div class="two">
@@ -438,7 +438,7 @@
     <details class="opt">
       <summary>Command line scanner</summary>
       <div>
-        <p>Run <code>npx roll-call-scan example.com</code>. It follows the sitemap and same-site links, renders each page in Chromium, and saves <code>a11y-scan.json</code>. Options: <code>--max 50</code> for fewer pages, <code>--chrome</code> to use your installed Chrome. Below is the scanner's source, also on <a href="https://github.com/mpaiva/roll-call/tree/main/packages/scan">GitHub</a>.</p>
+        <p>Run <code>npx incluo example.com</code>. It follows the sitemap and same-site links, renders each page in Chromium, and saves <code>a11y-scan.json</code>. Options: <code>--max 50</code> for fewer pages, <code>--chrome</code> to use your installed Chrome. Below is the scanner's source, also on <a href="https://github.com/mpaiva/incluo-app/tree/main/packages/scan">GitHub</a>.</p>
         <button type="button" class="ghost" data-copy="code-node">Copy source</button>
 {{NODE}}
       </div>
@@ -496,12 +496,12 @@
     </div>
     <div class="contrib" id="contribute">
       <h2 class="h3">Help build it</h2>
-      <p>Roll Call is open source, and you don't need to write code to help. Tell us where you got stuck, report a barrier you hit with your assistive technology, correct the law for your country, or pick up a first task.</p>
+      <p>Incluo is open source, and you don't need to write code to help. Tell us where you got stuck, report a barrier you hit with your assistive technology, correct the law for your country, or pick up a first task.</p>
       <p class="row"><a class="btn solid" href="https://github.com/mpaiva/incluo-app/issues/new/choose">Share feedback</a><a class="btn ghost" href="https://github.com/mpaiva/incluo-app/blob/main/CONTRIBUTING.md">How to contribute</a></p>
       <p class="small">Both links open GitHub. Sending feedback needs a free GitHub account.</p>
     </div>
     <div class="credit">
-      <p class="who">Roll Call, by Marcelo Paiva</p>
+      <p class="who">Incluo, by Marcelo Paiva</p>
       <p>Dedicated to the accessibility community: the testers, advocates and builders who keep the web open.</p>
       <p class="small">© 2026 Marcelo Paiva. Open source. The code is under the MIT License. The words and the design are under the <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International license (CC BY 4.0)</a>. Use it, share it and adapt it, with credit. Built with axe-core (MPL 2.0), three.js (MIT), and the Barlow and IBM Plex Mono typefaces (OFL).</p>
       <details class="opt lic"><summary>Read the MIT License</summary><div class="small"><p>MIT License</p><p>Copyright (c) 2026 Marcelo Paiva</p><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p><p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p><p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p></div></details>
@@ -523,14 +523,14 @@
     <div class="dkb">
       <button type="button" class="dkx" id="dockx" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button>
       <p class="kicker">Desktop app</p>
-      <h2 id="dock-h" tabindex="-1" autofocus>Get Roll Call for your computer</h2>
+      <h2 id="dock-h" tabindex="-1" autofocus>Get Incluo for your computer</h2>
       <p class="small" style="font-size:16px;margin-bottom:12px">Free and open source. One button scans your whole site, on your own computer.</p>
       <ul class="dl" aria-label="Downloads">
-        <li data-os="mac"><a class="btn solid" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-mac.dmg">Download for Mac</a><span>macOS 12 or newer, Apple silicon and Intel</span></li>
-        <li data-os="win"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call-Setup.exe">Download for Windows</a><span>Windows 10 or 11</span></li>
-        <li data-os="linux"><a class="btn ghost" href="https://github.com/mpaiva/roll-call/releases/latest/download/Roll-Call.AppImage">Download for Linux</a><span>AppImage, 64-bit</span></li>
+        <li data-os="mac"><a class="btn solid" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Incluo-mac.dmg">Download for Mac</a><span>macOS 12 or newer, Apple silicon and Intel</span></li>
+        <li data-os="win"><a class="btn ghost" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Incluo-Setup.exe">Download for Windows</a><span>Windows 10 or 11</span></li>
+        <li data-os="linux"><a class="btn ghost" href="https://github.com/mpaiva/incluo-app/releases/latest/download/Incluo.AppImage">Download for Linux</a><span>AppImage, 64-bit</span></li>
       </ul>
-      <p class="small" style="margin:8px 0 0"><a href="https://github.com/mpaiva/roll-call/releases">All versions and release notes</a></p>
+      <p class="small" style="margin:8px 0 0"><a href="https://github.com/mpaiva/incluo-app/releases">All versions and release notes</a></p>
       <details class="opt" style="margin-top:14px"><summary>If your computer warns about the app</summary><div>
         <p class="small" style="margin:0">The app is not code-signed yet, so your system may ask you to confirm. On a Mac, Control-click the app, choose Open, then Open again. On Windows, choose More info, then Run anyway. Only download it from this page or the GitHub releases page.</p></div>
       </details>
