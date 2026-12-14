@@ -43,7 +43,46 @@ def trend_text(trend):
     if len(ranked) < 2: return 'First week ranked.' if ranked else 'No ranked weeks yet.'
     return f'Rank {ranked[0]["rank"]} in the week of {day(ranked[0]["week"])}, rank {ranked[-1]["rank"]} now, over {len(ranked)} weeks.'
 
-def shell(title, desc, body, depth, tokens, css):
+GAUGE = {'A': 1, 'B': .8, 'C': .6, 'D': .4, 'F': .2}
+
+def gauge(text, label, part, g=''):
+    """A round gauge like the ones on the main page. The drawing is decoration, the text says it all."""
+    arc = f'<circle class="gv" cx="50" cy="50" r="45" stroke-dasharray="{212.06 * max(0, min(1, part)):.2f} 282.74"/>' if part > 0 else ''
+    return f'''<div class="g"{f' data-g="{g}"' if g else ""}><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/>{arc}</g></svg><b>{text}</b> <span>{label}</span></div>'''
+
+def arc(count, at=None):
+    """The arc timeline: one dot per ranked site, best on the left, this page's site lit."""
+    y = lambda t: 100 * (.8 - 1.2 * t * (1 - t))
+    dots = ''.join(f'<i{" class=on" if i + 1 == at else ""} style="left:{100 * t:.2f}%;top:{y(t):.2f}%"></i>' for i in range(count) for t in [i / max(1, count - 1)])
+    return f'<div class="arc" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M0 80Q50 20 100 80"/></svg>{dots}</div>'
+
+def step(way, r, up):
+    """Previous or next ranked site. At either end it stays in place, marked as unavailable, like the main page's arrows."""
+    word = {'prev': 'Previous', 'next': 'Next'}[way]
+    icon = f'<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="{"M10 2 4 8l6 6" if way == "prev" else "m6 2 6 6-6 6"}"/></svg>'
+    if not r: return f'<a class="step {way}" role="link" aria-disabled="true">{icon}<span class="st"><span class="w">{word}</span> <span class="to">{"Top of the list" if way == "prev" else "End of the list"}</span></span></a>'
+    return f'<a class="step {way}" rel="{way}" href="{up}{e(r["id"])}/">{icon}<span class="st"><span class="w">{word}</span> <span class="to">{r["rank"]}. {e(r["name"])}</span></span></a>'
+
+def bar(left, mid, right, label='Ranked sites'):
+    return f'<nav class="cmd space" aria-label="{label}"><div class="gz">{left}</div>{mid}<div class="gz">{right}</div></nav>'
+
+def index_bar(ranked, n):
+    if not ranked: return ''
+    by = lambda gs: sum(1 for r in ranked if r['grade'] in gs)
+    k = len(ranked)
+    mid = f'<div class="mid">{arc(k)}<p class="now-at"><b>Top 50</b> <span>{k} of {n} sites ranked</span></p></div>' + step('next', ranked[0], '').replace('>Next<', '>Start with<').replace(' rel="next"', '')
+    return bar(gauge(f'{k}/{n}', 'Ranked', k / n) + gauge(by('ABC'), 'C or better', by('ABC') / k, 'C'), mid, gauge(by('D'), 'Poor (D)', by('D') / k, 'D') + gauge(by('F'), 'Failing (F)', by('F') / k, 'F'))
+
+def site_bar(r, ranked):
+    k = len(ranked)
+    if not r['rank']:
+        return bar('', f'<div class="mid">{arc(k)}<p class="now-at"><b>{e(r["name"])}</b> <span>Not ranked</span></p></div><a class="step next" href="../"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 2 6 6-6 6"/></svg><span class="st"><span class="w">Go to</span> <span class="to">The Top 50 list</span></span></a>', '')
+    i = r['rank'] - 1
+    mid = step('prev', ranked[i - 1] if i else None, '../') + f'<div class="mid">{arc(k, r["rank"])}<p class="now-at"><b>{e(r["name"])}</b> <span>Rank {r["rank"]} of {k} · Grade {r["grade"]}</span></p></div>' + step('next', ranked[i + 1] if i + 1 < k else None, '../')
+    return bar(gauge(f'{r["rank"]}/{k}', 'Rank', (k - i) / k) + gauge(r['grade'], GRADES[r['grade']].replace('Clean automated scan', 'Clean scan'), GAUGE[r['grade']], r['grade']), mid,
+               gauge(r['rules'], 'Failing rules', min(1, r['rules'] / 20), r['grade']) + gauge(f'{r["impact"]["critical"]}/{r["pages"]}', 'Critical pages', r['impact']['critical'] / r['pages'], 'F'))
+
+def shell(title, desc, body, depth, tokens, css, foot=''):
     up = '../' * depth
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -84,6 +123,7 @@ def shell(title, desc, body, depth, tokens, css):
     <p>Incluo, by Marcelo Paiva. Code under the MIT License, words and design under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/mpaiva/incluo-app/tree/main/rankings">How the rankings are made, and the raw data</a>.</p>
   </div>
 </footer>
+{foot}
 </body>
 </html>
 '''
@@ -174,10 +214,10 @@ def build(dist, head_css):
   <p>Run a site? <a href="../">Scan it with Incluo</a> for the full list of barriers and a fix packet for your AI assistant.</p>
 </section>
 </div>'''
-    open(os.path.join(out, 'index.html'), 'w').write(shell('Incluo Top 50: accessibility rankings', 'Weekly accessibility rankings of 50 of the most used websites in the world, by Incluo.', body, 1, tokens, css))
-    for r in rows: site_page(out, r, n, tokens, css)
+    open(os.path.join(out, 'index.html'), 'w').write(shell('Incluo Top 50: accessibility rankings', 'Weekly accessibility rankings of 50 of the most used websites in the world, by Incluo.', body, 1, tokens, css, index_bar(ranked, n)))
+    for r in rows: site_page(out, r, n, tokens, css, ranked)
 
-def site_page(out, r, n, tokens, css):
+def site_page(out, r, n, tokens, css, ranked):
     d = os.path.join(out, r['id']); os.makedirs(d, exist_ok=True)
     hp = os.path.join(DATA, 'data', 'sites', r['id'] + '.json')
     hist = json.load(open(hp))['history'] if os.path.exists(hp) else []
@@ -230,4 +270,4 @@ def site_page(out, r, n, tokens, css):
 {status}
 </div></section>
 <div class="wrap body">{"".join(parts)}</div>'''
-    open(os.path.join(d, 'index.html'), 'w').write(shell(f'{r["name"]} accessibility ranking, Incluo Top 50', f'How {r["name"]} does on automated accessibility checks, week by week.', body, 2, tokens, css))
+    open(os.path.join(d, 'index.html'), 'w').write(shell(f'{r["name"]} accessibility ranking, Incluo Top 50', f'How {r["name"]} does on automated accessibility checks, week by week.', body, 2, tokens, css, site_bar(r, ranked)))
