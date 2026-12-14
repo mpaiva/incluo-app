@@ -9,7 +9,25 @@ permissions:
   contents: write
 
 jobs:
+  # The app compares its own version with the latest release tag to tell people about updates,
+  # so a tag that doesn't match apps/desktop/package.json would announce the wrong version.
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the app version
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          APP="v$(node -p "require('./apps/desktop/package.json').version")"
+          if [ "$TAG" != "$APP" ]; then
+            echo "::error::Tag $TAG does not match apps/desktop/package.json version $APP. Bump the version, commit, then tag."
+            exit 1
+          fi
+
   desktop:
+    needs: version
     strategy:
       fail-fast: false
       matrix:
