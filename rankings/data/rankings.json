@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-14T07:03:12.739Z",
+ "updatedAt": "2026-12-14T13:15:30.136Z",
  "week": "2026-12-14",
  "weeks": [
   "2026-12-14"
  ],
- "ranked": 25,
+ "ranked": 26,
  "sites": [
   {
    "id": "abc-au",
@@ -24,7 +24,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -34,7 +34,7 @@
      "load": 1,
      "pages": 10,
      "rules": 1,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -56,7 +56,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -66,7 +66,7 @@
      "load": 2.5,
      "pages": 10,
      "rules": 2,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -88,7 +88,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -98,7 +98,7 @@
      "load": 4,
      "pages": 10,
      "rules": 3,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -120,7 +120,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -130,7 +130,7 @@
      "load": 5,
      "pages": 9,
      "rules": 3,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -144,15 +144,15 @@
    "prevRank": null,
    "grade": "D",
    "load": 5,
-   "pages": 10,
+   "pages": 9,
    "rules": 1,
    "impact": {
     "critical": 0,
-    "serious": 10,
+    "serious": 9,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -160,9 +160,9 @@
      "rank": 5,
      "grade": "D",
      "load": 5,
-     "pages": 10,
+     "pages": 9,
      "rules": 1,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -184,7 +184,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -194,7 +194,7 @@
      "load": 5,
      "pages": 8,
      "rules": 2,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -216,7 +216,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -226,39 +226,7 @@
      "load": 6,
      "pages": 10,
      "rules": 2,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
-    }
-   ]
-  },
-  {
-   "id": "lemonde",
-   "name": "Le Monde",
-   "url": "https://www.lemonde.fr/",
-   "region": "Europe",
-   "country": "FR",
-   "rank": 8,
-   "prevRank": null,
-   "grade": "D",
-   "load": 8,
-   "pages": 10,
-   "rules": 10,
-   "impact": {
-    "critical": 1,
-    "serious": 2,
-    "moderate": 0,
-    "minor": 0
-   },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
-   "tried": true,
-   "trend": [
-    {
-     "week": "2026-12-14",
-     "rank": 8,
-     "grade": "D",
-     "load": 8,
-     "pages": 10,
-     "rules": 10,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -268,29 +236,61 @@
    "url": "https://www.bing.com/",
    "region": "Global",
    "country": "US",
-   "rank": 9,
+   "rank": 8,
    "prevRank": null,
    "grade": "D",
-   "load": 8.3,
+   "load": 6.7,
    "pages": 6,
-   "rules": 4,
+   "rules": 3,
    "impact": {
-    "critical": 1,
+    "critical": 0,
     "serious": 5,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 8,
+     "grade": "D",
+     "load": 6.7,
+     "pages": 6,
+     "rules": 3,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
+    }
+   ]
+  },
+  {
+   "id": "lemonde",
+   "name": "Le Monde",
+   "url": "https://www.lemonde.fr/",
+   "region": "Europe",
+   "country": "FR",
+   "rank": 9,
+   "prevRank": null,
+   "grade": "D",
+   "load": 7,
+   "pages": 10,
+   "rules": 8,
+   "impact": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 9,
      "grade": "D",
-     "load": 8.3,
-     "pages": 6,
-     "rules": 4,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "load": 7,
+     "pages": 10,
+     "rules": 8,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -312,7 +312,7 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
@@ -322,7 +322,7 @@
      "load": 11.5,
      "pages": 10,
      "rules": 6,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -335,26 +335,26 @@
    "rank": 11,
    "prevRank": null,
    "grade": "D",
-   "load": 19,
+   "load": 19.5,
    "pages": 10,
-   "rules": 5,
+   "rules": 6,
    "impact": {
     "critical": 2,
     "serious": 10,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 11,
      "grade": "D",
-     "load": 19,
+     "load": 19.5,
      "pages": 10,
-     "rules": 5,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 6,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -367,26 +367,58 @@
    "rank": 12,
    "prevRank": null,
    "grade": "F",
-   "load": 13,
-   "pages": 10,
-   "rules": 8,
+   "load": 12.8,
+   "pages": 9,
+   "rules": 7,
    "impact": {
-    "critical": 5,
-    "serious": 6,
+    "critical": 4,
+    "serious": 7,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 12,
      "grade": "F",
-     "load": 13,
+     "load": 12.8,
+     "pages": 9,
+     "rules": 7,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
+    }
+   ]
+  },
+  {
+   "id": "aljazeera",
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/",
+   "region": "Middle East",
+   "country": "QA",
+   "rank": 13,
+   "prevRank": null,
+   "grade": "F",
+   "load": 15.5,
+   "pages": 10,
+   "rules": 5,
+   "impact": {
+    "critical": 6,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 13,
+     "grade": "F",
+     "load": 15.5,
      "pages": 10,
-     "rules": 8,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 5,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -396,7 +428,7 @@
    "url": "https://www.tiktok.com/",
    "region": "Global",
    "country": "SG",
-   "rank": 13,
+   "rank": 14,
    "prevRank": null,
    "grade": "F",
    "load": 16.9,
@@ -413,7 +445,7 @@
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 13,
+     "rank": 14,
      "grade": "F",
      "load": 16.9,
      "pages": 9,
@@ -428,7 +460,7 @@
    "url": "https://www.apple.com/",
    "region": "Global",
    "country": "US",
-   "rank": 14,
+   "rank": 15,
    "prevRank": null,
    "grade": "F",
    "load": 19.5,
@@ -440,49 +472,49 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
-   "tried": true,
-   "trend": [
-    {
-     "week": "2026-12-14",
-     "rank": 14,
-     "grade": "F",
-     "load": 19.5,
-     "pages": 10,
-     "rules": 7,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
-    }
-   ]
-  },
-  {
-   "id": "aljazeera",
-   "name": "Al Jazeera",
-   "url": "https://www.aljazeera.com/",
-   "region": "Middle East",
-   "country": "QA",
-   "rank": 15,
-   "prevRank": null,
-   "grade": "F",
-   "load": 20,
-   "pages": 10,
-   "rules": 7,
-   "impact": {
-    "critical": 7,
-    "serious": 10,
-    "moderate": 0,
-    "minor": 0
-   },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 15,
      "grade": "F",
-     "load": 20,
+     "load": 19.5,
      "pages": 10,
      "rules": 7,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
+    }
+   ]
+  },
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Main_Page",
+   "region": "Global",
+   "country": "US",
+   "rank": 16,
+   "prevRank": null,
+   "grade": "F",
+   "load": 19.5,
+   "pages": 10,
+   "rules": 10,
+   "impact": {
+    "critical": 6,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 16,
+     "grade": "F",
+     "load": 19.5,
+     "pages": 10,
+     "rules": 10,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -492,61 +524,29 @@
    "url": "https://www.uol.com.br/",
    "region": "Latin America",
    "country": "BR",
-   "rank": 16,
-   "prevRank": null,
-   "grade": "F",
-   "load": 20.2,
-   "pages": 9,
-   "rules": 13,
-   "impact": {
-    "critical": 8,
-    "serious": 7,
-    "moderate": 1,
-    "minor": 0
-   },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
-   "tried": true,
-   "trend": [
-    {
-     "week": "2026-12-14",
-     "rank": 16,
-     "grade": "F",
-     "load": 20.2,
-     "pages": 9,
-     "rules": 13,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
-    }
-   ]
-  },
-  {
-   "id": "wikipedia",
-   "name": "Wikipedia",
-   "url": "https://en.wikipedia.org/",
-   "region": "Global",
-   "country": "US",
    "rank": 17,
    "prevRank": null,
    "grade": "F",
-   "load": 20.5,
-   "pages": 10,
-   "rules": 11,
+   "load": 22.4,
+   "pages": 9,
+   "rules": 13,
    "impact": {
-    "critical": 5,
-    "serious": 9,
-    "moderate": 0,
+    "critical": 7,
+    "serious": 8,
+    "moderate": 1,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 17,
      "grade": "F",
-     "load": 20.5,
-     "pages": 10,
-     "rules": 11,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "load": 22.4,
+     "pages": 9,
+     "rules": 13,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -559,26 +559,58 @@
    "rank": 18,
    "prevRank": null,
    "grade": "F",
-   "load": 25.5,
+   "load": 24.5,
    "pages": 10,
-   "rules": 14,
+   "rules": 13,
    "impact": {
     "critical": 5,
     "serious": 9,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
      "rank": 18,
      "grade": "F",
+     "load": 24.5,
+     "pages": 10,
+     "rules": 13,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
+    }
+   ]
+  },
+  {
+   "id": "globo",
+   "name": "g1 (Globo)",
+   "url": "https://g1.globo.com/",
+   "region": "Latin America",
+   "country": "BR",
+   "rank": 19,
+   "prevRank": null,
+   "grade": "F",
+   "load": 25.5,
+   "pages": 10,
+   "rules": 9,
+   "impact": {
+    "critical": 4,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 19,
+     "grade": "F",
      "load": 25.5,
      "pages": 10,
-     "rules": 14,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 9,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -588,29 +620,29 @@
    "url": "https://www.twitch.tv/",
    "region": "Global",
    "country": "US",
-   "rank": 19,
+   "rank": 20,
    "prevRank": null,
    "grade": "F",
-   "load": 31,
+   "load": 29,
    "pages": 10,
-   "rules": 10,
+   "rules": 8,
    "impact": {
     "critical": 9,
     "serious": 10,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 19,
+     "rank": 20,
      "grade": "F",
-     "load": 31,
+     "load": 29,
      "pages": 10,
-     "rules": 10,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 8,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -620,29 +652,29 @@
    "url": "https://www.flipkart.com/",
    "region": "Asia",
    "country": "IN",
-   "rank": 20,
+   "rank": 21,
    "prevRank": null,
    "grade": "F",
-   "load": 31.2,
+   "load": 31.7,
    "pages": 10,
-   "rules": 9,
+   "rules": 10,
    "impact": {
     "critical": 9,
     "serious": 10,
     "moderate": 6,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 20,
+     "rank": 21,
      "grade": "F",
-     "load": 31.2,
+     "load": 31.7,
      "pages": 10,
-     "rules": 9,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 10,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -652,10 +684,10 @@
    "url": "https://www.samsung.com/",
    "region": "Asia",
    "country": "KR",
-   "rank": 21,
+   "rank": 22,
    "prevRank": null,
    "grade": "F",
-   "load": 39,
+   "load": 38,
    "pages": 10,
    "rules": 8,
    "impact": {
@@ -664,17 +696,17 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 21,
+     "rank": 22,
      "grade": "F",
-     "load": 39,
+     "load": 38,
      "pages": 10,
      "rules": 8,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -684,7 +716,7 @@
    "url": "https://open.spotify.com/",
    "region": "Europe",
    "country": "SE",
-   "rank": 22,
+   "rank": 23,
    "prevRank": null,
    "grade": "F",
    "load": 39,
@@ -696,17 +728,17 @@
     "moderate": 10,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 22,
+     "rank": 23,
      "grade": "F",
      "load": 39,
      "pages": 10,
      "rules": 10,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -716,10 +748,10 @@
    "url": "https://www.bilibili.com/",
    "region": "Asia",
    "country": "CN",
-   "rank": 23,
+   "rank": 24,
    "prevRank": null,
    "grade": "F",
-   "load": 45,
+   "load": 41,
    "pages": 10,
    "rules": 8,
    "impact": {
@@ -728,17 +760,17 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 23,
+     "rank": 24,
      "grade": "F",
-     "load": 45,
+     "load": 41,
      "pages": 10,
      "rules": 8,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -748,7 +780,7 @@
    "url": "https://www.rakuten.co.jp/",
    "region": "Asia",
    "country": "JP",
-   "rank": 24,
+   "rank": 25,
    "prevRank": null,
    "grade": "F",
    "load": 48,
@@ -760,17 +792,17 @@
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 24,
+     "rank": 25,
      "grade": "F",
      "load": 48,
      "pages": 10,
      "rules": 11,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -780,29 +812,29 @@
    "url": "https://www.zoom.com/",
    "region": "Global",
    "country": "US",
-   "rank": 25,
+   "rank": 26,
    "prevRank": null,
    "grade": "F",
-   "load": 56.5,
+   "load": 56,
    "pages": 10,
-   "rules": 15,
+   "rules": 14,
    "impact": {
     "critical": 10,
     "serious": 9,
     "moderate": 0,
     "minor": 0
    },
-   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "scannedAt": "2026-12-14T12:59:10.203Z",
    "tried": true,
    "trend": [
     {
      "week": "2026-12-14",
-     "rank": 25,
+     "rank": 26,
      "grade": "F",
-     "load": 56.5,
+     "load": 56,
      "pages": 10,
-     "rules": 15,
-     "scannedAt": "2026-12-14T06:45:14.899Z"
+     "rules": 14,
+     "scannedAt": "2026-12-14T12:59:10.203Z"
     }
    ]
   },
@@ -820,7 +852,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "error": "only 2 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -876,7 +908,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 3 pages could be scanned, and ranking needs at least 5",
+   "error": "only 3 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -932,7 +964,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -975,34 +1007,6 @@
    ]
   },
   {
-   "id": "globo",
-   "name": "Globo",
-   "url": "https://www.globo.com/",
-   "region": "Latin America",
-   "country": "BR",
-   "rank": null,
-   "prevRank": null,
-   "grade": null,
-   "load": null,
-   "pages": 0,
-   "rules": null,
-   "impact": null,
-   "scannedAt": null,
-   "error": "only 2 pages could be scanned, and ranking needs at least 5",
-   "tried": true,
-   "trend": [
-    {
-     "week": "2026-12-14",
-     "rank": null,
-     "grade": null,
-     "load": null,
-     "pages": 0,
-     "rules": null,
-     "scannedAt": null
-    }
-   ]
-  },
-  {
    "id": "google",
    "name": "Google",
    "url": "https://www.google.com/",
@@ -1016,7 +1020,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "error": "only 2 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1100,7 +1104,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1156,7 +1160,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 3 pages could be scanned, and ranking needs at least 5",
+   "error": "only 3 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1184,7 +1188,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1240,7 +1244,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1296,7 +1300,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1352,7 +1356,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1380,7 +1384,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1436,7 +1440,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "error": "only 1 page was found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1464,7 +1468,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "error": "only 2 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {
@@ -1492,7 +1496,7 @@
    "rules": null,
    "impact": null,
    "scannedAt": null,
-   "error": "only 4 pages could be scanned, and ranking needs at least 5",
+   "error": "only 4 pages were found and scanned, and ranking needs at least 5",
    "tried": true,
    "trend": [
     {

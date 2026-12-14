@@ -64,6 +64,56 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.aljazeera.com/",
+   "pages": 10,
+   "review": 39,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 6,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 62,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 1,
+     "count": 8
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 7,
+     "count": 22
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 10,
+     "count": 20
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 6,
+     "count": 11
+    },
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

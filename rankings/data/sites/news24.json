@@ -52,6 +52,62 @@
      "count": 164
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.news24.com/",
+   "pages": 10,
+   "review": 45,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 2,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 317,
+   "rules": {
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 2,
+     "count": 24
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 10,
+     "count": 56
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 8,
+     "count": 16
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 7,
+     "count": 56
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 9,
+     "count": 164
+    },
+    "aria-command-name": {
+     "impact": "serious",
+     "help": "ARIA commands must have an accessible name",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

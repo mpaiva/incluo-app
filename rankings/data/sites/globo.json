@@ -64,6 +64,80 @@
      "count": 131
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://g1.globo.com/",
+   "pages": 10,
+   "review": 30,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 4,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 427,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 9,
+     "count": 54
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 8,
+     "count": 16
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 4,
+     "count": 13
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 10,
+     "count": 29
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 10,
+     "count": 78
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 1,
+     "count": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "help": "<li> elements must be contained in a <ul> or <ol>",
+     "pages": 1,
+     "count": 5
+    },
+    "role-img-alt": {
+     "impact": "serious",
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
+     "pages": 3,
+     "count": 58
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 173
+    }
+   }
   }
  ]
 }

@@ -28,6 +28,32 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.jumia.com.ng/",
+   "pages": 1,
+   "review": 0,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 1,
+   "rules": {
+    "meta-refresh": {
+     "impact": "critical",
+     "help": "Delayed refresh under 20 hours must not be used",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

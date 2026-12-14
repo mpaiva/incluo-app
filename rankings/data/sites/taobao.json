@@ -76,6 +76,80 @@
      "count": 5
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.taobao.com/",
+   "pages": 1,
+   "review": 6,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 135,
+   "rules": {
+    "aria-required-attr": {
+     "impact": "critical",
+     "help": "Required ARIA attributes must be provided",
+     "pages": 1,
+     "count": 1
+    },
+    "aria-roles": {
+     "impact": "critical",
+     "help": "ARIA roles used must conform to valid values",
+     "pages": 1,
+     "count": 1
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 1,
+     "count": 36
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 1,
+     "count": 4
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 1,
+     "count": 70
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 1,
+     "count": 10
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 1,
+     "count": 7
+    },
+    "role-img-alt": {
+     "impact": "serious",
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
+     "pages": 1,
+     "count": 1
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 5
+    }
+   }
   }
  ]
 }

@@ -34,6 +34,38 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.bbc.com/",
+   "pages": 10,
+   "review": 19,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 4,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 47,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 4,
+     "count": 46
+    },
+    "scrollable-region-focusable": {
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

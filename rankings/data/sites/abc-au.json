@@ -28,6 +28,32 @@
      "count": 94
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.abc.net.au/",
+   "pages": 10,
+   "review": 44,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "C",
+    "rank": 2
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 92,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 2,
+     "count": 92
+    }
+   }
   }
  ]
 }

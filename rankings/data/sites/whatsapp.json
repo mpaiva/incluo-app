@@ -58,6 +58,62 @@
      "count": 2
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.whatsapp.com/",
+   "pages": 10,
+   "review": 32,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 2,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 167,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 10,
+     "count": 88
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 6,
+     "count": 22
+    },
+    "aria-allowed-attr": {
+     "impact": "critical",
+     "help": "Elements must only use supported ARIA attributes",
+     "pages": 2,
+     "count": 17
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 1,
+     "count": 37
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 1,
+     "count": 1
+    },
+    "listitem": {
+     "impact": "serious",
+     "help": "<li> elements must be contained in a <ul> or <ol>",
+     "pages": 1,
+     "count": 2
+    }
+   }
   }
  ]
 }

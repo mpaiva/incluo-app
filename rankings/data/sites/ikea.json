@@ -28,6 +28,32 @@
      "count": 20
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.ikea.com/us/en/",
+   "pages": 9,
+   "review": 29,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 18,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 9,
+     "count": 18
+    }
+   }
   }
  ]
 }

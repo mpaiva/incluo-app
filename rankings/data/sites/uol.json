@@ -100,6 +100,104 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.uol.com.br/",
+   "pages": 9,
+   "review": 22,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 7,
+    "serious": 8,
+    "moderate": 1,
+    "minor": 0
+   },
+   "instances": 287,
+   "rules": {
+    "aria-hidden-focus": {
+     "impact": "serious",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "pages": 1,
+     "count": 4
+    },
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 1,
+     "count": 26
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 1,
+     "count": 1
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 7,
+     "count": 109
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 7,
+     "count": 115
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 8,
+     "count": 25
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 1,
+     "count": 1
+    },
+    "meta-refresh": {
+     "impact": "critical",
+     "help": "Delayed refresh under 20 hours must not be used",
+     "pages": 1,
+     "count": 1
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 1,
+     "count": 1
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 1
+    },
+    "meta-viewport": {
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "pages": 1,
+     "count": 1
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 1,
+     "count": 1
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

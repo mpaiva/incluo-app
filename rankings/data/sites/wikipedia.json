@@ -88,6 +88,86 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://en.wikipedia.org/wiki/Main_Page",
+   "pages": 10,
+   "review": 62,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 6,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 569,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 7,
+     "count": 71
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 7,
+     "count": 120
+    },
+    "aria-required-attr": {
+     "impact": "critical",
+     "help": "Required ARIA attributes must be provided",
+     "pages": 1,
+     "count": 7
+    },
+    "definition-list": {
+     "impact": "serious",
+     "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+     "pages": 1,
+     "count": 40
+    },
+    "link-in-text-block": {
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "pages": 2,
+     "count": 6
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 7,
+     "count": 235
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 5,
+     "count": 85
+    },
+    "listitem": {
+     "impact": "serious",
+     "help": "<li> elements must be contained in a <ul> or <ol>",
+     "pages": 1,
+     "count": 3
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 1,
+     "count": 1
+    },
+    "role-img-alt": {
+     "impact": "serious",
+     "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

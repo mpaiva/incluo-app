@@ -8,6 +8,12 @@
    "start": "https://www.reddit.com/",
    "pages": 0,
    "error": "robots.txt asks crawlers to stay off the home page"
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.reddit.com/",
+   "pages": 0,
+   "error": "robots.txt asks crawlers to stay off the home page"
   }
  ]
 }

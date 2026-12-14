@@ -112,6 +112,110 @@
      "count": 8
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.zoom.com/",
+   "pages": 10,
+   "review": 62,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 10,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 185,
+   "rules": {
+    "aria-allowed-attr": {
+     "impact": "critical",
+     "help": "Elements must only use supported ARIA attributes",
+     "pages": 8,
+     "count": 15
+    },
+    "aria-required-children": {
+     "impact": "critical",
+     "help": "Certain ARIA roles must contain particular children",
+     "pages": 8,
+     "count": 8
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 2,
+     "count": 6
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 9,
+     "count": 18
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 7,
+     "count": 39
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 4,
+     "count": 10
+    },
+    "meta-refresh": {
+     "impact": "critical",
+     "help": "Delayed refresh under 20 hours must not be used",
+     "pages": 1,
+     "count": 1
+    },
+    "aria-hidden-focus": {
+     "impact": "serious",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "pages": 8,
+     "count": 16
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 4,
+     "count": 8
+    },
+    "label": {
+     "impact": "critical",
+     "help": "Form elements must have labels",
+     "pages": 6,
+     "count": 8
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 7,
+     "count": 10
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 6,
+     "count": 36
+    },
+    "autocomplete-valid": {
+     "impact": "serious",
+     "help": "autocomplete attribute must be used correctly",
+     "pages": 2,
+     "count": 2
+    },
+    "select-name": {
+     "impact": "critical",
+     "help": "Select element must have an accessible name",
+     "pages": 2,
+     "count": 8
+    }
+   }
   }
  ]
 }

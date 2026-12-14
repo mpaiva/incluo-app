@@ -46,6 +46,44 @@
      "count": 4
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.bing.com/",
+   "pages": 6,
+   "review": 21,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 5,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 131,
+   "rules": {
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 2,
+     "count": 6
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 2,
+     "count": 121
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 4,
+     "count": 4
+    }
+   }
   }
  ]
 }

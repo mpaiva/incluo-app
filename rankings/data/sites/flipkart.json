@@ -76,6 +76,86 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.flipkart.com/",
+   "pages": 10,
+   "review": 27,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 9,
+    "serious": 10,
+    "moderate": 6,
+    "minor": 0
+   },
+   "instances": 3665,
+   "rules": {
+    "aria-required-attr": {
+     "impact": "critical",
+     "help": "Required ARIA attributes must be provided",
+     "pages": 4,
+     "count": 4
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 7,
+     "count": 22
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 8,
+     "count": 120
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 8,
+     "count": 81
+    },
+    "meta-viewport": {
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "pages": 6,
+     "count": 6
+    },
+    "link-in-text-block": {
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "pages": 1,
+     "count": 1
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 4,
+     "count": 25
+    },
+    "scrollable-region-focusable": {
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "pages": 1,
+     "count": 1
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 8,
+     "count": 3404
+    },
+    "html-has-lang": {
+     "impact": "serious",
+     "help": "<html> element must have a lang attribute",
+     "pages": 1,
+     "count": 1
+    }
+   }
   }
  ]
 }

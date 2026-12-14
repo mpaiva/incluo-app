@@ -106,6 +106,104 @@
      "count": 3
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.yahoo.com/",
+   "pages": 10,
+   "review": 46,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 5,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 276,
+   "rules": {
+    "aria-hidden-focus": {
+     "impact": "serious",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "pages": 2,
+     "count": 7
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 8,
+     "count": 157
+    },
+    "aria-command-name": {
+     "impact": "serious",
+     "help": "ARIA commands must have an accessible name",
+     "pages": 4,
+     "count": 26
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 5,
+     "count": 8
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 6,
+     "count": 22
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 6,
+     "count": 23
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 2,
+     "count": 3
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 3,
+     "count": 4
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 1,
+     "count": 1
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 2,
+     "count": 18
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 2,
+     "count": 3
+    },
+    "scrollable-region-focusable": {
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "pages": 1,
+     "count": 1
+    },
+    "aria-required-children": {
+     "impact": "critical",
+     "help": "Certain ARIA roles must contain particular children",
+     "pages": 1,
+     "count": 3
+    }
+   }
   }
  ]
 }

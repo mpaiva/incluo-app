@@ -82,6 +82,12 @@
      "count": 1
     }
    }
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.tiktok.com/",
+   "pages": 0,
+   "error": "robots.txt unavailable"
   }
  ]
 }

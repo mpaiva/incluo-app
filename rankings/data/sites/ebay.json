@@ -21,6 +21,25 @@
    },
    "instances": 0,
    "rules": {}
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.ebay.com/",
+   "pages": 1,
+   "review": 1,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "B",
+    "rank": 1
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 0,
+   "rules": {}
   }
  ]
 }

@@ -8,6 +8,12 @@
    "start": "https://www.cnn.com/",
    "pages": 0,
    "error": "no page could be scanned (blocked, timed out or redirected)"
+  },
+  {
+   "scannedAt": "2026-12-14T12:59:10.203Z",
+   "start": "https://www.cnn.com/",
+   "pages": 0,
+   "error": "no page could be scanned (blocked, timed out or redirected)"
   }
  ]
 }
