@@ -6,7 +6,7 @@
 import { launch } from '../packages/scan/scan.mjs';
 
 // Pages a visitor without an account can't use, or that only make sense with one.
-const AVOID = /(log-?in|log-?out|sign-?in|sign-?out|sign-?up|register|account|cart|basket|checkout|download|print|share|subscribe|unsubscribe|oauth|redirect|\/ad[sv]?\/)/i;
+const AVOID = /(log-?in|log-?out|sign-?in|sign-?out|sign-?up|register|account|favou?rites|wish-?list|saved|cart|basket|checkout|download|print|share|subscribe|unsubscribe|oauth|redirect|\/ad[sv]?\/)/i;
 
 export async function pickPages(home, { allowed = () => true, userAgent, count = 9, log = console.log, ...opts } = {}) {
   const browser = await launch({ log, ...opts });
