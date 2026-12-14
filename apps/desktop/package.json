@@ -47,12 +47,12 @@
       ],
       "category": "public.app-category.developer-tools",
       "artifactName": "Incluo-mac.${ext}",
-      "icon": "build/icon.png"
+      "icon": "build/icon.icns"
     },
     "win": {
       "target": "nsis",
       "artifactName": "Incluo-Setup.${ext}",
-      "icon": "build/icon.png"
+      "icon": "build/icon.ico"
     },
     "nsis": {
       "oneClick": false,
