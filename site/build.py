@@ -84,5 +84,6 @@ assert '{{' not in out
 assert '—' not in out, 'em dash'
 os.makedirs(os.path.join(HERE,'dist'),exist_ok=True)
 open(os.path.join(HERE,'dist','index.html'),'w').write(out)
-import shutil;shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copy('icon-32.png',os.path.join(HERE,'dist','icon-32.png'));shutil.copy('CNAME',os.path.join(HERE,'dist','CNAME'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
+import sys,shutil;sys.path.insert(0,HERE);import rankings;rankings.build(os.path.join(HERE,'dist'),css)
+shutil.copy('icon.png',os.path.join(HERE,'dist','icon.png'));shutil.copy('icon-32.png',os.path.join(HERE,'dist','icon-32.png'));shutil.copy('CNAME',os.path.join(HERE,'dist','CNAME'));shutil.copytree('vendor',os.path.join(HERE,'dist','vendor'),dirs_exist_ok=True)
 print(len(out))
