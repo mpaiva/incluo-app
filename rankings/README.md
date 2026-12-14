@@ -14,6 +14,7 @@ Weekly accessibility rankings of 50 widely used websites, published at [incluo.o
 ## Files
 
 - `data/sites/<id>.json`: every scan of a site, in the same history format as the app (`packages/scan/history.mjs`).
+- `data/reports/<id>.json`: the full report of a site's latest scan: for every failing rule, the pages and the elements it failed on (up to 25 a page), their code and how to fix them. Replaced on every scan.
 - `data/rankings.json`: the leaderboard the website is built from, rebuilt after each run by `rank.mjs`.
 
 ## Running it

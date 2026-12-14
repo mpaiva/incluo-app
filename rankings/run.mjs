@@ -13,6 +13,7 @@ import { scan, launch } from '../packages/scan/scan.mjs';
 import { robots, AGENT } from './robots.mjs';
 import { pickPages } from './pick.mjs';
 import { summarize, addEntry } from './history.mjs';
+import { saveReport } from './report.mjs';
 import { buildRankings } from './rank.mjs';
 
 const here = (p) => new URL(p, import.meta.url);
@@ -51,6 +52,7 @@ async function one(site) {
     if (!result.pages.length) return fail(site, 'no page could be scanned (blocked, timed out or redirected)');
     result.scannedAt = scannedAt;
     const entry = summarize(result);
+    await saveReport(here(`data/reports/${site.id}.json`).pathname, result);
     await addEntry(here(`data/sites/${site.id}.json`).pathname, entry, site.id);
     done.ok++; say(`grade ${entry.grade.letter}, ${entry.pages} pages, ${Object.keys(entry.rules).length} failing rules`);
   } catch (e) { return fail(site, e.message.split('\n')[0]); }
