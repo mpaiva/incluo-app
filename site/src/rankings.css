@@ -122,3 +122,28 @@ figcaption{font-size:14px;color:var(--mute);margin-top:12px}
 @media(max-height:460px){.cmd{position:static;height:62px}}
 @media print{.cmd{display:none}body{padding-bottom:0}}
 @media(forced-colors:active){.g .gv,.arc path{stroke:CanvasText}.arc i.on{background:Highlight;forced-color-adjust:none}.step[aria-disabled]{color:GrayText;border-color:GrayText}}
+
+/* The grade card, as on the scan report (copied from head.css). */
+.grade{--gc:var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;padding:24px;border:1px solid var(--line);border-top:3px solid var(--gc);background:var(--panel)}
+.grade[data-g=A],.grade[data-g=B]{--gc:var(--ok)}.grade[data-g=C]{--gc:var(--mod)}.grade[data-g=D]{--gc:var(--ser)}.grade[data-g=F]{--gc:var(--crit)}
+.gring{position:relative;width:clamp(120px,11vw,156px);aspect-ratio:1}
+.gring svg{width:100%;height:100%;display:block}
+.gring .gk{stroke:var(--edge);stroke-width:5}.gring .gt{stroke:var(--line);stroke-width:5}.gring .gc{stroke:var(--gc);stroke-width:6;stroke-linecap:butt;transition:stroke-dasharray .8s var(--ease)}
+.gring b{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(64px,6vw,88px)/1 var(--f);color:var(--gc)}
+.gtext{align-self:center;min-width:0}
+.gtext p{margin:0}
+.gkick{font:500 13px/1.3 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.gname{font:600 clamp(22px,2vw,28px)/1.2 var(--f);margin:6px 0 10px!important}
+.gwhy{font-size:16px;line-height:1.45}
+.gnote{font-size:15px;line-height:1.45;color:var(--mute);margin:8px 0 0;grid-column:1/-1}
+.gscale{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 0;padding:0;list-style:none}
+.gscale li{display:flex;flex-direction:column;gap:4px;padding:8px 6px 0;border-top:3px solid var(--line);color:var(--mute)}
+.gscale li.manual{border-top-style:dashed}
+.gscale b{font:500 20px/1 var(--f)}
+.gscale span{font:500 11px/1.25 var(--m);letter-spacing:.06em;text-transform:uppercase}
+.gscale li[aria-current]{border-top:6px solid var(--gc);color:var(--ink);padding-top:5px}
+.gscale li[aria-current] b{color:var(--gc)}
+@media(max-width:420px){.grade{grid-template-columns:minmax(0,1fr)}.gscale span{font-size:10px;letter-spacing:0}}
+@media(forced-colors:active){.grade{border-top-color:CanvasText}.gring .gc{stroke:CanvasText}.gring b,.gscale li[aria-current] b{color:CanvasText}.gscale li[aria-current]{border-top-color:Highlight}}
+.now-figs{margin:16px 0;max-width:none}
+.urls a{display:inline-block;min-height:24px;padding:2px 0}
