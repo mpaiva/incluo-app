@@ -1,0 +1,1510 @@
+{
+ "updatedAt": "2026-12-14T07:03:12.739Z",
+ "week": "2026-12-14",
+ "weeks": [
+  "2026-12-14"
+ ],
+ "ranked": 25,
+ "sites": [
+  {
+   "id": "abc-au",
+   "name": "ABC Australia",
+   "url": "https://www.abc.net.au/",
+   "region": "Oceania",
+   "country": "AU",
+   "rank": 1,
+   "prevRank": null,
+   "grade": "C",
+   "load": 1,
+   "pages": 10,
+   "rules": 1,
+   "impact": {
+    "critical": 0,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 1,
+     "grade": "C",
+     "load": 1,
+     "pages": 10,
+     "rules": 1,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "bbc",
+   "name": "BBC",
+   "url": "https://www.bbc.com/",
+   "region": "Europe",
+   "country": "GB",
+   "rank": 2,
+   "prevRank": null,
+   "grade": "D",
+   "load": 2.5,
+   "pages": 10,
+   "rules": 2,
+   "impact": {
+    "critical": 0,
+    "serious": 4,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 2,
+     "grade": "D",
+     "load": 2.5,
+     "pages": 10,
+     "rules": 2,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "url": "https://github.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 3,
+   "prevRank": null,
+   "grade": "D",
+   "load": 4,
+   "pages": 10,
+   "rules": 3,
+   "impact": {
+    "critical": 0,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 3,
+     "grade": "D",
+     "load": 4,
+     "pages": 10,
+     "rules": 3,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "booking",
+   "name": "Booking.com",
+   "url": "https://www.booking.com/",
+   "region": "Europe",
+   "country": "NL",
+   "rank": 4,
+   "prevRank": null,
+   "grade": "D",
+   "load": 5,
+   "pages": 9,
+   "rules": 3,
+   "impact": {
+    "critical": 1,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 4,
+     "grade": "D",
+     "load": 5,
+     "pages": 9,
+     "rules": 3,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "ikea",
+   "name": "IKEA",
+   "url": "https://www.ikea.com/us/en/",
+   "region": "Europe",
+   "country": "SE",
+   "rank": 5,
+   "prevRank": null,
+   "grade": "D",
+   "load": 5,
+   "pages": 10,
+   "rules": 1,
+   "impact": {
+    "critical": 0,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 5,
+     "grade": "D",
+     "load": 5,
+     "pages": 10,
+     "rules": 1,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "microsoft",
+   "name": "Microsoft",
+   "url": "https://www.microsoft.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 6,
+   "prevRank": null,
+   "grade": "D",
+   "load": 5,
+   "pages": 8,
+   "rules": 2,
+   "impact": {
+    "critical": 1,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 6,
+     "grade": "D",
+     "load": 5,
+     "pages": 8,
+     "rules": 2,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "spiegel",
+   "name": "Der Spiegel",
+   "url": "https://www.spiegel.de/",
+   "region": "Europe",
+   "country": "DE",
+   "rank": 7,
+   "prevRank": null,
+   "grade": "D",
+   "load": 6,
+   "pages": 10,
+   "rules": 2,
+   "impact": {
+    "critical": 1,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 7,
+     "grade": "D",
+     "load": 6,
+     "pages": 10,
+     "rules": 2,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "lemonde",
+   "name": "Le Monde",
+   "url": "https://www.lemonde.fr/",
+   "region": "Europe",
+   "country": "FR",
+   "rank": 8,
+   "prevRank": null,
+   "grade": "D",
+   "load": 8,
+   "pages": 10,
+   "rules": 10,
+   "impact": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 8,
+     "grade": "D",
+     "load": 8,
+     "pages": 10,
+     "rules": 10,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "bing",
+   "name": "Bing",
+   "url": "https://www.bing.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 9,
+   "prevRank": null,
+   "grade": "D",
+   "load": 8.3,
+   "pages": 6,
+   "rules": 4,
+   "impact": {
+    "critical": 1,
+    "serious": 5,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 9,
+     "grade": "D",
+     "load": 8.3,
+     "pages": 6,
+     "rules": 4,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "whatsapp",
+   "name": "WhatsApp",
+   "url": "https://www.whatsapp.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 10,
+   "prevRank": null,
+   "grade": "D",
+   "load": 11.5,
+   "pages": 10,
+   "rules": 6,
+   "impact": {
+    "critical": 2,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 10,
+     "grade": "D",
+     "load": 11.5,
+     "pages": 10,
+     "rules": 6,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "news24",
+   "name": "News24",
+   "url": "https://www.news24.com/",
+   "region": "Africa",
+   "country": "ZA",
+   "rank": 11,
+   "prevRank": null,
+   "grade": "D",
+   "load": 19,
+   "pages": 10,
+   "rules": 5,
+   "impact": {
+    "critical": 2,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 11,
+     "grade": "D",
+     "load": 19,
+     "pages": 10,
+     "rules": 5,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "url": "https://www.amazon.com/",
+   "region": "North America",
+   "country": "US",
+   "rank": 12,
+   "prevRank": null,
+   "grade": "F",
+   "load": 13,
+   "pages": 10,
+   "rules": 8,
+   "impact": {
+    "critical": 5,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 12,
+     "grade": "F",
+     "load": 13,
+     "pages": 10,
+     "rules": 8,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "url": "https://www.tiktok.com/",
+   "region": "Global",
+   "country": "SG",
+   "rank": 13,
+   "prevRank": null,
+   "grade": "F",
+   "load": 16.9,
+   "pages": 9,
+   "rules": 10,
+   "impact": {
+    "critical": 5,
+    "serious": 5,
+    "moderate": 1,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 13,
+     "grade": "F",
+     "load": 16.9,
+     "pages": 9,
+     "rules": 10,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "url": "https://www.apple.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 14,
+   "prevRank": null,
+   "grade": "F",
+   "load": 19.5,
+   "pages": 10,
+   "rules": 7,
+   "impact": {
+    "critical": 4,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 14,
+     "grade": "F",
+     "load": 19.5,
+     "pages": 10,
+     "rules": 7,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "aljazeera",
+   "name": "Al Jazeera",
+   "url": "https://www.aljazeera.com/",
+   "region": "Middle East",
+   "country": "QA",
+   "rank": 15,
+   "prevRank": null,
+   "grade": "F",
+   "load": 20,
+   "pages": 10,
+   "rules": 7,
+   "impact": {
+    "critical": 7,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 15,
+     "grade": "F",
+     "load": 20,
+     "pages": 10,
+     "rules": 7,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "uol",
+   "name": "UOL",
+   "url": "https://www.uol.com.br/",
+   "region": "Latin America",
+   "country": "BR",
+   "rank": 16,
+   "prevRank": null,
+   "grade": "F",
+   "load": 20.2,
+   "pages": 9,
+   "rules": 13,
+   "impact": {
+    "critical": 8,
+    "serious": 7,
+    "moderate": 1,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 16,
+     "grade": "F",
+     "load": 20.2,
+     "pages": 9,
+     "rules": 13,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia",
+   "url": "https://en.wikipedia.org/",
+   "region": "Global",
+   "country": "US",
+   "rank": 17,
+   "prevRank": null,
+   "grade": "F",
+   "load": 20.5,
+   "pages": 10,
+   "rules": 11,
+   "impact": {
+    "critical": 5,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 17,
+     "grade": "F",
+     "load": 20.5,
+     "pages": 10,
+     "rules": 11,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "yahoo",
+   "name": "Yahoo",
+   "url": "https://www.yahoo.com/",
+   "region": "North America",
+   "country": "US",
+   "rank": 18,
+   "prevRank": null,
+   "grade": "F",
+   "load": 25.5,
+   "pages": 10,
+   "rules": 14,
+   "impact": {
+    "critical": 5,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 18,
+     "grade": "F",
+     "load": 25.5,
+     "pages": 10,
+     "rules": 14,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "twitch",
+   "name": "Twitch",
+   "url": "https://www.twitch.tv/",
+   "region": "Global",
+   "country": "US",
+   "rank": 19,
+   "prevRank": null,
+   "grade": "F",
+   "load": 31,
+   "pages": 10,
+   "rules": 10,
+   "impact": {
+    "critical": 9,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 19,
+     "grade": "F",
+     "load": 31,
+     "pages": 10,
+     "rules": 10,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "flipkart",
+   "name": "Flipkart",
+   "url": "https://www.flipkart.com/",
+   "region": "Asia",
+   "country": "IN",
+   "rank": 20,
+   "prevRank": null,
+   "grade": "F",
+   "load": 31.2,
+   "pages": 10,
+   "rules": 9,
+   "impact": {
+    "critical": 9,
+    "serious": 10,
+    "moderate": 6,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 20,
+     "grade": "F",
+     "load": 31.2,
+     "pages": 10,
+     "rules": 9,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "name": "Samsung",
+   "url": "https://www.samsung.com/",
+   "region": "Asia",
+   "country": "KR",
+   "rank": 21,
+   "prevRank": null,
+   "grade": "F",
+   "load": 39,
+   "pages": 10,
+   "rules": 8,
+   "impact": {
+    "critical": 9,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 21,
+     "grade": "F",
+     "load": 39,
+     "pages": 10,
+     "rules": 8,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify",
+   "url": "https://open.spotify.com/",
+   "region": "Europe",
+   "country": "SE",
+   "rank": 22,
+   "prevRank": null,
+   "grade": "F",
+   "load": 39,
+   "pages": 10,
+   "rules": 10,
+   "impact": {
+    "critical": 10,
+    "serious": 6,
+    "moderate": 10,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 22,
+     "grade": "F",
+     "load": 39,
+     "pages": 10,
+     "rules": 10,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "bilibili",
+   "name": "Bilibili",
+   "url": "https://www.bilibili.com/",
+   "region": "Asia",
+   "country": "CN",
+   "rank": 23,
+   "prevRank": null,
+   "grade": "F",
+   "load": 45,
+   "pages": 10,
+   "rules": 8,
+   "impact": {
+    "critical": 10,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 23,
+     "grade": "F",
+     "load": 45,
+     "pages": 10,
+     "rules": 8,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "rakuten",
+   "name": "Rakuten",
+   "url": "https://www.rakuten.co.jp/",
+   "region": "Asia",
+   "country": "JP",
+   "rank": 24,
+   "prevRank": null,
+   "grade": "F",
+   "load": 48,
+   "pages": 10,
+   "rules": 11,
+   "impact": {
+    "critical": 10,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 24,
+     "grade": "F",
+     "load": 48,
+     "pages": 10,
+     "rules": 11,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "name": "Zoom",
+   "url": "https://www.zoom.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": 25,
+   "prevRank": null,
+   "grade": "F",
+   "load": 56.5,
+   "pages": 10,
+   "rules": 15,
+   "impact": {
+    "critical": 10,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": 25,
+     "grade": "F",
+     "load": 56.5,
+     "pages": 10,
+     "rules": 15,
+     "scannedAt": "2026-12-14T06:45:14.899Z"
+    }
+   ]
+  },
+  {
+   "id": "aliexpress",
+   "name": "AliExpress",
+   "url": "https://www.aliexpress.com/",
+   "region": "Asia",
+   "country": "CN",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "baidu",
+   "name": "Baidu",
+   "url": "https://www.baidu.com/",
+   "region": "Asia",
+   "country": "CN",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "chatgpt",
+   "name": "ChatGPT",
+   "url": "https://chatgpt.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 3 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "cnn",
+   "name": "CNN",
+   "url": "https://www.cnn.com/",
+   "region": "North America",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "no page could be scanned (blocked, timed out or redirected)",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "ebay",
+   "name": "eBay",
+   "url": "https://www.ebay.com/",
+   "region": "North America",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "facebook",
+   "name": "Facebook",
+   "url": "https://www.facebook.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "globo",
+   "name": "Globo",
+   "url": "https://www.globo.com/",
+   "region": "Latin America",
+   "country": "BR",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google",
+   "url": "https://www.google.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "imdb",
+   "name": "IMDb",
+   "url": "https://www.imdb.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram",
+   "url": "https://www.instagram.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "jumia",
+   "name": "Jumia",
+   "url": "https://www.jumia.com.ng/",
+   "region": "Africa",
+   "country": "NG",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "linkedin",
+   "name": "LinkedIn",
+   "url": "https://www.linkedin.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "mercadolivre",
+   "name": "Mercado Livre",
+   "url": "https://www.mercadolivre.com.br/",
+   "region": "Latin America",
+   "country": "BR",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 3 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "naver",
+   "name": "Naver",
+   "url": "https://www.naver.com/",
+   "region": "Asia",
+   "country": "KR",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "url": "https://www.netflix.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "paypal",
+   "name": "PayPal",
+   "url": "https://www.paypal.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "pinterest",
+   "name": "Pinterest",
+   "url": "https://www.pinterest.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "qq",
+   "name": "QQ",
+   "url": "https://www.qq.com/",
+   "region": "Asia",
+   "country": "CN",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "reddit",
+   "name": "Reddit",
+   "url": "https://www.reddit.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "taobao",
+   "name": "Taobao",
+   "url": "https://www.taobao.com/",
+   "region": "Asia",
+   "country": "CN",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "nytimes",
+   "name": "The New York Times",
+   "url": "https://www.nytimes.com/",
+   "region": "North America",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "name": "X",
+   "url": "https://x.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "robots.txt asks crawlers to stay off the home page",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "yahoojp",
+   "name": "Yahoo! JAPAN",
+   "url": "https://www.yahoo.co.jp/",
+   "region": "Asia",
+   "country": "JP",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 1 page could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "yandex",
+   "name": "Yandex",
+   "url": "https://ya.ru/",
+   "region": "Europe",
+   "country": "RU",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 2 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "url": "https://www.youtube.com/",
+   "region": "Global",
+   "country": "US",
+   "rank": null,
+   "prevRank": null,
+   "grade": null,
+   "load": null,
+   "pages": 0,
+   "rules": null,
+   "impact": null,
+   "scannedAt": null,
+   "error": "only 4 pages could be scanned, and ranking needs at least 5",
+   "tried": true,
+   "trend": [
+    {
+     "week": "2026-12-14",
+     "rank": null,
+     "grade": null,
+     "load": null,
+     "pages": 0,
+     "rules": null,
+     "scannedAt": null
+    }
+   ]
+  }
+ ]
+}

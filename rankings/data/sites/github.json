@@ -1,0 +1,45 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "github",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://github.com/",
+   "pages": 10,
+   "review": 22,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 13,
+   "rules": {
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 2,
+     "count": 6
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 3,
+     "count": 3
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 3,
+     "count": 4
+    }
+   }
+  }
+ ]
+}

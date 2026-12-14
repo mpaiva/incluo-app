@@ -1,0 +1,87 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "tiktok",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.tiktok.com/",
+   "pages": 9,
+   "review": 17,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 5,
+    "serious": 5,
+    "moderate": 1,
+    "minor": 0
+   },
+   "instances": 155,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 4,
+     "count": 47
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 1,
+     "count": 20
+    },
+    "aria-allowed-attr": {
+     "impact": "critical",
+     "help": "Elements must only use supported ARIA attributes",
+     "pages": 4,
+     "count": 22
+    },
+    "aria-required-parent": {
+     "impact": "critical",
+     "help": "Certain ARIA roles must be contained by particular parents",
+     "pages": 4,
+     "count": 34
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 2,
+     "count": 13
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 1,
+     "count": 8
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 8
+    },
+    "document-title": {
+     "impact": "serious",
+     "help": "Documents must have <title> element to aid in navigation",
+     "pages": 1,
+     "count": 1
+    },
+    "meta-viewport": {
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "pages": 1,
+     "count": 1
+    },
+    "select-name": {
+     "impact": "critical",
+     "help": "Select element must have an accessible name",
+     "pages": 1,
+     "count": 1
+    }
+   }
+  }
+ ]
+}

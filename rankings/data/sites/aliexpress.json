@@ -1,0 +1,51 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "aliexpress",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.aliexpress.com/",
+   "pages": 2,
+   "review": 3,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 2,
+    "serious": 2,
+    "moderate": 2,
+    "minor": 0
+   },
+   "instances": 11,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 2,
+     "count": 3
+    },
+    "html-has-lang": {
+     "impact": "serious",
+     "help": "<html> element must have a lang attribute",
+     "pages": 2,
+     "count": 2
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 2,
+     "count": 4
+    },
+    "meta-viewport": {
+     "impact": "moderate",
+     "help": "Zooming and scaling must not be disabled",
+     "pages": 2,
+     "count": 2
+    }
+   }
+  }
+ ]
+}

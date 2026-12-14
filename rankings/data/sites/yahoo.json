@@ -1,0 +1,111 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "yahoo",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.yahoo.com/",
+   "pages": 10,
+   "review": 43,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 5,
+    "serious": 9,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 262,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 8,
+     "count": 144
+    },
+    "aria-command-name": {
+     "impact": "serious",
+     "help": "ARIA commands must have an accessible name",
+     "pages": 4,
+     "count": 23
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 6,
+     "count": 14
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 6,
+     "count": 22
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 6,
+     "count": 24
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 3,
+     "count": 3
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 1,
+     "count": 1
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 1,
+     "count": 2
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 2,
+     "count": 18
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 3,
+     "count": 4
+    },
+    "link-in-text-block": {
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "pages": 1,
+     "count": 2
+    },
+    "aria-hidden-focus": {
+     "impact": "serious",
+     "help": "ARIA hidden element must not be focusable or contain focusable elements",
+     "pages": 1,
+     "count": 1
+    },
+    "scrollable-region-focusable": {
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "pages": 1,
+     "count": 1
+    },
+    "aria-required-children": {
+     "impact": "critical",
+     "help": "Certain ARIA roles must contain particular children",
+     "pages": 1,
+     "count": 3
+    }
+   }
+  }
+ ]
+}

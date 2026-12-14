@@ -1,0 +1,45 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "booking",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.booking.com/",
+   "pages": 9,
+   "review": 35,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 6,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 178,
+   "rules": {
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 5,
+     "count": 156
+    },
+    "aria-required-children": {
+     "impact": "critical",
+     "help": "Certain ARIA roles must contain particular children",
+     "pages": 1,
+     "count": 1
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 2,
+     "count": 21
+    }
+   }
+  }
+ ]
+}

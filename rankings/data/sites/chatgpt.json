@@ -1,0 +1,26 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "chatgpt",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://chatgpt.com/",
+   "pages": 3,
+   "review": 5,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "B",
+    "rank": 1
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 0,
+   "rules": {}
+  }
+ ]
+}

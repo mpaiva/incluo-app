@@ -1,0 +1,13 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "linkedin",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.linkedin.com/",
+   "pages": 0,
+   "error": "robots.txt asks crawlers to stay off the home page"
+  }
+ ]
+}
