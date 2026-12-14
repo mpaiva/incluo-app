@@ -440,3 +440,41 @@ html.hud-min .cmd-full{display:none}html.hud-min .cmd-mini{display:flex}html.hud
 .askai{margin-top:18px}.aiform{display:grid;gap:16px}.aiform .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #aiout{margin-top:14px}#aiout header{display:flex;justify-content:space-between;align-items:center}#aitext{white-space:pre-wrap;font:400 16px/1.55 var(--f);max-height:70vh;overflow:auto}
 @media(max-width:560px){.aiform .two{grid-template-columns:1fr}.dl .btn{flex:1 1 100%}}
+/* history: progress across scans of one site */
+.hist{margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1.5px solid var(--ink)}
+.histhead{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end;margin-bottom:24px}
+.histhead h3{margin-bottom:8px}.histhead .small{margin:0;max-width:62ch}
+#histpick{min-width:min(100%,320px)}#histpick label.f{margin-bottom:6px}
+.histgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
+.histchart{margin:0;position:relative}.histchart figcaption{margin:0 0 8px}
+.histplot svg{display:block;width:100%;height:auto;overflow:visible}
+.histplot .hg{stroke:var(--line);stroke-width:1}.histplot .hg.base{stroke:var(--edge)}
+.histplot .ht{fill:var(--mute);font:400 12px var(--m)}
+.histplot .hv{fill:var(--ink);font:500 13px var(--m)}
+.histplot .hl{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.histplot .hp{fill:var(--acc);stroke:var(--bg);stroke-width:2}
+.histplot .hp.cmp{fill:var(--bg);stroke:var(--acc);stroke-width:2}
+.histplot .hp.cur{stroke:var(--ink);stroke-width:2}
+.histplot .hgl{fill:var(--mute);font:600 15px var(--f)}.histplot .hgl.cur{fill:var(--ink);font-weight:700}
+.histplot .hit{fill:transparent}
+.histtip{position:absolute;top:28px;z-index:2;display:grid;gap:2px;padding:10px 12px;background:var(--panel);border:1px solid var(--edge);font-size:14px;pointer-events:none;white-space:nowrap}
+.histtip b{font-weight:600}
+.hdsub{margin:0 0 12px;font:600 13px var(--f);text-transform:uppercase;letter-spacing:.16em;color:var(--mute)}
+.hfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 16px;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.hfig li{padding:12px 12px 0 0}.hfig b{display:block;font:300 clamp(28px,3vw,44px)/1 var(--f);font-variant-numeric:tabular-nums}
+.hfig b i{font-style:normal;font-size:.6em;margin:0 .2em;color:var(--mute)}
+.hfig span{display:block;margin-top:6px;font:600 12px/1.3 var(--f);text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.hd{border-top:1px solid var(--line)}.hd:last-child{border-bottom:1px solid var(--line)}
+.hd>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:600 13px var(--f);text-transform:uppercase;letter-spacing:.16em}
+.hd>summary b{margin-left:auto;font:500 18px var(--f);font-variant-numeric:tabular-nums}
+.hd.fixed>summary::before,.hd.added>summary::before,.hd.open>summary::before{content:"";width:10px;height:10px;flex:none}
+.hd.fixed>summary::before{background:var(--ok)}.hd.added>summary::before{background:var(--crit)}.hd.open>summary::before{border:1.5px solid var(--mute)}
+.hd ul{margin:0 0 14px;padding:0;list-style:none}.hd li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:8px 0;font-size:16px}
+.hd p{margin:0 0 14px}
+.hx-critical{color:var(--crit)}.hx-serious{color:var(--ser)}.hx-moderate{color:var(--mod)}.hx-minor{color:var(--min)}
+#histbody tr.cur td{font-weight:600}
+.gl{display:inline-block;min-width:1.6em;font:600 16px var(--f)}
+.gl::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--mute)}
+.gl.gA::before,.gl.gB::before{background:var(--ok)}.gl.gC::before{background:var(--mod)}.gl.gD::before{background:var(--ser)}.gl.gF::before{background:var(--crit)}
+@media (max-width:860px){.histgrid{grid-template-columns:minmax(0,1fr)}.hfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (forced-colors:active){.histplot .hl{stroke:CanvasText}.histplot .hp{fill:CanvasText}}
