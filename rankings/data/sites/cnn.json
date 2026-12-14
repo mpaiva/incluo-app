@@ -1,0 +1,13 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "cnn",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.cnn.com/",
+   "pages": 0,
+   "error": "no page could be scanned (blocked, timed out or redirected)"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "naver",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.naver.com/",
+   "pages": 1,
+   "review": 4,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 1,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 84,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 1,
+     "count": 62
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 1,
+     "count": 3
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 1,
+     "count": 3
+    },
+    "listitem": {
+     "impact": "serious",
+     "help": "<li> elements must be contained in a <ul> or <ol>",
+     "pages": 1,
+     "count": 12
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 4
+    }
+   }
+  }
+ ]
+}

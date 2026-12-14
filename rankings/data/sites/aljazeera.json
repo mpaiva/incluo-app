@@ -1,0 +1,69 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "aljazeera",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.aljazeera.com/",
+   "pages": 10,
+   "review": 38,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 7,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 89,
+   "rules": {
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 1,
+     "count": 8
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 8,
+     "count": 33
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 10,
+     "count": 23
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 7,
+     "count": 12
+    },
+    "aria-command-name": {
+     "impact": "serious",
+     "help": "ARIA commands must have an accessible name",
+     "pages": 3,
+     "count": 3
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 3,
+     "count": 9
+    },
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 1,
+     "count": 1
+    }
+   }
+  }
+ ]
+}

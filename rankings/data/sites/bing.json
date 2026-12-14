@@ -1,0 +1,51 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "bing",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.bing.com/",
+   "pages": 6,
+   "review": 21,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 5,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 150,
+   "rules": {
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 2,
+     "count": 6
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 1,
+     "count": 1
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 2,
+     "count": 139
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 4,
+     "count": 4
+    }
+   }
+  }
+ ]
+}

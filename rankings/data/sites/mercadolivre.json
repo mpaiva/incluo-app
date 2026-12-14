@@ -1,0 +1,45 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "mercadolivre",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.mercadolivre.com.br/",
+   "pages": 3,
+   "review": 8,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "D",
+    "rank": 3
+   },
+   "impact": {
+    "critical": 0,
+    "serious": 3,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 63,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 3,
+     "count": 25
+    },
+    "nested-interactive": {
+     "impact": "serious",
+     "help": "Interactive controls must not be nested",
+     "pages": 1,
+     "count": 1
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 37
+    }
+   }
+  }
+ ]
+}

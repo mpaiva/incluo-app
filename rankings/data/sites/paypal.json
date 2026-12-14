@@ -1,0 +1,33 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "paypal",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.paypal.com/",
+   "pages": 1,
+   "review": 1,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 1,
+   "rules": {
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 1,
+     "count": 1
+    }
+   }
+  }
+ ]
+}

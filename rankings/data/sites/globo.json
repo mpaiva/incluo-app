@@ -1,0 +1,69 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "globo",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.globo.com/",
+   "pages": 2,
+   "review": 5,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 1,
+    "serious": 2,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 472,
+   "rules": {
+    "aria-allowed-attr": {
+     "impact": "critical",
+     "help": "Elements must only use supported ARIA attributes",
+     "pages": 1,
+     "count": 1
+    },
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 2,
+     "count": 326
+    },
+    "frame-title": {
+     "impact": "serious",
+     "help": "Frames must have an accessible name",
+     "pages": 1,
+     "count": 1
+    },
+    "label-content-name-mismatch": {
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "pages": 2,
+     "count": 9
+    },
+    "list": {
+     "impact": "serious",
+     "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+     "pages": 2,
+     "count": 2
+    },
+    "svg-img-alt": {
+     "impact": "serious",
+     "help": "<svg> elements with an img or image role must have alternative text",
+     "pages": 2,
+     "count": 2
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 1,
+     "count": 131
+    }
+   }
+  }
+ ]
+}

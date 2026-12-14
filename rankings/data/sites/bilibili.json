@@ -1,0 +1,75 @@
+{
+ "format": "incluo.history",
+ "v": 1,
+ "site": "bilibili",
+ "history": [
+  {
+   "scannedAt": "2026-12-14T06:45:14.899Z",
+   "start": "https://www.bilibili.com/",
+   "pages": 10,
+   "review": 36,
+   "engine": "4.14.1",
+   "grade": {
+    "letter": "F",
+    "rank": 4
+   },
+   "impact": {
+    "critical": 10,
+    "serious": 10,
+    "moderate": 0,
+    "minor": 0
+   },
+   "instances": 881,
+   "rules": {
+    "color-contrast": {
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "pages": 10,
+     "count": 628
+    },
+    "label": {
+     "impact": "critical",
+     "help": "Form elements must have labels",
+     "pages": 10,
+     "count": 19
+    },
+    "target-size": {
+     "impact": "serious",
+     "help": "All touch targets must be 24px large, or leave sufficient space",
+     "pages": 9,
+     "count": 78
+    },
+    "aria-prohibited-attr": {
+     "impact": "serious",
+     "help": "Elements must only use permitted ARIA attributes",
+     "pages": 9,
+     "count": 9
+    },
+    "image-alt": {
+     "impact": "critical",
+     "help": "Images must have alternative text",
+     "pages": 9,
+     "count": 77
+    },
+    "link-name": {
+     "impact": "serious",
+     "help": "Links must have discernible text",
+     "pages": 9,
+     "count": 37
+    },
+    "button-name": {
+     "impact": "critical",
+     "help": "Buttons must have discernible text",
+     "pages": 5,
+     "count": 28
+    },
+    "scrollable-region-focusable": {
+     "impact": "serious",
+     "help": "Scrollable region must have keyboard access",
+     "pages": 5,
+     "count": 5
+    }
+   }
+  }
+ ]
+}
