@@ -88,6 +88,32 @@ def shell(title, desc, body, depth, tokens, css):
 </html>
 '''
 
+def path_of(url):
+    return '/' + url.split('//', 1)[-1].partition('/')[2]
+
+def full_report(rep, total):
+    """Every failing rule of the latest scan, with the pages and elements it failed on. Native details, no script."""
+    out = []
+    for k, r in enumerate(rep['rules']):
+        pages = ''
+        for j, p in enumerate(sorted(r['pages'], key=lambda p: -p['count'])):
+            items = ''.join(f'''<li><p class="sel"><span class="lab">Element</span> <code>{e(n["target"])}</code></p>
+<p class="sel"><span class="lab">Code</span> <code>{e(n["html"])}</code></p>
+<p class="fix">{e(n["fix"])}</p></li>''' for n in p['nodes'])
+            more = f'<p class="more">Showing the first {len(p["nodes"])} of {p["count"]} failing elements on this page.</p>' if p['count'] > len(p['nodes']) else ''
+            pages += f'''<details{" open" if k == 0 and j == 0 else ""}><summary><span class="pg">{e(path_of(p["url"]))}</span> <span class="ct">{plural(p["count"], "element")}</span></summary>
+<div class="in"><p><a href="{e(p["url"])}">{e(p["title"] or p["url"])}</a></p>{more}<ol>{items}</ol></div></details>'''
+        sc = f'WCAG {", ".join(r["criteria"])} · ' if r['criteria'] else ''
+        out.append(f'''<article class="viol" id="rule-{e(r["id"])}" aria-labelledby="rule-{e(r["id"])}-h">
+<h3 id="rule-{e(r["id"])}-h">{e(r["help"])}</h3>
+<p class="meta"><span class="imp" data-i="{e(r["impact"])}">{e(r["impact"].capitalize())}</span> {sc}{e(r["id"])} · {plural(r["count"], "element")} on {len(r["pages"])} of {plural(total, "page")}</p>
+<p><a href="{e(r["helpUrl"])}">Why it matters and how to fix it<span class="vh">: {e(r["help"])}</span></a></p>
+{pages}</article>''')
+    return f'''<section aria-labelledby="report"><h2 id="report" class="h3">Full report</h2>
+<p>Where each rule failed in the latest scan, worst first. Open a page to see its failing elements, up to 25 for each rule.</p>
+{"".join(out)}
+<p><a href="report.json" download="{e(rep["id"])}-report.json">Download the full report (JSON)</a></p></section>'''
+
 def build(dist, head_css):
     tokens = head_css.split('*{box-sizing')[0]
     css = open(os.path.join(HERE, 'src', 'rankings.css')).read()
@@ -171,10 +197,20 @@ def site_page(out, r, n, tokens, css):
 <p>{plural(last["pages"], "page")} scanned, {plural(len(last["rules"]), "failing WCAG A and AA rule")}, {plural(last["instances"], "failing element")}, and {plural(last["review"], "item")} axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
         old = set(prev['rules']) if prev else set()
         rules = sorted(last['rules'].items(), key=lambda kv: (IMPACTS.index(kv[1]['impact']) if kv[1]['impact'] in IMPACTS else 9, -kv[1]['pages'], kv[0]))
-        trs = ''.join(f'<tr><th scope="row">{e(v.get("help") or k)}<span class="host">{e(k)}</span></th><td><span class="imp" data-i="{e(v["impact"] or "")}">{e((v["impact"] or "").capitalize())}</span></td><td class="num">{v["pages"]} of {last["pages"]}</td><td class="num">{v["count"]}</td><td>{"" if not prev else ("Still open" if k in old else "New")}</td></tr>' for k, v in rules)
+        # The report belongs to one scan. Show it only when it is the scan on this page.
+        rp = os.path.join(DATA, 'data', 'reports', r['id'] + '.json')
+        rep = json.load(open(rp)) if os.path.exists(rp) else None
+        if rep and (rep['scannedAt'] != last['scannedAt'] or not rep['rules']): rep = None
+        name = lambda k, v: f'<a href="#rule-{e(k)}">{e(v.get("help") or k)}</a>' if rep else e(v.get('help') or k)
+        trs = ''.join(f'<tr><th scope="row">{name(k, v)}<span class="host">{e(k)}</span></th><td><span class="imp" data-i="{e(v["impact"] or "")}">{e((v["impact"] or "").capitalize())}</span></td><td class="num">{v["pages"]} of {last["pages"]}</td><td class="num">{v["count"]}</td><td>{"" if not prev else ("Still open" if k in old else "New")}</td></tr>' for k, v in rules)
         if trs:
             parts.append(f'''<section aria-labelledby="rules"><h2 id="rules" class="h3">Failing rules</h2><div class="scroll" role="region" aria-label="Failing rules table" tabindex="0"><table>
 <thead><tr><th scope="col">Rule</th><th scope="col">Impact</th><th scope="col">Pages</th><th scope="col">Elements</th><th scope="col">{"Since the scan before" if prev else '<span class="vh">Status</span>'}</th></tr></thead><tbody>{trs}</tbody></table></div></section>''')
+        if rep:
+            shutil.copy(rp, os.path.join(d, 'report.json'))
+            parts.append(full_report(dict(rep, id=r['id']), last['pages']))
+        elif rules:
+            parts.append('<section aria-labelledby="report"><h2 id="report" class="h3">Full report</h2><p>The failing elements on each page were not saved for this scan. They will be listed here after the next weekly scan.</p></section>')
         if prev:
             fixed = [k for k in prev['rules'] if k not in last['rules']]
             if fixed:
