@@ -12,6 +12,9 @@ def day(iso):
     d = datetime.date.fromisoformat(iso[:10])
     return f'{d.strftime("%B")} {d.day}, {d.year}'
 
+def plural(n, word):
+    return f'{n} {word}{"" if n == 1 else "s"}'
+
 def change(r):
     if not r['rank']: return '<span class="chg">Not ranked</span>'
     if r['prevRank'] is None: return '<span class="chg new">New</span>'
@@ -111,8 +114,13 @@ def build(dist, head_css):
         table = '<p class="empty">The first weekly scan has not run yet. Rankings appear here after it does.</p>'
     miss = ''
     if unranked:
-        lis = ''.join(f'<li><a href="{e(r["id"])}/">{e(r["name"])}</a>{": " + e(r["error"]) if r.get("error") else ""}</li>' for r in unranked)
-        miss = f'<section aria-labelledby="miss"><h2 id="miss" class="h3">Not ranked {"this week" if ranked else "yet"}</h2><p>{"These sites could not be scanned this week, usually because they block automated browsers or their robots.txt asks crawlers to stay away. Incluo respects that." if ranked else "Every site on the list:"}</p><ul class="cols">{lis}</ul></section>'
+        failed = [r for r in unranked if r.get('tried')]
+        waiting = [r for r in unranked if not r.get('tried')]
+        li = lambda r: f'<li><a href="{e(r["id"])}/">{e(r["name"])}</a>{": " + e(r["error"]) if r.get("error") else ""}</li>'
+        if failed:
+            miss += f'<section aria-labelledby="miss"><h2 id="miss" class="h3">Not ranked this week</h2><p>These sites could not be scanned well enough to rank. Usually they block automated browsers, their robots.txt asks crawlers to stay away (Incluo respects that), or too few of their pages loaded.</p><ul class="cols">{"".join(li(r) for r in failed)}</ul></section>'
+        if waiting:
+            miss += f'<section aria-labelledby="wait"><h2 id="wait" class="h3">Not scanned yet</h2><ul class="cols">{"".join(li(r) for r in waiting)}</ul></section>'
     body = f'''<section class="hero space" aria-labelledby="h1">
   <div class="wrap">
     <p class="kicker">Incluo Top 50</p>
@@ -129,7 +137,7 @@ def build(dist, head_css):
   <h2 id="how" class="h3">How the ranking works</h2>
   <ul>
     <li><b>The list.</b> 50 widely used websites, chosen from public popularity rankings such as Tranco and Similarweb, and spread across regions so it is not only American sites.</li>
-    <li><b>The pages.</b> Each site's home page plus up to 9 key pages from its main navigation, picked once and kept the same every week, so the weeks compare fairly.</li>
+    <li><b>The pages.</b> Each site's home page plus up to 9 key pages from its main navigation, picked once and kept the same every week, so the weeks compare fairly. A site is ranked only in weeks when at least 5 of its pages could be scanned.</li>
     <li><b>The checks.</b> axe-core rules for WCAG 2.0 to 2.2, levels A and AA, in a fresh desktop browser with no login. These are the same rules as an Incluo scan.</li>
     <li><b>The order.</b> First by grade. Within a grade, by barrier load: each failing rule counts 10 if critical, 5 if serious, 2 if moderate and 1 if minor, times the share of sampled pages it was found on. Lower is better.</li>
     <li><b>Polite by design.</b> Incluo reads each site's robots.txt and follows it, scans one page at a time with a pause between pages, and names itself IncluoBot. A site that blocks it is listed as not ranked.</li>
@@ -158,7 +166,7 @@ def site_page(out, r, n, tokens, css):
         imp = ''.join(f'<div data-i="{i}"><b>{last["impact"][i]}</b><span>Pages with {i} barriers</span></div>' for i in IMPACTS)
         parts.append(f'''<section aria-labelledby="now"><h2 id="now" class="h3">Latest scan</h2>
 <div class="now">{grade(last["grade"]["letter"], True)}<div class="figs small">{imp}</div></div>
-<p>{last["pages"]} pages scanned, {len(last["rules"])} failing WCAG A and AA rules, {last["instances"]} failing elements, and {last["review"]} items axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
+<p>{plural(last["pages"], "page")} scanned, {plural(len(last["rules"]), "failing WCAG A and AA rule")}, {plural(last["instances"], "failing element")}, and {plural(last["review"], "item")} axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
         old = set(prev['rules']) if prev else set()
         rules = sorted(last['rules'].items(), key=lambda kv: (IMPACTS.index(kv[1]['impact']) if kv[1]['impact'] in IMPACTS else 9, -kv[1]['pages'], kv[0]))
         trs = ''.join(f'<tr><th scope="row">{e(v.get("help") or k)}<span class="host">{e(k)}</span></th><td><span class="imp" data-i="{e(v["impact"] or "")}">{e((v["impact"] or "").capitalize())}</span></td><td class="num">{v["pages"]} of {last["pages"]}</td><td class="num">{v["count"]}</td><td>{"" if not prev else ("Still open" if k in old else "New")}</td></tr>' for k, v in rules)

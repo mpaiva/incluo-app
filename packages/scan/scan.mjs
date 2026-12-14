@@ -114,7 +114,10 @@ export async function scan({ url, max = 200, urls, delay = 0, userAgent, log = c
       const url = queue.shift();
       if (delay && pages.length) await new Promise((r) => setTimeout(r, delay));
       try {
-        const resp = await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+        // Wait for the page to load, then up to 15 seconds for the network to go quiet. Pages that never go quiet (live news, video,
+        // analytics that keep polling) are scanned as they are rather than skipped.
+        const resp = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
+        await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
         if (!resp || !(resp.headers()['content-type'] || '').includes('text/html')) continue;
         // Never scan a page the site redirected to on another domain.
         if (new URL(page.url()).origin !== start.origin) { warn('skip ' + url + ' (redirected to another site)'); continue; }

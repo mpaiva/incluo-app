@@ -4,6 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { load, compare } from './score.mjs';
 
 const here = (p) => new URL(p, import.meta.url);
+// A grade on one or two pages says little about a site, so a week counts only when at least this many pages were scanned.
+export const MIN_PAGES = 5;
+const enough = (e) => e?.pages >= MIN_PAGES && e.grade;
 const week = (iso) => { const d = new Date(iso); d.setUTCHours(0, 0, 0, 0); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 export async function buildRankings() {
@@ -15,7 +18,7 @@ export async function buildRankings() {
   // The last good scan of each site in each week.
   const byWeek = new Map();
   for (const s of sites) for (const e of hist[s.id]) {
-    if (!e.pages || !e.grade) continue;
+    if (!enough(e)) continue;
     const w = week(e.scannedAt); if (!byWeek.has(w)) byWeek.set(w, new Map());
     byWeek.get(w).set(s.id, e);
   }
@@ -35,7 +38,8 @@ export async function buildRankings() {
       prevRank: prev ? ranks.get(prev).get(s.id) ?? null : null,
       grade: e?.grade?.letter ?? null, load: e ? load(e) : null, pages: e?.pages ?? 0,
       rules: e ? Object.keys(e.rules).length : null, impact: e?.impact ?? null, scannedAt: e?.scannedAt ?? null,
-      error: !e && lastTry?.error ? lastTry.error : undefined,
+      error: e ? undefined : lastTry?.error || (lastTry?.pages ? `only ${lastTry.pages} page${lastTry.pages === 1 ? '' : 's'} could be scanned, and ranking needs at least ${MIN_PAGES}` : undefined),
+      tried: !!lastTry,
       trend: weeks.map((w) => { const x = byWeek.get(w).get(s.id); return { week: w, rank: ranks.get(w).get(s.id) ?? null, grade: x?.grade?.letter ?? null, load: x ? load(x) : null, pages: x?.pages ?? 0, rules: x ? Object.keys(x.rules).length : null, scannedAt: x?.scannedAt ?? null }; }),
     };
   }).sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9) || a.name.localeCompare(b.name));

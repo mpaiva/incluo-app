@@ -30,7 +30,7 @@
     { "id": "spotify", "name": "Spotify", "url": "https://open.spotify.com/", "region": "Europe", "country": "SE" },
     { "id": "bbc", "name": "BBC", "url": "https://www.bbc.com/", "region": "Europe", "country": "GB" },
     { "id": "booking", "name": "Booking.com", "url": "https://www.booking.com/", "region": "Europe", "country": "NL" },
-    { "id": "ikea", "name": "IKEA", "url": "https://www.ikea.com/", "region": "Europe", "country": "SE" },
+    { "id": "ikea", "name": "IKEA", "url": "https://www.ikea.com/us/en/", "region": "Europe", "country": "SE" },
     { "id": "spiegel", "name": "Der Spiegel", "url": "https://www.spiegel.de/", "region": "Europe", "country": "DE" },
     { "id": "lemonde", "name": "Le Monde", "url": "https://www.lemonde.fr/", "region": "Europe", "country": "FR" },
     { "id": "yandex", "name": "Yandex", "url": "https://ya.ru/", "region": "Europe", "country": "RU" },
