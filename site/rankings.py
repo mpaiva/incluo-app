@@ -12,6 +12,38 @@ def day(iso):
     d = datetime.date.fromisoformat(iso[:10])
     return f'{d.strftime("%B")} {d.day}, {d.year}'
 
+# The grade card from the scan report (#grade in body.html, renderGrade in core.js), drawn at build time.
+# The wording follows packages/scan/grade.mjs; keep the two in step.
+SCALE = [('A', 'Needs a person'), ('B', 'Clean scan'), ('C', 'Needs work'), ('D', 'Poor'), ('F', 'Failing')]
+
+def grade_reason(entry, rep):
+    pages = entry['pages']; imp = entry['impact']
+    crit, ser = imp['critical'], imp['serious']
+    if rep:  # exact: pages with any moderate or minor failure
+        rest = len({p['url'] for r in rep['rules'] if r['impact'] in ('moderate', 'minor') for p in r['pages']})
+    else:
+        rest = max(imp['moderate'], imp['minor'])
+    of = lambda n: ('both pages' if pages == 2 else f'all {pages} pages') if n == pages and pages > 1 else f'{n} of {plural(pages, "page")}'
+    wide = lambda n: n / pages > 0.25
+    if wide(crit): return f'Critical barriers on {of(crit)}. Critical means some people cannot use the page at all.'
+    if crit: return f'Critical barriers on {of(crit)}' + (f', serious ones on {of(ser)}' if ser else '') + '.'
+    if wide(ser) or ser: return f'Serious barriers on {of(ser)}. No critical ones.'
+    if entry['rules']: return f'Only moderate and minor barriers, on {of(rest)}.'
+    return f'The automated rules found no failures on the {"page" if pages == 1 else str(pages) + " pages"} scanned.'
+
+def grade_card(entry, rep):
+    letter = entry['grade']['letter']; rank = entry['grade']['rank']
+    dash = (len(SCALE) - rank) / len(SCALE) * 212.06
+    review = entry.get('review') or 0
+    note = 'A scan alone cannot earn an A. ' + (f'Still to check by hand: {plural(review, "item")} flagged for human review.' if review else 'A person still needs to check with a keyboard and a screen reader.')
+    scale = ''.join(f'<li{" aria-current=\"true\"" if i == rank else ""}{" class=\"manual\"" if i == 0 else ""}><b>{l}</b><span>{t}</span></li>' for i, (l, t) in enumerate(SCALE))
+    return f'''<div class="grade" data-g="{letter}" role="group" aria-labelledby="gname">
+<div class="gring" aria-hidden="true"><svg viewBox="0 0 100 100"><g transform="rotate(135 50 50)" fill="none"><circle class="gk" cx="50" cy="50" r="37" stroke-dasharray=".8 4.043"/><circle class="gt" cx="50" cy="50" r="45" stroke-dasharray="212.06 282.74"/><circle class="gc" cx="50" cy="50" r="45" stroke-dasharray="{dash:.2f} 282.74"/></g></svg><b>{letter}</b></div>
+<div class="gtext"><p class="gkick">Grade</p><p class="gname" id="gname"><span class="vh">Grade </span>{letter}<span aria-hidden="true"> · </span><span class="vh">, </span>{GRADES[letter]}</p><p class="gwhy">{e(grade_reason(entry, rep))}</p></div>
+<p class="gnote">{e(note)}</p>
+<ol class="gscale" aria-label="Grade scale, best to worst">{scale}</ol>
+</div>'''
+
 def plural(n, word):
     return f'{n} {word}{"" if n == 1 else "s"}'
 
@@ -231,16 +263,17 @@ def site_page(out, r, n, tokens, css, ranked):
         status = f'<p class="meta">Not ranked {"this week" if hist else "yet"}.{" " + e(r["error"]) + "." if r.get("error") else ""}</p>'
     parts = []
     if last:
-        imp = ''.join(f'<div data-i="{i}"><b>{last["impact"][i]}</b><span>Pages with {i} barriers</span></div>' for i in IMPACTS)
-        parts.append(f'''<section aria-labelledby="now"><h2 id="now" class="h3">Latest scan</h2>
-<div class="now">{grade(last["grade"]["letter"], True)}<div class="figs small">{imp}</div></div>
-<p>{plural(last["pages"], "page")} scanned, {plural(len(last["rules"]), "failing WCAG A and AA rule")}, {plural(last["instances"], "failing element")}, and {plural(last["review"], "item")} axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
-        old = set(prev['rules']) if prev else set()
-        rules = sorted(last['rules'].items(), key=lambda kv: (IMPACTS.index(kv[1]['impact']) if kv[1]['impact'] in IMPACTS else 9, -kv[1]['pages'], kv[0]))
         # The report belongs to one scan. Show it only when it is the scan on this page.
         rp = os.path.join(DATA, 'data', 'reports', r['id'] + '.json')
         rep = json.load(open(rp)) if os.path.exists(rp) else None
         if rep and (rep['scannedAt'] != last['scannedAt'] or not rep['rules']): rep = None
+        imp = ''.join(f'<div data-i="{i}"><b>{last["impact"][i]}</b><span>Pages with {i} barriers</span></div>' for i in IMPACTS)
+        parts.append(f'''<section aria-labelledby="now"><h2 id="now" class="h3">Latest scan</h2>
+{grade_card(last, rep)}
+<div class="figs small now-figs">{imp}</div>
+<p>{plural(last["pages"], "page")} scanned, {plural(len(last["rules"]), "failing WCAG A and AA rule")}, {plural(last["instances"], "failing element")}, and {plural(last["review"], "item")} axe-core could not decide and left for a person to check. Barrier load {r["load"] if r["load"] is not None else "not scored"}.</p></section>''')
+        old = set(prev['rules']) if prev else set()
+        rules = sorted(last['rules'].items(), key=lambda kv: (IMPACTS.index(kv[1]['impact']) if kv[1]['impact'] in IMPACTS else 9, -kv[1]['pages'], kv[0]))
         name = lambda k, v: f'<a href="#rule-{e(k)}">{e(v.get("help") or k)}</a>' if rep else e(v.get('help') or k)
         trs = ''.join(f'<tr><th scope="row">{name(k, v)}<span class="host">{e(k)}</span></th><td><span class="imp" data-i="{e(v["impact"] or "")}">{e((v["impact"] or "").capitalize())}</span></td><td class="num">{v["pages"]} of {last["pages"]}</td><td class="num">{v["count"]}</td><td>{"" if not prev else ("Still open" if k in old else "New")}</td></tr>' for k, v in rules)
         if trs:
