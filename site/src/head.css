@@ -91,6 +91,7 @@ body.tb .top{display:none}
 .trust{margin:0 0 16px}.trust ul{margin:10px 0 8px;padding-left:20px}.trust li{margin:0 0 6px}
 .getapp .alt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0;padding-top:16px;border-top:1px solid var(--line)}
 #cmdpath .runform{margin-top:16px}
+.onlinenote{margin:24px 0 0;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--ink)}.onlinenote p{margin:0 0 12px}
 @media(max-width:480px){.getapp{padding:16px}.getapp .row button{flex:1 1 100%}}
 #url{font-size:19px}
 #runstat{min-height:1.6em;font:500 15px/1.5 var(--m);margin:14px 0 0}

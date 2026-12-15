@@ -67,7 +67,7 @@
         <div><label class="f" for="maxp">Max pages</label><input id="maxp" type="number" min="1" max="10" value="10" inputmode="numeric" aria-describedby="runmode"></div>
         <button type="submit" id="runbtn" class="solid">Start scan</button>
       </form>
-      <p id="runmode" class="small" style="margin:0">Checks up to 10 pages with Incluo's online scanner and shows the report here. Scan only sites you own or may test.</p>
+      <p id="runmode" class="small" style="margin:0">Checks up to 10 pages with Incluo's online scanner and shows the report here. <span id="scansleft"></span>Scan only sites you own or may test.</p>
       <p id="runstat" role="status" aria-live="polite"></p>
       <div id="rundesk" class="scanprog" hidden>
         <div class="prog" id="progwrap" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i id="progbar"></i></div>
@@ -165,6 +165,20 @@
       <li><h3 class="obj"><span>Step 2</span>Review</h3><p>Read the report: the issues, the laws they touch, cognitive accessibility, what a person still has to check, and what an ACR is.</p><a href="#summary">Go to the report</a></li>
       <li><h3 class="obj"><span>Step 3</span>Fix</h3><p>Copy the packet and give it to Claude, Codex or the AI assistant you use. Then scan again to see that the fixes worked.</p><a href="#packet">Go to Fix</a></li>
     </ol>
+    <h3 id="limits" style="margin:48px 0 12px">Three ways to scan</h3>
+    <p style="max-width:76ch;margin:0 0 16px">The online scan is the quickest start. It checks a sample of your site. To check every page, use the desktop app or the command. All three use the same rules and give the same report.</p>
+    <div class="scroll"><table class="stack">
+      <caption class="sr">How the online scan, the desktop app and the command compare</caption>
+      <thead><tr><th scope="col"><span class="sr">Compare</span></th><th scope="col">Online, on this site</th><th scope="col">Desktop app</th><th scope="col">Command, npx incluo</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Pages per scan</th><td>Up to 10</td><td>Up to 1,000, 200 by default</td><td>Up to 1,000, 200 by default</td></tr>
+        <tr><th scope="row">Scans</th><td>10 a day for each visitor. A repeat scan of the same site within 6 hours is instant and free.</td><td>No limit</td><td>No limit</td></tr>
+        <tr><th scope="row">Time</th><td>About 2 minutes at most. Each page gets 30 seconds to load.</td><td>As long as the site needs</td><td>As long as the site needs</td></tr>
+        <tr><th scope="row">Where it runs</th><td>Chromium on Cloudflare, for public websites only</td><td>Your computer, so it can also reach sites on your own network</td><td>Your computer. Needs Node 18 or newer.</td></tr>
+        <tr><th scope="row">Results</th><td>Shown here. The report is kept on the scanner for 6 hours, then deleted.</td><td>Stay on your computer</td><td>Saved to a11y-scan.json on your computer</td></tr>
+      </tbody>
+    </table></div>
+    <p class="row" style="margin:16px 0 0"><button type="button" class="ghost" id="deskbtn5" aria-haspopup="dialog">Get the desktop app</button></p>
   </div>
 </section>
 
@@ -198,6 +212,7 @@
       <div>
         <h2 id="find" class="find" tabindex="-1">Loading results</h2>
         <p id="findsub" class="lead" style="margin:0"></p>
+        <div class="onlinenote" id="onlinenote" hidden><p id="onlinetext"></p><p class="row" style="margin:0"><button type="button" class="solid" id="deskbtn4" aria-haspopup="dialog">Get the desktop app</button><a href="#limits">Compare the ways to scan</a></p></div>
         <p class="row" id="rescanrow" style="margin:24px 0 0" hidden><button type="button" class="solid" id="rescanrep">Scan again</button><button type="button" class="ghost" id="newscan">New scan</button></p>
       </div>
       <div class="grade" id="grade" role="group" aria-labelledby="gname" hidden>
