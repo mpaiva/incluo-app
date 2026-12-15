@@ -1,0 +1,54 @@
+name: Self-scan
+
+# Incluo scans incluo.org with its own scanner after every website deploy and
+# every Monday, and posts the report as a comment on the "Incluo self-scan of
+# incluo.org" issue, which GitHub emails to the repository's watchers.
+# After a deploy it only posts when the results changed; the weekly and manual
+# runs always post. Free: it runs on GitHub's runners, not the online scanner.
+on:
+  workflow_run:
+    workflows: [Website]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '23 13 * * 1' # Mondays, 13:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: self-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the scanner
+        working-directory: packages/scan
+        run: npm ci --ignore-scripts && npx playwright install --with-deps chromium
+      - name: Wait for the new site to be served
+        if: ${{ github.event_name == 'workflow_run' }}
+        run: sleep 60
+      - name: Scan incluo.org
+        run: node packages/scan/cli.mjs https://incluo.org/ --max 100 --out incluo-self-scan.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: incluo-self-scan
+          path: incluo-self-scan.json
+          retention-days: 90
+      - name: Post the report
+        run: node .github/scripts/self-scan-report.mjs incluo-self-scan.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          NOTIFY: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ONLY_IF_CHANGED: ${{ github.event_name == 'workflow_run' && '1' || '' }}
