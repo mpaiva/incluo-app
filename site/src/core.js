@@ -232,7 +232,7 @@ function normalize(raw){
   else throw new Error('No pages or violations found in that JSON.');
   pages=pages.filter(p=>p&&Array.isArray(p.violations)).map(p=>({url:String(p.url||'(unknown page)'),title:String(p.title||''),incomplete:Array.isArray(p.incomplete)?p.incomplete.length:(+p.incomplete||0),violations:p.violations,engine:p.engine?String(p.engine):'',coga:p.coga&&typeof p.coga==='object'?p.coga:null}));
   if(!pages.length)throw new Error('The JSON has no axe-core page results.');
-  return {start:String(raw.start||pages[0].url),scannedAt:raw.scannedAt||raw.timestamp||'',pages,sample:!!raw.sample,online:raw.source==='incluo.org'};
+  return {start:String(raw.start||pages[0].url),scannedAt:raw.scannedAt||raw.timestamp||'',pages,sample:!!raw.sample,online:raw.source==='incluo.org',more:Math.max(0,Number(raw.more)||0)};
 }
 
 function scOf(tags){
@@ -281,7 +281,7 @@ function render(){
   $('#reggrid').innerHTML=regs.map(r=>{const n=scoped.filter(a=>a.regs.includes(r.id)).length;return `<li class="${n?'fail':''}"><strong>${esc(r.name)}</strong><span>${esc(r.where)} · WCAG ${r.ver.toFixed(1)} ${r.lvl}</span><span class="st">${n?'Fail · '+n+(n===1?' issue':' issues'):'No automated failures'}</span></li>`}).join('')||'<li>No standards chosen.</li>';
   $('#sbody').innerHTML=regs.map(r=>{const n=rules.filter(a=>a.regs.includes(r.id)).length;return `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.where)}</td><td>WCAG ${r.ver.toFixed(1)} ${r.lvl}</td><td class="n" style="color:${n?'var(--crit)':'var(--ok)'}">${n}</td><td class="small">${esc(r.note)}</td></tr>`}).join('');
   renderIssues();renderCoga();renderManual();renderAcr();renderPacket();
-  const det={pages:data.pages.length,issues:scoped.length,allRules:rules.length,inst,bySev,failing:failing.length,regs:regs.length,review,host,start:data.start,sample:!!data.sample,online:!!data.online,grade:lastGrade};
+  const det={pages:data.pages.length,issues:scoped.length,allRules:rules.length,inst,bySev,failing:failing.length,regs:regs.length,review,host,start:data.start,sample:!!data.sample,online:!!data.online,more:data.more,grade:lastGrade};
   if(window.__a11y)window.__a11y.last=det;
   document.dispatchEvent(new CustomEvent('a11y:render',{detail:det}));
 }

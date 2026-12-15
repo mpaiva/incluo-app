@@ -15,13 +15,17 @@ const web=rc?null:(()=>{let ctl=null;const logs=[];const w={cached:false,
     catch(e){if(ctl.signal.aborted)return{pages:[]};throw new Error('The online scanner could not be reached. Check your connection, or scan with the desktop app or the incluo command.')}
     const rd=res.body.getReader(),dec=new TextDecoder();let buf='',out=null,err=null;
     const line=t=>{if(!t.trim())return;let m;try{m=JSON.parse(t)}catch{return}
-      if(m.log)for(const f of logs)f(m.log);if(m.error)err=m.error;if(m.result){out=m.result;w.cached=!!m.cached}};
+      if(m.log)for(const f of logs)f(m.log);if(m.error)err=m.error;if(m.quota)showLeft(m.quota);if(m.result){out=m.result;w.cached=!!m.cached}};
     try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n');buf=parts.pop();parts.forEach(line)}line(buf)}
     catch(e){if(!ctl.signal.aborted)throw new Error('The connection to the online scanner was lost. Try again.')}
     if(err)throw new Error(err);
     return out||{pages:[]};
   }};return w})();
 const eng=rc||web;
+// Scans left today, next to Start scan. Asked once when the page opens, then updated by each scan.
+let left=null;
+function showLeft(q){if(!q||!Number.isFinite(q.left))return;left=q;$('#scansleft').textContent=`${q.left} of ${q.limit} online scans left today. `}
+if(web)fetch(SCAN_API.replace(/\/scan$/,'/quota')).then(r=>r.ok?r.json():null).then(showLeft).catch(()=>{});
 const fire=d=>document.dispatchEvent(new CustomEvent('a11y:scan',{detail:d}));
 const rstat=$('#runstat'),say=t=>{rstat.textContent=t};
 const logEl=$('#runlog'),log=t=>{logEl.textContent+=t.endsWith('\n')?t:t+'\n';if(logEl.textContent.length>60000)logEl.textContent=logEl.textContent.slice(-40000);logEl.scrollTop=logEl.scrollHeight};
@@ -109,7 +113,8 @@ async function desktopScan(u,m){
     setProg(1);fire({state:'done',host:u.host,n:json.pages.length,total:m});started=false;
     A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
     const mins=Math.round((Date.now()-Date.parse(json.scannedAt))/60000),ago=mins<1?'less than a minute ago':mins<90?`${mins} minute${mins===1?'':'s'} ago`:`${Math.round(mins/60)} hours ago`;
-    say(web?.cached?`Showing the scan of ${u.host} from ${ago}: ${json.pages.length} pages. Press Scan again for a new one.`:`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`);
+    const rest=web&&left?` ${left.left} online scan${left.left===1?'':'s'} left today.`:'';
+    say((web?.cached?`Showing the scan of ${u.host} from ${ago}: ${json.pages.length} pages. Press Scan again for a new one.`:`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`)+rest);
     const d=A.last;if(d&&rc){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
     if(!inPlace)$('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
   }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
@@ -155,6 +160,15 @@ for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',resca
 // New scan: back to an empty address box, ready to type another site.
 $('#newscan').addEventListener('click',()=>{if(busy)return;const inp=$('#url');inp.value='';inp.scrollIntoView({block:'center'});inp.focus({preventScroll:true})});
 document.addEventListener('a11y:render',paintRescan);
+// After an online scan: how much of the site it covered, and where to scan the rest.
+function paintOnline(){
+  const d=A.last,box=$('#onlinenote');box.hidden=!(d&&d.online);if(box.hidden)return;
+  const n=d.pages,s=n===1?'':'s';
+  $('#onlinetext').textContent=d.more>0
+    ?`Online scan: ${n} page${s} checked. Incluo found at least ${d.more} more page${d.more===1?'':'s'} on ${d.host} that this scan did not reach. The free desktop app scans up to 1,000 pages, on your own computer.`
+    :`Online scan: ${n} page${s} checked, every page this scan could find on ${d.host}. For a deeper crawl of up to 1,000 pages, use the free desktop app.`;
+}
+document.addEventListener('a11y:render',paintOnline);
 document.addEventListener('a11y:scan',paintRescan);
 eng.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (\S+)(?: · (\d+) issues? · (\d+) more found)?$/.exec(t.trim());if(m)progPage(+m[1],+m[2],m[3],m[4]==null?null:+m[4],m[5]==null?null:+m[5])});
 $('#cancelscan').addEventListener('click',()=>{stopped=true;eng.cancel();say(rc?'Stopping after the current page.':'Scan stopped.')});
@@ -162,7 +176,7 @@ if(web){const mp=$('#maxp');mp.max=WEB_MAX;if(+mp.value>WEB_MAX||!mp.value)mp.va
 if(rc){
   document.body.classList.add('app');
   const mp=$('#maxp');mp.max=1000;if(!mp.value||+mp.value===WEB_MAX&&!store.get('maxp',0))mp.value=200;
-  $('#getapp').hidden=true;$('#preflight').hidden=false;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
+  $('#getapp').hidden=true;$('#preflight').hidden=false;$('#deskbtn5').hidden=true;$('#deskbtn4').hidden=true;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
   $('#runbtn').textContent='Start scan';
   $('#runmode').textContent='Start scan crawls the site on this computer with the built-in scanner, then loads the report here.';
   $('#pfbtn').addEventListener('click',preflight);$('#pfinstall').addEventListener('click',installBrowser);
@@ -180,7 +194,7 @@ function openDock(e){
   $('#dockstat').textContent=/android|iphone|ipad/i.test(navigator.userAgent)?'The app runs on Mac, Windows and Linux computers, not on phones. Open this page on a computer to download it.':'';
   dlg.classList.remove('lift');dlg.showModal();setTimeout(()=>dlg.classList.add('lift'),A.motion()?120:0);
 }
-for(const id of ['#deskbtn','#deskbtn2','#deskbtn3'])$(id).addEventListener('click',openDock);
+for(const id of ['#deskbtn','#deskbtn2','#deskbtn3','#deskbtn4','#deskbtn5'])$(id).addEventListener('click',openDock);
 const ct=$('#cmdtoggle');ct.addEventListener('click',()=>{const open=ct.getAttribute('aria-expanded')!=='true';ct.setAttribute('aria-expanded',String(open));$('#cmdpath').hidden=!open;if(open){showCommand();if($('#runbrowser').hidden){say('Type a website address first. The command for it appears below.');$('#url').focus()}}});
 $('#herosample').addEventListener('click',()=>{$('#samplebtn').click();$('#summary').scrollIntoView();$('#find').focus({preventScroll:true})});
 for(const id of ['#dockx','#dockclose'])$(id).addEventListener('click',()=>dlg.close());

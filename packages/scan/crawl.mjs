@@ -122,5 +122,6 @@ export async function crawl({ browser, analyze, url, max = 200, urls, delay = 0,
       onPage?.(pages.length, MAX, url);
     } catch (e) { warn('skip ' + url + ' (' + e.message.split('\n')[0] + ')'); }
   }
-  return { tool: 'incluo', start: start.href, scannedAt: new Date().toISOString(), pages };
+  // more: pages found on the site but not scanned, because the page limit was reached or the scan was stopped.
+  return { tool: 'incluo', start: start.href, scannedAt: new Date().toISOString(), pages, more: queue.length };
 }
