@@ -1,5 +1,5 @@
 /* Design: orbital mission control. Black "space" bands that stay dark in both themes, white working bands in light mode, one blue signal colour, Barlow caps with wide tracking, a fixed command footer with gauges, an arc timeline and a mission clock. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f3f4f6,#0a0b0e);--line:light-dark(#d9dce2,#23252a);--edge:light-dark(#767b86,#6b707a);--ink:light-dark(#08090a,#f5f6f8);--mute:light-dark(#454a54,#a9aeb8);--acc:light-dark(#0b45d6,#6ea3ff);--crit:light-dark(#a50f05,#ff6a5c);--ser:light-dark(#7d4400,#ffb224);--mod:light-dark(#005a70,#45cfe8);--min:light-dark(#4a3fc0,#aea8ff);--ok:light-dark(#0b5f26,#52d985);--hud:112px;--tb:0px;--f:Barlow,"DIN Alternate","Helvetica Neue",Arial,sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--panel:light-dark(#f3f4f6,#0a0b0e);--line:light-dark(#d9dce2,#23252a);--edge:light-dark(#767b86,#6b707a);--ink:light-dark(#08090a,#f5f6f8);--mute:light-dark(#454a54,#a9aeb8);--acc:light-dark(#0a40c8,#6ea3ff);--crit:light-dark(#a50f05,#ff6a5c);--ser:light-dark(#7d4400,#ffb224);--mod:light-dark(#005a70,#45cfe8);--min:light-dark(#4a3fc0,#aea8ff);--ok:light-dark(#0b5f26,#52d985);--hud:112px;--tb:0px;--f:Barlow,"DIN Alternate","Helvetica Neue",Arial,sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media(prefers-contrast:more){:root{--mute:light-dark(#1d2026,#dfe2e8);--line:light-dark(#767b86,#6b707a);--edge:light-dark(#08090a,#f5f6f8)}}
 @media(max-width:699px),(max-height:620px){:root{--hud:62px}}
@@ -230,7 +230,8 @@ td details summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:44p
 td details summary::before{content:"+";font:500 18px var(--m)}td details[open] summary::before{content:"-"}
 .inst{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .inst li{background:var(--panel);border-inline-start:2px solid var(--edge);padding:10px 12px;font-size:14px}
-.inst pre{margin:4px 0 0;white-space:pre-wrap;color:var(--mute)}
+.inst pre{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute)}
+.inst code{overflow-wrap:anywhere}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin:0 0 22px}
 @media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr)}}
 
@@ -353,7 +354,7 @@ a.g:focus-visible{outline-offset:0}a.ro{text-decoration:none;pointer-events:auto
 .g svg{display:block;width:76px;height:76px;margin:0 auto}
 .g .gt{stroke:#6b707a;stroke-width:1.5}.g .gk{stroke:#3a3d44;stroke-width:3}
 .g b{position:absolute;left:0;right:0;top:26px;font:500 21px/1.2 var(--f);font-variant-numeric:tabular-nums;letter-spacing:.02em}
-.g span{display:block;margin-top:-5px;white-space:nowrap;font:600 13px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.g span:not(.sr){display:block;margin-top:-5px;white-space:nowrap;font:600 13px/1.2 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .arcw{flex:1;position:relative;margin:0 clamp(6px,1.6vw,28px)}
 .arc{position:absolute;inset:0}
 .arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
