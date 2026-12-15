@@ -23,7 +23,9 @@ By Marcelo Paiva.
 
 ### 1. The website
 
-Open **https://incluo.org/**. Load a scan file, see the report, download the fix packet. Nothing is uploaded.
+Open **https://incluo.org/**, type an address and press **Start scan**. The online scanner checks up to 10 pages in Chromium on Cloudflare, with the same crawl and rules as the app, and shows the report on the page. You can also load a scan file from the app or the command; files you load are never uploaded.
+
+The online scanner is in [apps/scan-worker](apps/scan-worker). It scans public websites only, at most 2 new scans a minute and 10 a day per visitor, and keeps each report for 6 hours so a repeat scan is instant.
 
 ### 2. The desktop app
 
@@ -57,13 +59,14 @@ This saves `a11y-scan.json`. Load it in the website or the app. Options: `--max 
 
 Every report ends with a fix packet, `a11y-fix-packet.md`. Give it to the AI assistant you already use: Claude, ChatGPT or Codex, Copilot, Cursor and others.
 
-Or press **Ask Claude** in Incluo and paste your own Anthropic API key. The request goes straight from your browser to Anthropic. Incluo has no server and never sees your key. The key is forgotten when you close the page unless you tick **Remember the key**.
+Or press **Ask Claude** in Incluo and paste your own Anthropic API key. The request goes straight from your browser to Anthropic. Incluo never sees your key. The key is forgotten when you close the page unless you tick **Remember the key**.
 
 ## Privacy
 
-- No accounts, no analytics, no trackers, no server.
+- No accounts, no analytics, no trackers.
+- The online scanner keeps a report for 6 hours, then deletes it. It counts scans by IP address for a day to enforce the daily limit, and stores nothing else about you.
 - Fonts and libraries are served from the site itself.
-- Scan results stay on your computer.
+- Scans from the desktop app and the command stay on your computer.
 - The experts map shows how many CPWAs each country has, never who they are.
 
 ## Honest limits

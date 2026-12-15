@@ -1,0 +1,28 @@
+// The online scanner behind incluo.org's Start scan button. Deployed by .github/workflows/scan-worker.yml.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "incluo-scan",
+  "main": "src/index.mjs",
+  "account_id": "d335e0ed58c3036ef2535d79a13c7995",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "scan.incluo.org", "custom_domain": true }],
+  "workers_dev": false,
+  "browser": { "binding": "BROWSER" },
+  // Scan cache and daily counters. The deploy workflow creates the namespace and fills in its id.
+  "kv_namespaces": [{ "binding": "CACHE", "id": "KV_ID" }],
+  // At most 2 new scans a minute from one visitor (cached reports don't count).
+  "ratelimits": [{ "name": "PER_MINUTE", "namespace_id": "1001", "simple": { "limit": 2, "period": 60 } }],
+  "rules": [{ "type": "Text", "globs": ["**/axe.min.js"], "fallthrough": true }],
+  "vars": {
+    "ORIGINS": "https://incluo.org,https://www.incluo.org",
+    "MAX_PAGES": "10",
+    "DAILY_PER_VISITOR": "10",
+    "DAILY_TOTAL": "200",
+    "CACHE_SECONDS": "21600",
+    "TIME_LIMIT_SECONDS": "150",
+    "USER_AGENT": "",
+    "DOH": "https://cloudflare-dns.com/dns-query"
+  },
+  "observability": { "enabled": true }
+}

@@ -61,29 +61,13 @@
       <p class="kicker in1">Whole-site accessibility audit</p>
       <h1 id="run-h" class="in1" style="--d:.08s">Make the web work for <b>everyone.</b></h1>
       <p class="lead in1" style="--d:.16s;margin-bottom:0">Audit a whole site against 23 accessibility laws and standards, plus the W3C cognitive accessibility objectives. Find certified experts. Hand the fixes to your AI assistant.</p>
-      <div class="getapp hudbox in1" style="--d:.24s" id="getapp">
-        <h2>Scan your whole site</h2>
-        <p>Get the free desktop app, type your site address and press one button. It scans every page on your own computer.</p>
-        <p class="row"><button type="button" class="solid" id="deskbtn3" aria-haspopup="dialog">Get the desktop app</button><button type="button" class="ghost" id="herosample">Show a sample report</button></p>
-        <details class="opt trust"><summary>What the app does on your computer</summary><div>
-          <ul>
-            <li>Runs only when you press Start scan.</li>
-            <li>Uses Playwright 1.66.0 and axe-core 4.14.1, pinned to those exact versions and built into the app. The first scan downloads a copy of Chromium, once.</li>
-            <li>Opens a fresh browser with no saved logins and no downloads, and visits only pages on the site you typed. It never follows a redirect to another site.</li>
-            <li>Keeps the results on your computer. Nothing is sent to Incluo or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
-            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/incluo-app">github.com/mpaiva/incluo-app</a>.</li>
-          </ul>
-          <p class="small" style="margin:0">Scan only sites you own or have permission to test.</p></div>
-        </details>
-        <p class="small alt"><button type="button" class="ghost" id="cmdtoggle" aria-expanded="false" aria-controls="cmdpath">Scan with one command instead</button><span>For developers. Needs Node 18 or newer.</span></p>
-      </div>
-      <div id="cmdpath" hidden>
+      <div id="scanform" class="in1" style="--d:.24s">
       <form class="runform hudbox" id="runform" novalidate>
         <div><label class="f" for="url">Website address</label><input id="url" type="url" inputmode="url" autocomplete="url" placeholder="https://www.example.com" spellcheck="false"></div>
-        <div><label class="f" for="maxp">Max pages</label><input id="maxp" type="number" min="1" max="5000" value="200" inputmode="numeric"></div>
-        <button type="submit" id="runbtn" class="solid">Get the command</button>
+        <div><label class="f" for="maxp">Max pages</label><input id="maxp" type="number" min="1" max="10" value="10" inputmode="numeric" aria-describedby="runmode"></div>
+        <button type="submit" id="runbtn" class="solid">Start scan</button>
       </form>
-      <p id="runmode" class="small" style="margin:0">A web page can't read other sites, so this prepares one command for your site.</p>
+      <p id="runmode" class="small" style="margin:0">Checks up to 10 pages with Incluo's online scanner and shows the report here. Scan only sites you own or may test.</p>
       <p id="runstat" role="status" aria-live="polite"></p>
       <div id="rundesk" class="scanprog" hidden>
         <div class="prog" id="progwrap" role="progressbar" aria-label="Scan progress" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><i id="progbar"></i></div>
@@ -97,6 +81,31 @@
         <p class="row" style="margin:0 0 10px"><button type="button" class="ghost" id="cancelscan" hidden>Stop scan</button></p>
         <details class="opt"><summary>Scan log</summary><div><pre class="code" id="runlog" tabindex="0" role="group" aria-label="Scan log"></pre></div></details>
       </div>
+      </div>
+      <div class="getapp hudbox in1" style="--d:.32s" id="getapp">
+        <h2>Scan every page</h2>
+        <p>The online scan stops at 10 pages. The free desktop app scans the whole site, up to 1,000 pages, on your own computer.</p>
+        <p class="row"><button type="button" class="solid" id="deskbtn3" aria-haspopup="dialog">Get the desktop app</button><button type="button" class="ghost" id="herosample">Show a sample report</button></p>
+        <details class="opt trust"><summary>What each scan does</summary><div>
+          <p class="small" style="margin:0 0 6px"><strong>Online scan</strong></p>
+          <ul>
+            <li>Opens the site in Chromium on Cloudflare Browser Rendering, with axe-core 4.14.1 and the same rules, crawl and signals as the app. It checks up to 10 pages.</li>
+            <li>Opens a fresh browser with no logins and no downloads, visits only pages on the site you typed and reaches only public internet addresses.</li>
+            <li>Keeps the report for 6 hours so the same scan is instant, then deletes it. It stores no names or accounts. Your IP address is used only to count scans, up to 10 a day, and the count is deleted after a day.</li>
+          </ul>
+          <p class="small" style="margin:0 0 6px"><strong>Desktop app</strong></p>
+          <ul>
+            <li>Runs only when you press Start scan.</li>
+            <li>Uses Playwright 1.66.0 and axe-core 4.14.1, pinned to those exact versions and built into the app. The first scan downloads a copy of Chromium, once.</li>
+            <li>Opens a fresh browser with no saved logins and no downloads, and visits only pages on the site you typed. It never follows a redirect to another site.</li>
+            <li>Keeps the results on your computer. Nothing is sent to Incluo or Marcelo. The fix packet goes to an AI only if you paste it in, or send it to Claude with your own key.</li>
+            <li>The code is open and MIT licensed, at <a href="https://github.com/mpaiva/incluo-app">github.com/mpaiva/incluo-app</a>.</li>
+          </ul>
+          <p class="small" style="margin:0">Scan only sites you own or have permission to test.</p></div>
+        </details>
+        <p class="small alt"><button type="button" class="ghost" id="cmdtoggle" aria-expanded="false" aria-controls="cmdpath">Scan with one command instead</button><span>For developers. Needs Node 18 or newer.</span></p>
+      </div>
+      <div id="cmdpath" hidden>
       <div id="runbrowser" hidden>
         <ol class="cmds">
           <li><strong>Run this in a terminal.</strong> <span class="small">Needs Node 18 or newer. The first run downloads a copy of Chromium.</span>
@@ -152,7 +161,7 @@
     <p class="kicker">Help</p>
     <h2 id="how-h">How it works: three steps</h2>
     <ol class="steps">
-      <li><h3 class="obj"><span>Step 1</span>Scan</h3><p>Open the desktop app, type your site address and press Start scan. The scan runs on your own computer. Developers can scan with commands instead.</p><a href="#run">Go to Scan</a></li>
+      <li><h3 class="obj"><span>Step 1</span>Scan</h3><p>Type your site address and press Start scan. The online scan checks up to 10 pages. The desktop app scans every page on your own computer, and developers can scan with one command.</p><a href="#run">Go to Scan</a></li>
       <li><h3 class="obj"><span>Step 2</span>Review</h3><p>Read the report: the issues, the laws they touch, cognitive accessibility, what a person still has to check, and what an ACR is.</p><a href="#summary">Go to the report</a></li>
       <li><h3 class="obj"><span>Step 3</span>Fix</h3><p>Copy the packet and give it to Claude, Codex or the AI assistant you use. Then scan again to see that the fixes worked.</p><a href="#packet">Go to Fix</a></li>
     </ol>
@@ -462,7 +471,7 @@
     <details class="opt askai" id="askai">
       <summary>Send it to Claude with your own API key</summary>
       <div>
-        <p class="small" style="margin:0 0 14px">Optional. The packet and your key go straight from this browser to Anthropic. Incluo has no server and never sees either. Requests are billed to your Anthropic account.</p>
+        <p class="small" style="margin:0 0 14px">Optional. The packet and your key go straight from this browser to Anthropic. Incluo never sees either. Requests are billed to your Anthropic account.</p>
         <form id="aiform" class="aiform" novalidate>
           <div><label class="f" for="aikey">Anthropic API key</label><input id="aikey" type="password" autocomplete="off" spellcheck="false" aria-describedby="aikey-h aikey-err"><p id="aikey-h" class="small" style="margin:6px 0 0">Starts with sk-ant-. Create one at <a href="https://console.anthropic.com/settings/keys">console.anthropic.com</a>.</p><p id="aikey-err" class="small err" hidden></p></div>
           <div class="two">

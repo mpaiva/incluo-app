@@ -1,15 +1,34 @@
-// ===== Scan: one command in a browser, one button in the Incluo desktop app =====
+// ===== Scan: online from the website (up to 10 pages), or every page in the Incluo desktop app =====
 // Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
 {
 const A=window.__a11y,$=A.$,store=A.store;
 const rc=window.incluo||null; // set only inside the Incluo desktop app, by its preload script
+// The online scanner (apps/scan-worker): Chromium on Cloudflare runs the same crawl as the app and streams one JSON line per page.
+const SCAN_API=document.documentElement.dataset.scanApi||'https://scan.incluo.org/scan',WEB_MAX=10;
+const web=rc?null:(()=>{let ctl=null;const logs=[];const w={cached:false,
+  check:async()=>({chromium:true}),onLog:f=>logs.push(f),setBadge(){},notify(){},
+  cancel(){ctl?.abort()},
+  async scan({url,max,fresh}){
+    ctl=new AbortController();w.cached=false;let res;
+    // text/plain keeps this a simple request, with no CORS preflight.
+    try{res=await fetch(SCAN_API,{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({url,max,fresh:!!fresh}),signal:ctl.signal})}
+    catch(e){if(ctl.signal.aborted)return{pages:[]};throw new Error('The online scanner could not be reached. Check your connection, or scan with the desktop app or the incluo command.')}
+    const rd=res.body.getReader(),dec=new TextDecoder();let buf='',out=null,err=null;
+    const line=t=>{if(!t.trim())return;let m;try{m=JSON.parse(t)}catch{return}
+      if(m.log)for(const f of logs)f(m.log);if(m.error)err=m.error;if(m.result){out=m.result;w.cached=!!m.cached}};
+    try{for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});const parts=buf.split('\n');buf=parts.pop();parts.forEach(line)}line(buf)}
+    catch(e){if(!ctl.signal.aborted)throw new Error('The connection to the online scanner was lost. Try again.')}
+    if(err)throw new Error(err);
+    return out||{pages:[]};
+  }};return w})();
+const eng=rc||web;
 const fire=d=>document.dispatchEvent(new CustomEvent('a11y:scan',{detail:d}));
 const rstat=$('#runstat'),say=t=>{rstat.textContent=t};
 const logEl=$('#runlog'),log=t=>{logEl.textContent+=t.endsWith('\n')?t:t+'\n';if(logEl.textContent.length>60000)logEl.textContent=logEl.textContent.slice(-40000);logEl.scrollTop=logEl.scrollHeight};
 let busy=false,stopped=false;
 $('#url').value=store.get('url','');$('#maxp').value=store.get('maxp',200);
 function target(){const raw=$('#url').value.trim();if(!raw)return null;let u;try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch{return null}return /^https?:$/.test(u.protocol)&&(u.hostname.includes('.')||u.hostname==='localhost')&&!u.username&&!u.password?u:null}
-const maxPages=()=>Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));
+const maxPages=()=>Math.max(1,Math.min(rc?1000:WEB_MAX,parseInt($('#maxp').value,10)||200));
 const setProg=f=>{f=Math.max(0,Math.min(1,f));$('#progbar').style.width=Math.round(f*100)+'%';$('#progwrap').setAttribute('aria-valuenow',f.toFixed(2))};
 // ---------- progress for long scans: pages, time, an estimate of what is left, issues so far ----------
 const pad2=n=>String(n).padStart(2,'0'),hms=s=>[s/3600|0,(s/60|0)%60,s%60|0].map(pad2).join(':');
@@ -51,11 +70,13 @@ $('#runform').addEventListener('submit',e=>{
   inp.removeAttribute('aria-invalid');inp.removeAttribute('aria-describedby');
   const m=maxPages();
   inp.value=u.href;$('#maxp').value=m;store.set('url',u.href);store.set('maxp',m);
-  $('#cmdrun').firstElementChild.textContent=command(u,m);
-  const a=$('#siteopen');a.href=u.href;a.textContent='open '+u.host;
-  if(rc)desktopScan(u,m);
-  else{$('#runbrowser').hidden=false;say(`Command ready for ${u.host}. Run it, then load the results.`)}
+  showCommand();
+  desktopScan(u,m);
 });
+// The command for developers, kept in step with the address box.
+function showCommand(){const u=target(),m=Math.max(1,Math.min(1000,parseInt($('#maxp').value,10)||200));$('#runbrowser').hidden=!u;if(!u)return;
+  $('#cmdrun').firstElementChild.textContent=command(u,m===WEB_MAX?200:m);const a=$('#siteopen');a.href=u.href;a.textContent='open '+u.host}
+$('#url').addEventListener('input',showCommand);
 
 // ---------- desktop app ----------
 const PF={access:$('#pf-access'),node:$('#pf-node'),engine:$('#pf-engine')};
@@ -75,25 +96,28 @@ async function installBrowser(){
 }
 async function desktopScan(u,m){
   if(busy)return;busy=true;stopped=false;const inPlace=!!planet; // Scan again from the report: stay where the person is
+  const fresh=inPlace||u.href===A.last?.start; // online: a scan of the site on screen skips the 6-hour cache
   const btn=$('#runbtn');btn.textContent='Scanning';$('#rundesk').hidden=false;logEl.textContent='';$('#progtext').textContent='';setProg(0);$('#cancelscan').hidden=false;progStart(m);
   let started=false;
   try{
-    if(!(await preflight())&&!(await installBrowser()))return;
+    if(rc&&!(await preflight())&&!(await installBrowser()))return;
     say(`Scanning ${u.host}, up to ${m} pages.`);started=true;fire({state:'start',host:u.host,total:m,t0:Date.now()});
-    const json=await rc.scan({url:u.href,max:m});
+    const json=await eng.scan({url:u.href,max:m,fresh});
     if(inPlace&&stopped){say(`Scan stopped. The previous report for ${u.host} is still shown.`);setTimeout(()=>$('#find').focus({preventScroll:true}));return} // a stopped rescan keeps the full report it was replacing
+    if(!rc&&stopped){say('Scan stopped.');return}
     if(!json.pages.length)throw new Error('No pages could be scanned. Check the address and that the site is reachable.');
     setProg(1);fire({state:'done',host:u.host,n:json.pages.length,total:m});started=false;
     A.load(json,`Scanned ${json.pages.length} pages of ${u.host}.`,true);
-    say(`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`);
-    const d=A.last;if(d){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
+    const mins=Math.round((Date.now()-Date.parse(json.scannedAt))/60000),ago=mins<1?'less than a minute ago':mins<90?`${mins} minute${mins===1?'':'s'} ago`:`${Math.round(mins/60)} hours ago`;
+    say(web?.cached?`Showing the scan of ${u.host} from ${ago}: ${json.pages.length} pages. Press Scan again for a new one.`:`Scan finished: ${json.pages.length} pages of ${u.host}. The report is below.`);
+    const d=A.last;if(d&&rc){rc.setBadge(d.issues?String(d.issues):'');if(!document.hasFocus())rc.notify(`Scan finished for ${u.host}: ${d.issues} issues on ${d.pages} pages.`)}
     if(!inPlace)$('#summary').scrollIntoView();$('#find').focus({preventScroll:true});
   }catch(e){say(String(e.message||e).replace(/^Error invoking remote method '[^']+': (Error: )?/,''));}
   finally{progStop();busy=false;btn.textContent='Start scan';$('#cancelscan').hidden=true;if(started)fire({state:'fail'});hidePlanet();paintRescan()}
 }
 
 // ---------- scan again (desktop app): same site, same page limit, from the status bar or the report ----------
-const again=()=>{const d=A.last;if(!rc||!d||d.sample)return null;try{const u=new URL(d.start);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
+const again=()=>{const d=A.last;if(!d||d.sample||!(rc||d.online))return null;try{const u=new URL(d.start);return /^https?:$/.test(u.protocol)?u:null}catch{return null}};
 function paintRescan(){
   const u=again();$('#rescanbox').hidden=$('#rescanrow').hidden=!u;if(!u)return;
   for(const b of [$('#rescanhud'),$('#rescanrep'),$('#newscan')])b.setAttribute('aria-disabled',String(busy));
@@ -119,7 +143,7 @@ document.addEventListener('a11y:scan',e=>{const d=e.detail;
   if(d.state==='start')$('#gpprog').textContent=`Up to ${d.total} pages`;
   else if(d.state==='done'||d.state==='fail')hidePlanet();
 });
-$('#gpstop').addEventListener('click',()=>{stopped=true;rc.cancel();$('#gpprog').textContent='Stopping after the current page'});
+$('#gpstop').addEventListener('click',()=>{stopped=true;eng.cancel();$('#gpprog').textContent='Stopping after the current page'});
 function rescan(){
   const u=again();if(!u||busy)return;
   showPlanet(u);
@@ -132,14 +156,16 @@ for(const id of ['#rescanhud','#rescanrep'])$(id).addEventListener('click',resca
 $('#newscan').addEventListener('click',()=>{if(busy)return;const inp=$('#url');inp.value='';inp.scrollIntoView({block:'center'});inp.focus({preventScroll:true})});
 document.addEventListener('a11y:render',paintRescan);
 document.addEventListener('a11y:scan',paintRescan);
+eng.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (\S+)(?: · (\d+) issues? · (\d+) more found)?$/.exec(t.trim());if(m)progPage(+m[1],+m[2],m[3],m[4]==null?null:+m[4],m[5]==null?null:+m[5])});
+$('#cancelscan').addEventListener('click',()=>{stopped=true;eng.cancel();say(rc?'Stopping after the current page.':'Scan stopped.')});
+if(web){const mp=$('#maxp');mp.max=WEB_MAX;if(+mp.value>WEB_MAX||!mp.value)mp.value=WEB_MAX}
 if(rc){
   document.body.classList.add('app');
-  rc.onLog(t=>{log(t);const m=/^(\d+)\/(\d+) (\S+)(?: · (\d+) issues? · (\d+) more found)?$/.exec(t.trim());if(m)progPage(+m[1],+m[2],m[3],m[4]==null?null:+m[4],m[5]==null?null:+m[5])});
-  $('#getapp').hidden=true;$('#cmdpath').hidden=false;$('#preflight').hidden=false;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
+  const mp=$('#maxp');mp.max=1000;if(!mp.value||+mp.value===WEB_MAX&&!store.get('maxp',0))mp.value=200;
+  $('#getapp').hidden=true;$('#preflight').hidden=false;$('#deskbtn').hidden=true;$('#deskbtn2').hidden=true;
   $('#runbtn').textContent='Start scan';
   $('#runmode').textContent='Start scan crawls the site on this computer with the built-in scanner, then loads the report here.';
   $('#pfbtn').addEventListener('click',preflight);$('#pfinstall').addEventListener('click',installBrowser);
-  $('#cancelscan').addEventListener('click',()=>{stopped=true;rc.cancel();say('Stopping after the current page.')});
   preflight().then(ok=>say(ok?'Everything is ready. Type an address and press Start scan.':'One more step: download Chromium for scanning, then start a scan.'));
 }
 
@@ -155,7 +181,7 @@ function openDock(e){
   dlg.classList.remove('lift');dlg.showModal();setTimeout(()=>dlg.classList.add('lift'),A.motion()?120:0);
 }
 for(const id of ['#deskbtn','#deskbtn2','#deskbtn3'])$(id).addEventListener('click',openDock);
-const ct=$('#cmdtoggle');ct.addEventListener('click',()=>{const open=ct.getAttribute('aria-expanded')!=='true';ct.setAttribute('aria-expanded',String(open));$('#cmdpath').hidden=!open});
+const ct=$('#cmdtoggle');ct.addEventListener('click',()=>{const open=ct.getAttribute('aria-expanded')!=='true';ct.setAttribute('aria-expanded',String(open));$('#cmdpath').hidden=!open;if(open){showCommand();if($('#runbrowser').hidden){say('Type a website address first. The command for it appears below.');$('#url').focus()}}});
 $('#herosample').addEventListener('click',()=>{$('#samplebtn').click();$('#summary').scrollIntoView();$('#find').focus({preventScroll:true})});
 for(const id of ['#dockx','#dockclose'])$(id).addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});

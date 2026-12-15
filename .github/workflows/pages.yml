@@ -3,7 +3,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'packages/scan/scan.mjs', 'packages/scan/grade.mjs', 'rankings/**', '.github/workflows/pages.yml']
+    paths: ['site/**', 'packages/scan/scan.mjs', 'packages/scan/crawl.mjs', 'packages/scan/grade.mjs', 'rankings/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
