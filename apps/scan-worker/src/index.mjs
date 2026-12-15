@@ -1,6 +1,8 @@
 // Incluo scan service: scans a site for incluo.org. Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
 //
+// GET /quota answers {"left": 7, "limit": 10}: the visitor's new scans left today.
 // POST /scan with {"url": "example.com", "max": 10, "fresh": false}. The answer is a stream of JSON lines:
+//   {"quota": {"left": 6, "limit": 10}}                               first, after a new scan is counted
 //   {"log": "1/10 https://example.com/ · 3 issues · 12 more found"}   one per page, the same lines the command prints
 //   {"result": {...scan...}, "cached": false}                         the scan, in the format the website loads
 //   {"error": "..."}                                                  when it could not scan
@@ -32,7 +34,7 @@ async function analyze(page) {
 function cors(req, env) {
   const origin = req.headers.get('origin') || '';
   const allowed = String(env.ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const h = { 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'origin' };
+  const h = { 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400', vary: 'origin' };
   if (allowed.includes(origin)) h['access-control-allow-origin'] = origin;
   return h;
 }
@@ -40,17 +42,25 @@ const answer = (req, env, status, body) => new Response(JSON.stringify(body) + '
 const fail = (req, env, status, error) => answer(req, env, status, { error });
 
 // Counts in KV are approximate (KV is eventually consistent), which is fine for a daily cap.
+// Returns the count after this scan, or false when the limit is reached.
 async function bump(kv, key, limit) {
   const n = +(await kv.get(key)) || 0;
   if (n >= limit) return false;
   await kv.put(key, String(n + 1), { expirationTtl: 60 * 60 * 26 });
-  return true;
+  return n + 1;
+}
+const visitor = (req) => req.headers.get('cf-connecting-ip') || 'unknown';
+async function quota(req, env, used) {
+  const limit = num(env.DAILY_PER_VISITOR, 10);
+  if (used == null) used = +(await env.CACHE.get(`n:ip:${today()}:${visitor(req)}`)) || 0;
+  return { left: Math.max(0, limit - used), limit };
 }
 
 export async function handle(req, env, ctx, deps = {}) {
   const url = new URL(req.url);
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req, env) });
   if (url.pathname === '/' && req.method === 'GET') return new Response('Incluo scan service. Scan from https://incluo.org/.\n', { headers: { 'content-type': 'text/plain' } });
+  if (url.pathname === '/quota' && req.method === 'GET') return answer(req, env, 200, await quota(req, env));
   if (url.pathname !== '/scan' || req.method !== 'POST') return fail(req, env, 404, 'Not found.');
   const origin = req.headers.get('origin');
   if (origin && !cors(req, env)['access-control-allow-origin']) return fail(req, env, 403, 'Scans can be started from incluo.org only.');
@@ -72,15 +82,16 @@ export async function handle(req, env, ctx, deps = {}) {
   const key = `scan:v1:${max}:${start.href}`;
   if (!body.fresh) {
     const hit = await env.CACHE.get(key);
-    if (hit) return answer(req, env, 200, { result: JSON.parse(hit), cached: true });
+    if (hit) return answer(req, env, 200, { result: JSON.parse(hit), cached: true, quota: await quota(req, env) });
   }
 
-  const ip = req.headers.get('cf-connecting-ip') || 'unknown';
+  const ip = visitor(req);
   if (env.PER_MINUTE) {
     const { success } = await env.PER_MINUTE.limit({ key: ip });
     if (!success) return fail(req, env, 429, 'Too many scans at once. Wait a minute, then try again.');
   }
-  if (!(await bump(env.CACHE, `n:ip:${today()}:${ip}`, num(env.DAILY_PER_VISITOR, 10)))) {
+  const used = await bump(env.CACHE, `n:ip:${today()}:${ip}`, num(env.DAILY_PER_VISITOR, 10));
+  if (!used) {
     return fail(req, env, 429, 'You have used today’s free scans. Try again tomorrow, or scan every page with the desktop app or the incluo command.');
   }
   if (!(await bump(env.CACHE, `n:all:${today()}`, num(env.DAILY_TOTAL, 200)))) {
@@ -94,6 +105,7 @@ export async function handle(req, env, ctx, deps = {}) {
   req.signal?.addEventListener?.('abort', () => stop.abort()); // the visitor closed the page or pressed Stop
   const limit = setTimeout(() => stop.abort(), num(env.TIME_LIMIT_SECONDS, 150) * 1000);
 
+  send({ quota: await quota(req, env, used) });
   const work = (async () => {
     let browser;
     try {
