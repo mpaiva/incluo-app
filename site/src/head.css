@@ -229,7 +229,8 @@ td details summary{cursor:pointer;color:var(--acc);font-size:15px;min-height:44p
 td details summary::before{content:"+";font:500 18px var(--m)}td details[open] summary::before{content:"-"}
 .inst{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
 .inst li{background:var(--panel);border-inline-start:2px solid var(--edge);padding:10px 12px;font-size:14px}
-.inst pre{margin:4px 0 0;white-space:pre-wrap;color:var(--mute)}
+.inst pre{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--mute)}
+.inst code{overflow-wrap:anywhere}
 .filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px;margin:0 0 22px}
 @media(max-width:700px){.filters{grid-template-columns:minmax(0,1fr)}}
 
