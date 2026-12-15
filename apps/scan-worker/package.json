@@ -1,0 +1,19 @@
+{
+  "name": "incluo-scan-worker",
+  "private": true,
+  "description": "Scans a site from incluo.org: Chromium in Cloudflare Browser Rendering, the same crawl and rules as the incluo command.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/playwright": "1.4.0",
+    "axe-core": "4.14.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  },
+  "license": "MIT"
+}

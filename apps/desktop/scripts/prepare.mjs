@@ -16,4 +16,5 @@ await rm(app, { recursive: true, force: true });
 await mkdir(app, { recursive: true });
 await cp(new URL('site/dist/', root), app, { recursive: true });
 await cp(new URL('packages/scan/scan.mjs', root), new URL('scan.mjs', app));
+await cp(new URL('packages/scan/crawl.mjs', root), new URL('crawl.mjs', app));
 console.log('app/ ready');

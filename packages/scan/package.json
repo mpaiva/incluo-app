@@ -4,8 +4,8 @@
   "description": "Scan a whole website for accessibility barriers with axe-core, plus cognitive accessibility and reduced-motion signals. Part of Incluo by Marcelo Paiva.",
   "type": "module",
   "bin": { "incluo": "cli.mjs" },
-  "exports": { ".": "./scan.mjs", "./history": "./history.mjs", "./grade": "./grade.mjs" },
-  "files": ["cli.mjs", "scan.mjs", "grade.mjs", "history.mjs", "README.md", "LICENSE"],
+  "exports": { ".": "./scan.mjs", "./crawl": "./crawl.mjs", "./history": "./history.mjs", "./grade": "./grade.mjs" },
+  "files": ["cli.mjs", "scan.mjs", "crawl.mjs", "grade.mjs", "history.mjs", "README.md", "LICENSE"],
   "engines": { "node": ">=18" },
   "dependencies": {
     "@axe-core/playwright": "4.14.1",

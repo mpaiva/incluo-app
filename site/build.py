@@ -5,7 +5,7 @@ os.chdir(SRC)
 css=open('head.css').read()
 body=open('body.html').read()
 import html as _h
-node='<pre class="code" id="code-node" tabindex="0" role="group" aria-label="Scanner source"><code>'+_h.escape(open(os.path.join(HERE,'..','packages','scan','scan.mjs')).read(),quote=False)+'</code></pre>'
+node='<pre class="code" id="code-node" tabindex="0" role="group" aria-label="Scanner source"><code>'+_h.escape(open(os.path.join(HERE,'..','packages','scan','crawl.mjs')).read()+'\n// ----- scan.mjs: runs the crawl in a local Chromium -----\n'+open(os.path.join(HERE,'..','packages','scan','scan.mjs')).read(),quote=False)+'</code></pre>'
 cons='<pre class="code" id="code-console" tabindex="0" role="group" aria-label="Console snippet"><code>'+_h.escape(open('console.js').read(),quote=False)+'</code></pre>'
 body=body.replace('{{NODE}}',node).replace('{{CONS}}',cons)
 import os,json

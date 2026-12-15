@@ -1,6 +1,6 @@
 // ===== Optional: send the fix packet to Claude with the visitor's own Anthropic API key =====
 // Copyright (c) 2026 Marcelo Paiva. SPDX-License-Identifier: MIT
-// The key and the packet go straight from this browser to api.anthropic.com. Incluo has no server.
+// The key and the packet go straight from this browser to api.anthropic.com. Incluo never sees them.
 // The key is kept only in memory unless the visitor ticks "Remember the key on this device".
 {
 const A=window.__a11y,$=A.$,KEY='incluo.aikey';
